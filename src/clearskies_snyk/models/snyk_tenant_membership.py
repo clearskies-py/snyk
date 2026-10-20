@@ -131,7 +131,7 @@ class SnykTenantMembership(Model):
     """
     Sort field.
     """
-    sort_by = Select(
+    sort_by = Select(  # ty: ignore[invalid-attribute-override]
         allowed_values=["username", "user_display_name", "email", "login_method", "role_name"],
         is_searchable=True,
         is_temporary=True,

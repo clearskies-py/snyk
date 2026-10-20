@@ -483,7 +483,7 @@ class SnykOrg(Model):
     """
     Sort field.
     """
-    sort_by = String(is_searchable=True, is_temporary=True)
+    sort_by = String(is_searchable=True, is_temporary=True)  # ty: ignore[invalid-attribute-override]
 
     """
     Sort order.
