@@ -62,15 +62,14 @@ class SnykJsonApiResponseAdapter(JsonApiResponseAdapter):
         - ``{"data": [...]}`` → flattened list
         - ``{"data": {...}}`` → single-element list (for ``find()`` calls)
         - ``{"data": null}``  → empty list
+        - no ``data`` key → empty list (e.g. ``{"meta": {"count": 3}}`` from ``meta_count=only``;
+          the count is read from ``meta.count`` by the count adapter)
 
-        Returns ``None`` for responses that don't have a ``data`` key, handing
-        control back to the built-in ``ApiBackend`` extraction logic.
+        Returns ``None`` for non-dict responses.
         """
         if not isinstance(response_data, dict):
             return None
-        if "data" not in response_data:
-            return None
-        data = response_data["data"]
+        data = response_data.get("data")
         if data is None:
             return []
         if isinstance(data, list):

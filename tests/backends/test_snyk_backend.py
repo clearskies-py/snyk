@@ -147,6 +147,19 @@ class TestSnykBackendCount(unittest.TestCase):
         assert isinstance(result, CountQueryResult)
         assert result.count == 7
 
+    def test_count_with_meta_only_response(self) -> None:
+        """count() works when Snyk returns only meta.count and no data key (e.g. meta_count=only)."""
+        backend, mock_response, mock_query = self._make_backend_and_mock_request({"meta": {"count": 3}})
+        with (
+            patch.object(backend, "execute_request", return_value=mock_response),
+            patch.object(
+                backend, "build_records_request", return_value=("https://api.snyk.io/rest/orgs", "GET", {}, {})
+            ),
+        ):
+            result = backend.count(mock_query)
+
+        assert result.count == 3
+
     def test_count_appends_count_true_to_url(self) -> None:
         """SnykTarget.get_final_query injects a count=true condition."""
         from clearskies_snyk.models.snyk_target import SnykTarget

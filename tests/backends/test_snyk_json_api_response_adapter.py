@@ -41,9 +41,9 @@ class TestSnykJsonApiResponseAdapter:
         assert self.adapter.extract_records("not a dict") is None
         assert self.adapter.extract_records([]) is None
 
-    def test_extract_records_returns_none_without_data_key(self):
-        """Response without a 'data' key returns None (pass-through to ApiBackend)."""
-        assert self.adapter.extract_records({"orgs": []}) is None
+    def test_extract_records_returns_empty_without_data_key(self):
+        """Response without a 'data' key (e.g. meta-only count response) returns an empty list."""
+        assert self.adapter.extract_records({"meta": {"count": 3}}) == []
 
     def test_extract_records_returns_empty_for_null_data(self):
         """data: null is treated as zero records (not an error)."""
