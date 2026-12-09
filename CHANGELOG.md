@@ -5,9 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.2] - 2026-12-09
+
+### Changed
+- Update dependencies
+
+### Fixed
+- Return empty list for responses without data
+
 ## [2.1.1] - 2026-10-20
 
 ### Changed
+- Bump version to v2.1.1 by @github-actions[bot]
 - Update dependencies and require certifi 2026.10.19
 
 ### Fixed
@@ -191,6 +200,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## New Contributors
 * @github-actions[bot] made their first contribution
 * @ made their first contribution
+[2.1.2]: https://github.com/clearskies-py/snyk/compare/v2.1.1..v2.1.2
 [2.1.1]: https://github.com/clearskies-py/snyk/compare/v2.1.0..v2.1.1
 [2.1.0]: https://github.com/clearskies-py/snyk/compare/v2.0.17..v2.1.0
 [2.0.17]: https://github.com/clearskies-py/snyk/compare/v2.0.16..v2.0.17
