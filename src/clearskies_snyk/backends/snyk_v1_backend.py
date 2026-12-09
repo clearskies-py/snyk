@@ -80,7 +80,7 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
     """
 
     base_url = configs.String(default="https://api.snyk.io/v1/")
-    authentication = inject.ByName("snyk_auth")  # type: ignore[assignment]  # ty: ignore[invalid-mutable-override]
+    authentication = inject.ByName("snyk_auth")  # type: ignore[assignment]  # ty: ignore[incompatible-mutable-override]
     requests = inject.Requests()
 
     # v1 API uses camelCase, models use snake_case

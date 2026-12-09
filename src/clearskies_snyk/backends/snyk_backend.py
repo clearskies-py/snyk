@@ -126,7 +126,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
 
     base_url = configs.String(default="https://api.snyk.io/rest/")
     api_version = configs.String(default="2026-03-25")
-    authentication = inject.ByName("snyk_auth")  # type: ignore[assignment]  # ty: ignore[invalid-mutable-override]
+    authentication = inject.ByName("snyk_auth")  # type: ignore[assignment]  # ty: ignore[incompatible-mutable-override]
     requests = inject.Requests()
     api_casing = configs.Select(["snake_case", "camelCase", "TitleCase"], default="snake_case")
     api_to_model_map = configs.AnyDict(default={})

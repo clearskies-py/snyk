@@ -34,10 +34,10 @@ COMMON_SCHEMA_NAMES = {
 class DateTimeEncoder(json.JSONEncoder):
     """Custom JSON encoder that handles datetime objects."""
 
-    def default(self, obj: Any) -> Any:  # ty: ignore[invalid-method-override]
-        if isinstance(obj, (datetime, date)):
-            return obj.isoformat()
-        return super().default(obj)
+    def default(self, o: Any) -> Any:
+        if isinstance(o, (datetime, date)):
+            return o.isoformat()
+        return super().default(o)
 
 
 def load_spec(spec_path: str | Path) -> dict[str, Any]:
