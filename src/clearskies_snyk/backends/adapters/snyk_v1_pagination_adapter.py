@@ -67,10 +67,10 @@ class SnykV1PaginationAdapter(ParameterPaginationAdapter):
         """
         Return the next page number, or ``{}`` when there are no more pages.
 
-        With a limit, a page shorter than the limit is the last one.  Without a limit the page size is unknown,
-        so only continue when the body has a ``total`` that has not been reached yet.  Most v1 list endpoints
-        are not paginated and ignore ``page``: without this guard ``paginate_all()`` would fetch the same full
-        list forever.
+        Only used for backends created with ``paginated=True``.  With a limit, a page shorter than the limit
+        is the last one.  Without a limit the page size is unknown, so continue only while the response has a
+        ``Link`` header with ``rel=next`` (e.g. group tags) or a body ``total`` that has not been reached yet
+        (e.g. dependencies).
         """
         if not response.content:
             return {}
@@ -93,8 +93,10 @@ class SnykV1PaginationAdapter(ParameterPaginationAdapter):
             if len(records) < int(query.limit):
                 return {}
         else:
+            links = getattr(response, "links", None)
+            has_next_link = isinstance(links, dict) and "next" in links
             total = body.get("total") if isinstance(body, dict) else None
-            if not isinstance(total, int) or current * len(records) >= total:
+            if not has_next_link and (not isinstance(total, int) or current * len(records) >= total):
                 return {}
 
         return {self.pagination_parameter_name: current + self.step}
