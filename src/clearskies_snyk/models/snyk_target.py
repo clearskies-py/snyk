@@ -43,7 +43,7 @@ class SnykTarget(Model):
 
     id_column_name: str = "id"
 
-    backend = SnykBackend(can_create=False, can_update=False)
+    backend = SnykBackend(can_create=False, can_update=False, can_count=True)
 
     @classmethod
     def destination_name(cls: type[Self]) -> str:

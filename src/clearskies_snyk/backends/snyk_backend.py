@@ -13,10 +13,10 @@ from clearskies.backends.adapters import (
     UrlAdapter,
 )
 from clearskies.column import Column
-from clearskies.columns import Json
+from clearskies.columns import Boolean, Json
 from clearskies.decorators import parameters_to_properties
 from clearskies.di import inject
-from clearskies.query import Query
+from clearskies.query import Condition, Query
 
 from clearskies_snyk.backends.adapters import (
     SnykCursorPaginationAdapter,
@@ -143,8 +143,6 @@ class SnykBackend(clearskies.backends.ApiBackend):
     """
     url_parameter_map = configs.StringDict(default={})
 
-    can_count = True
-
     @parameters_to_properties
     def __init__(
         self,
@@ -161,11 +159,12 @@ class SnykBackend(clearskies.backends.ApiBackend):
         can_update: bool | None = True,
         can_delete: bool | None = True,
         can_query: bool | None = True,
+        can_count: bool = False,
         headers: dict[str, str] | None = None,
         update_headers: dict[str, str] | None = None,
         create_headers: dict[str, str] | None = None,
         delete_headers: dict[str, str] | None = None,
-        records_headers: dict[str, str] | None = None,
+        record_headers: dict[str, str] | None = None,
         resource_type: str = "",
         url_parameter_map: dict[str, str] | None = None,
         response_adapter: ResponseAdapter | None = None,
@@ -225,15 +224,26 @@ class SnykBackend(clearskies.backends.ApiBackend):
         """
         Return the total count of records matching the query.
 
-        Delegates to ``records()`` which extracts ``meta.count`` from the response body
-        via :class:`~clearskies_snyk.backends.adapters.SnykJsonApiResponseAdapter`.
-        Raises ``ValueError`` if the endpoint does not return ``meta.count``
-        (most Snyk endpoints don't; override ``build_records_request`` to inject
-        ``count=true`` for endpoints that support it).
+        Only a few Snyk endpoints return ``meta.count``, so counting is off unless a model passes
+        ``can_count=True`` to its backend.  Models with a ``meta_count`` column (e.g. projects) are
+        asked for ``meta_count=only``, which returns just the count; others must return ``meta.count``
+        with their records (e.g. targets with ``count=true``).  Raises ``ValueError`` if the response
+        has no ``meta.count``.
         """
         from clearskies.query.result import CountQueryResult
 
+        if "meta_count" in query.model_class.get_columns() and not any(
+            condition.column_name == "meta_count" for condition in query.conditions
+        ):
+            query = query.add_where(Condition("meta_count=only"))
         result = self.records(query)
+        if result.total_count is None:
+            raise ValueError(
+                "The Snyk API endpoint did not return a 'meta.count' field. "
+                "Only endpoints that explicitly support counting (e.g. "
+                "/orgs/{org_id}/targets) can be used with count operations."
+            )
+        return CountQueryResult(count=result.total_count)
         if result.total_count is None:
             raise ValueError(
                 "The Snyk API endpoint did not return a 'meta.count' field. "
@@ -263,9 +273,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
         route_id, url_parameters, body_parameters = super().conditions_to_request_parameters(
             query, used_routing_parameters
         )
-        boolean_columns = {
-            name for name, col in query.model_class.get_columns().items() if col.__class__.__name__ == "Boolean"
-        }
+        boolean_columns = {name for name, col in query.model_class.get_columns().items() if isinstance(col, Boolean)}
         for key in list(url_parameters.keys()):
             col_name = key.replace("-", "_")
             if col_name in boolean_columns:
@@ -286,8 +294,6 @@ class SnykBackend(clearskies.backends.ApiBackend):
 
         attributes = {}
         for k, v in data.items():
-            if k.endswith("_id") and k != "id":
-                continue
             if k in ("business_criticality", "lifecycle", "environment") and v == "":
                 continue
             attributes[k] = v
@@ -323,11 +329,12 @@ class SnykBackend(clearskies.backends.ApiBackend):
             return resource_name
         return "resource"
 
-    def get_update_headers(self) -> dict[str, str]:
-        return self.headers
+    def update_url(self, id: int | str, data: dict[str, Any], model: clearskies.Model) -> tuple[str, list[str]]:
+        """
+        Only report routing parameters that are in ``data``.
 
-    def get_create_headers(self) -> dict[str, str]:
-        return self.headers
-
-    def get_delete_headers(self) -> dict[str, str]:
-        return self.headers
+        The URL is filled from the saved record as well, but the caller deletes every reported key from
+        ``data``: saving ``{"name": ...}`` on a loaded project would otherwise fail with ``KeyError: 'org_id'``.
+        """
+        url, used = super().update_url(id, data, model)
+        return url, [name for name in used if name in data]
