@@ -143,6 +143,11 @@ class SnykBackend(clearskies.backends.ApiBackend):
     """
     url_parameter_map = configs.StringDict(default={})
 
+    """
+    Send ``"relationships": {}`` in update bodies. Only a few PATCH endpoints (e.g. projects) require it.
+    """
+    update_relationships = configs.Boolean(default=False)
+
     @parameters_to_properties
     def __init__(
         self,
@@ -167,6 +172,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
         record_headers: dict[str, str] | None = None,
         resource_type: str = "",
         url_parameter_map: dict[str, str] | None = None,
+        update_relationships: bool = False,
         response_adapter: ResponseAdapter | None = None,
         pagination_adapter: PaginationAdapter | None = None,
         count_adapter: CountAdapter | None = None,
@@ -244,13 +250,6 @@ class SnykBackend(clearskies.backends.ApiBackend):
                 "/orgs/{org_id}/targets) can be used with count operations."
             )
         return CountQueryResult(count=result.total_count)
-        if result.total_count is None:
-            raise ValueError(
-                "The Snyk API endpoint did not return a 'meta.count' field. "
-                "Only endpoints that explicitly support counting (e.g. "
-                "/orgs/{org_id}/targets) can be used with count operations."
-            )
-        return CountQueryResult(count=result.total_count)
 
     def pagination_to_request_parameters(self, query: Query) -> tuple[dict[str, Any], dict[str, Any]]:
         """
@@ -288,7 +287,10 @@ class SnykBackend(clearskies.backends.ApiBackend):
         Map update data to JSON:API format required by Snyk REST API.
 
         The Snyk REST API expects:
-        {"data": {"attributes": {...}, "id": "...", "relationships": {}, "type": "..."}}
+        {"data": {"attributes": {...}, "id": "...", "type": "..."}}
+
+        Most PATCH schemas reject a ``relationships`` member; backends created with
+        ``update_relationships=True`` (projects, where it is required) send an empty one.
         """
         resource_type = self._get_resource_type(model)
 
@@ -298,14 +300,10 @@ class SnykBackend(clearskies.backends.ApiBackend):
                 continue
             attributes[k] = v
 
-        return {
-            "data": {
-                "attributes": attributes,
-                "id": str(id),
-                "relationships": {},
-                "type": resource_type,
-            }
-        }
+        body: dict[str, Any] = {"attributes": attributes, "id": str(id), "type": resource_type}
+        if self.update_relationships:
+            body["relationships"] = {}
+        return {"data": body}
 
     def map_create_request(self, data: dict[str, Any], model: clearskies.Model) -> dict[str, Any]:
         """

@@ -40,7 +40,10 @@ def test_update_of_loaded_record_needs_no_routing_ids_in_save_data() -> None:
     call = requests.request.call_args
     assert call.args[0] == "PATCH"
     assert call.args[1].startswith("https://api.snyk.io/rest/orgs/o-1/projects/p-1?")
-    assert call.kwargs["json"]["data"]["attributes"] == {"lifecycle": ["production"]}
+    # The project PATCH schema requires a relationships member.
+    assert call.kwargs["json"] == {
+        "data": {"attributes": {"lifecycle": ["production"]}, "id": "p-1", "type": "project", "relationships": {}}
+    }
 
 
 def test_update_keeps_attributes_ending_in_id() -> None:
@@ -51,8 +54,10 @@ def test_update_keeps_attributes_ending_in_id() -> None:
 
     settings.save({"target_channel_id": "slack://channel?team=T1&id=C1"})
 
-    attributes = requests.request.call_args.kwargs["json"]["data"]["attributes"]
-    assert attributes == {"target_channel_id": "slack://channel?team=T1&id=C1"}
+    # The Slack PATCH schema has additionalProperties: false, so no relationships member.
+    assert requests.request.call_args.kwargs["json"] == {
+        "data": {"attributes": {"target_channel_id": "slack://channel?team=T1&id=C1"}, "id": "p-1", "type": "slack"}
+    }
 
 
 def test_list_endpoint_on_model_without_count_makes_one_request() -> None:
