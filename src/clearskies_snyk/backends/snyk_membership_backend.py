@@ -68,6 +68,19 @@ class SnykMembershipBackend(SnykBackend):
     - **Query**: List and filter memberships (handled by parent [`SnykBackend`](snyk_backend.py))
     """
 
+    def create_url(self, data: dict[str, Any], model: "clearskies.Model") -> tuple[str, list[str]]:
+        """Keep `org_id`/`group_id` in the data: the request body needs them as relationships."""
+        url, _ = super().create_url(data, model)
+        return url, []
+
+    def update_url(self, id: int | str, data: dict[str, Any], model: "clearskies.Model") -> tuple[str, list[str]]:
+        """Keep the routing ids in the data, same as `create_url`."""
+        url, _ = super().update_url(id, data, model)
+        return url, []
+
+    def _is_org(self, model: "clearskies.Model") -> bool:
+        return model.destination_name().startswith("orgs/")
+
     def map_create_request(self, data: dict[str, Any], model: "clearskies.Model") -> dict[str, Any]:
         """
         Map create data to JSON:API format with relationships for memberships.
@@ -100,8 +113,7 @@ class SnykMembershipBackend(SnykBackend):
             }
             ```
         """
-        # Determine if this is an org or group membership
-        is_org = "org_id" in data and data["org_id"]
+        is_org = self._is_org(model)
         membership_type = "org_membership" if is_org else "group_membership"
         role_type = "org_role" if is_org else "group_role"
 
@@ -154,13 +166,7 @@ class SnykMembershipBackend(SnykBackend):
             }
             ```
         """
-        # Determine membership type from model data
-        # Check if this is an org or group membership
-        is_org = "org_id" in data and data["org_id"]
-        if not is_org and hasattr(model, "org_id"):
-            # Fallback: check if model has org_id attribute set
-            is_org = bool(getattr(model, "org_id", None))
-
+        is_org = self._is_org(model)
         membership_type = "org_membership" if is_org else "group_membership"
         role_type = "org_role" if is_org else "group_role"
 
