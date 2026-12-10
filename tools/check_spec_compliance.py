@@ -47,6 +47,7 @@ class ModelInfo:
     destination_name: str
     columns: list[ColumnInfo] = field(default_factory=list)
     id_column_name: str = "id"
+    url_parameter_map: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -127,7 +128,7 @@ def extract_models(models_dir: str | Path = "src/clearskies_snyk/models") -> dic
 
         # Extract columns
         columns = []
-        column_pattern = r"^\s+(\w+)\s*=\s*(String|Boolean|Integer|Datetime|Json|Select|HasMany|BelongsToId|BelongsToModel|BelongsTo|ProjectTagList|SelectList)\s*\("
+        column_pattern = r"^\s+(\w+)\s*=\s*(String|Boolean|Integer|Float|Email|Datetime|Json|Select|HasMany|BelongsToId|BelongsToModel|BelongsTo|ProjectTagList|SelectList)\s*\("
         for match in re.finditer(column_pattern, content, re.MULTILINE):
             col_name = match.group(1)
             col_type = match.group(2)
@@ -166,14 +167,32 @@ def extract_models(models_dir: str | Path = "src/clearskies_snyk/models") -> dic
         id_match = re.search(r'id_column_name\s*[=:]\s*["\'](\w+)["\']', content)
         id_column = id_match.group(1) if id_match else "id"
 
+        # Column -> API query parameter renames, e.g. {"scan_item_id": "scan_item.id"}
+        url_parameter_map: dict[str, str] = {}
+        map_match = re.search(r"url_parameter_map\s*=\s*\{([^}]*)\}", content)
+        if map_match:
+            url_parameter_map = dict(re.findall(r'["\'](\w+)["\']\s*:\s*["\']([\w.]+)["\']', map_match.group(1)))
+
         models[class_name] = ModelInfo(
             name=class_name,
             destination_name=destination,
             columns=columns,
             id_column_name=id_column,
+            url_parameter_map=url_parameter_map,
         )
 
     return models
+
+
+def resolve_parameter(spec: dict[str, Any], param: dict[str, Any]) -> dict[str, Any]:
+    """Resolve a `#/components/parameters/...` reference to the parameter it points to."""
+    ref = param.get("$ref")
+    if not isinstance(ref, str) or not ref.startswith("#/"):
+        return param
+    resolved: Any = spec
+    for part in ref[2:].split("/"):
+        resolved = resolved.get(part, {}) if isinstance(resolved, dict) else {}
+    return resolved if isinstance(resolved, dict) else param
 
 
 def extract_endpoints(spec: dict[str, Any]) -> dict[str, list[EndpointInfo]]:
@@ -219,7 +238,7 @@ def extract_endpoints(spec: dict[str, Any]) -> dict[str, list[EndpointInfo]]:
                     method=method.upper(),
                     operation_id=details.get("operationId", ""),
                     tags=details.get("tags", []),
-                    parameters=details.get("parameters", []),
+                    parameters=[resolve_parameter(spec, p) for p in details.get("parameters", [])],
                     request_body_schema=request_schema,
                     response_schema=response_schema,
                 )
@@ -379,12 +398,14 @@ def check_query_parameters(model: ModelInfo, endpoints: dict[str, list[EndpointI
     excluded_from_reverse = BACKEND_PARAMS | path_params | {model.id_column_name}
 
     searchable_columns = {col.name for col in model.columns}
+    # Columns renamed via url_parameter_map are sent under their API parameter name
+    sent_params = {model.url_parameter_map.get(name, name) for name in searchable_columns}
 
     # Forward: temporary filter columns not in spec query params (informational)
     # Only flag is_temporary columns since those are explicitly declared as filters
     temporary_columns = {col.name for col in model.columns if col.is_temporary}
     for col in temporary_columns:
-        if col not in query_params and col not in excluded_from_reverse:
+        if model.url_parameter_map.get(col, col) not in query_params and col not in excluded_from_reverse:
             sorted_params = sorted(str(p) for p in query_params if p is not None)
             issues.append(
                 ComplianceIssue(
@@ -401,7 +422,7 @@ def check_query_parameters(model: ModelInfo, endpoints: dict[str, list[EndpointI
         # Normalise dots to underscores so meta.latest_issue_counts matches
         # the column name meta_latest_issue_counts
         normalised = query_param.replace(".", "_")
-        if normalised not in searchable_columns:
+        if query_param not in sent_params and normalised not in searchable_columns:
             issues.append(
                 ComplianceIssue(
                     model=model.name,

@@ -49,6 +49,7 @@ class SnykOrgIssue(Model):
         url_parameter_map={
             "scan_item_id": "scan_item.id",
             "scan_item_type": "scan_item.type",
+            "issue_type": "type",
         },
         can_create=False,
         can_update=False,

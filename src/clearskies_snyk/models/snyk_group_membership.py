@@ -33,11 +33,16 @@ class SnykGroupMembership(Model):
 
     id_column_name: str = "id"
 
-    # Map 'type' to 'membership_type' to avoid shadowing Python's builtin type
+    # Map 'type' to 'membership_type' to avoid shadowing Python's builtin type.
+    # email/username are properties read from `user`, so their filters use *_filter columns.
     backend = SnykMembershipBackend(
         resource_type="membership",
         api_to_model_map={
             "type": "membership_type",
+        },
+        url_parameter_map={
+            "email_filter": "email",
+            "username_filter": "username",
         },
     )
 
@@ -183,6 +188,16 @@ class SnykGroupMembership(Model):
     Cascade membership changes.
     """
     cascade = Boolean(is_searchable=True, is_temporary=True)
+
+    """
+    Filter: Users that match this email. Sent as the `email` query parameter.
+    """
+    email_filter = String(is_searchable=True, is_temporary=True)
+
+    """
+    Filter: Users that match this username. Sent as the `username` query parameter.
+    """
+    username_filter = String(is_searchable=True, is_temporary=True)
 
     def get_membership_count(self) -> int:
         """Get membership count from metadata if available."""

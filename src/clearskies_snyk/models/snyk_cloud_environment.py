@@ -141,3 +141,8 @@ class SnykCloudEnvironment(Model):
     Filter by project ID.
     """
     project_id = String(is_searchable=True, is_temporary=True)
+
+    """
+    Filter: Comma-separated latest scan statuses (queued, in_progress, success, error, null).
+    """
+    status = String(is_searchable=True, is_temporary=True)

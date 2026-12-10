@@ -9,10 +9,16 @@ from clearskies.authentication import Public
 from clearskies.di import Di
 
 from clearskies_snyk.models import (
+    SnykCloudEnvironment,
     SnykContainerImage,
     SnykGroup,
+    SnykGroupAuditLog,
+    SnykGroupIssue,
     SnykGroupMember,
+    SnykGroupMembership,
     SnykGroupSsoConnection,
+    SnykOrgAuditLog,
+    SnykOrgIssue,
     SnykOrgMember,
     SnykOrgPolicy,
     SnykProject,
@@ -263,3 +269,43 @@ def test_test_component_findings_fill_path_and_relationship_ids() -> None:
     assert finding.cause_of_failure is True
     assert finding.org_id == "o-1"
     assert finding.project_id == "p-1"
+
+
+@pytest.mark.parametrize(
+    "model_class,conditions,expected_query",
+    [
+        (SnykOrgIssue, ["org_id=o-1", "issue_type=code"], "?type=code&"),
+        (
+            SnykGroupIssue,
+            ["group_id=g-1", "scan_item_id=p-1", "scan_item_type=project", "issue_type=code"],
+            "?scan_item.id=p-1&scan_item.type=project&type=code&",
+        ),
+        (
+            SnykOrgAuditLog,
+            ["org_id=o-1", "from_date=2026-01-01", "to_date=2026-02-01"],
+            "?from=2026-01-01&to=2026-02-01&",
+        ),
+        (
+            SnykGroupAuditLog,
+            ["group_id=g-1", "from_date=2026-01-01", "to_date=2026-02-01"],
+            "?from=2026-01-01&to=2026-02-01&",
+        ),
+        (
+            SnykGroupMembership,
+            ["group_id=g-1", "email_filter=user@example.com", "username_filter=alice"],
+            "?email=user%40example.com&username=alice&",
+        ),
+        (SnykCloudEnvironment, ["org_id=o-1", "status=success,error"], "?status=success%2Cerror&"),
+    ],
+)
+def test_filter_columns_are_sent_under_api_parameter_names(
+    model_class: type, conditions: list[str], expected_query: str
+) -> None:
+    requests = FakeRequests({})
+    query = build_di(requests).build(model_class, cache=False)
+    for condition in conditions:
+        query = query.where(condition)
+
+    query.paginate_all()
+
+    assert expected_query in requests.urls[0]

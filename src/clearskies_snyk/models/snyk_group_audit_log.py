@@ -3,7 +3,7 @@
 from typing import Self
 
 from clearskies import Model
-from clearskies.columns import BelongsToId, BelongsToModel, Datetime, Json, String
+from clearskies.columns import BelongsToId, BelongsToModel, Datetime, Integer, Json, String
 
 from clearskies_snyk.backends import SnykBackend
 from clearskies_snyk.models.references import snyk_group_reference
@@ -34,7 +34,13 @@ class SnykGroupAuditLog(Model):
 
     id_column_name: str = "id"
 
-    backend = SnykBackend(can_create=False, can_update=False, can_delete=False)
+    # `from` is a Python keyword, so the date filters use from_date/to_date columns
+    backend = SnykBackend(
+        url_parameter_map={"from_date": "from", "to_date": "to"},
+        can_create=False,
+        can_update=False,
+        can_delete=False,
+    )
 
     @classmethod
     def destination_name(cls: type[Self]) -> str:
@@ -105,3 +111,43 @@ class SnykGroupAuditLog(Model):
     URL of the logo.
     """
     logo_url = String()
+
+    """
+    Pagination cursor.
+    """
+    cursor = String(is_searchable=True, is_temporary=True)
+
+    """
+    Filter by event types.
+    """
+    events = String(is_searchable=True, is_temporary=True)
+
+    """
+    Exclude specific event types.
+    """
+    exclude_events = String(is_searchable=True, is_temporary=True)
+
+    """
+    Number of results per page.
+    """
+    size = Integer(is_searchable=True, is_temporary=True)
+
+    """
+    Sort order.
+    """
+    sort_order = String(is_searchable=True, is_temporary=True)
+
+    """
+    Filter by user ID.
+    """
+    user_id = String(is_searchable=True, is_temporary=True)
+
+    """
+    Filter: Start date (inclusive) of the search. Sent as the `from` query parameter.
+    """
+    from_date = Datetime(is_searchable=True, is_temporary=True)
+
+    """
+    Filter: End date (exclusive) of the search. Sent as the `to` query parameter.
+    """
+    to_date = Datetime(is_searchable=True, is_temporary=True)
