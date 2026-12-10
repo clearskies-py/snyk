@@ -317,8 +317,8 @@
     }
   },
   "referenced_common_schemas": [
-    "JsonApi",
     "LinkProperty",
+    "JsonApi",
     "Links"
   ]
 }

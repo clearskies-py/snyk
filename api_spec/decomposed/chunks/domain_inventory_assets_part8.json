@@ -1,0 +1,284 @@
+{
+  "tag": "Inventory Assets",
+  "endpoint_count": 1,
+  "schema_count": 6,
+  "endpoints_summary": [
+    {
+      "method": "GET",
+      "path": "/tenants/{tenant_id}/inventory/assets/{asset_id}/relationships/targets",
+      "operation_id": "listAssetTargetsTenant",
+      "summary": "List targets for an asset (Early Access)"
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/tenants/{tenant_id}/inventory/assets/{asset_id}/relationships/targets",
+      "method": "GET",
+      "operation_id": "listAssetTargetsTenant",
+      "summary": "List targets for an asset (Early Access)",
+      "details": {
+        "description": "Retrieves a paginated list of Snyk targets linked to this asset with full attributes.\nReturns the `id`, `type`, and `attributes` of each related target.\n\n#### Required permissions\n\n- `View Tenant Details (tenant.read)`",
+        "operationId": "listAssetTargetsTenant",
+        "parameters": [
+          {
+            "description": "The unique identifier of the tenant",
+            "in": "path",
+            "name": "tenant_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The unique identifier of the asset",
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The requested API version",
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "example": "2024-10-15",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Cursor for fetching the next page of results",
+            "in": "query",
+            "name": "starting_after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Cursor for fetching the previous page of results",
+            "in": "query",
+            "name": "ending_before",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum number of results to return per page",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 10,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetRelationshipListResponse"
+                }
+              }
+            },
+            "description": "Successfully retrieved linked targets",
+            "headers": {
+              "deprecation": {
+                "$ref": "#/components/headers/DeprecationHeader"
+              },
+              "snyk-request-id": {
+                "$ref": "#/components/headers/RequestIdResponseHeader"
+              },
+              "snyk-version-lifecycle-stage": {
+                "$ref": "#/components/headers/VersionStageResponseHeader"
+              },
+              "snyk-version-requested": {
+                "$ref": "#/components/headers/VersionRequestedResponseHeader"
+              },
+              "snyk-version-served": {
+                "$ref": "#/components/headers/VersionServedResponseHeader"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/SunsetHeader"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        },
+        "summary": "List targets for an asset (Early Access)",
+        "tags": [
+          "Inventory Assets"
+        ],
+        "x-snyk-api-lifecycle": "released",
+        "x-snyk-api-releases": [
+          "2024-10-15~beta"
+        ],
+        "x-snyk-api-resource": "target",
+        "x-snyk-api-stability": "beta",
+        "x-snyk-api-version": "2024-10-15~beta",
+        "x-stability-level": "beta"
+      }
+    }
+  ],
+  "schemas": {
+    "TargetRelationshipData": {
+      "additionalProperties": false,
+      "description": "Full target resource with attributes",
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/TargetRelationshipAttributes"
+        },
+        "id": {
+          "description": "The unique identifier of the target",
+          "example": "66666666-7777-8888-9999-000000000000",
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "description": "The JSON:API resource type",
+          "enum": [
+            "target"
+          ],
+          "example": "target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "JsonApiVersion": {
+      "properties": {
+        "version": {
+          "description": "JSON:API specification version",
+          "example": "1.0",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "type": "object"
+    },
+    "TargetRelationshipAttributes": {
+      "additionalProperties": false,
+      "description": "Attributes of the target resource",
+      "properties": {
+        "imported_at": {
+          "description": "Timestamp when the target was imported",
+          "format": "date-time",
+          "type": "string"
+        },
+        "integration_id": {
+          "description": "The ID of the integration associated with this target",
+          "format": "uuid",
+          "type": "string"
+        },
+        "target_file": {
+          "description": "Path to the manifest file",
+          "type": "string"
+        },
+        "target_origin": {
+          "description": "Origin of the target (e.g., github, gitlab)",
+          "type": "string"
+        },
+        "target_ref": {
+          "description": "The target reference (e.g., branch name)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "JsonApiLinks": {
+      "description": "Links for relationship objects within a resource",
+      "properties": {
+        "related": {
+          "description": "Link to the related resource(s)",
+          "format": "uri",
+          "type": "string"
+        },
+        "self": {
+          "description": "Link to the relationship itself",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PaginationLinks": {
+      "description": "Cursor-based pagination links",
+      "properties": {
+        "first": {
+          "description": "Link to the first page",
+          "format": "uri",
+          "type": "string"
+        },
+        "next": {
+          "description": "Link to the next page (if available)",
+          "format": "uri",
+          "type": "string"
+        },
+        "prev": {
+          "description": "Link to the previous page (if available)",
+          "format": "uri",
+          "type": "string"
+        },
+        "self": {
+          "description": "Link to the current page",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TargetRelationshipListResponse": {
+      "additionalProperties": false,
+      "description": "Response containing linked targets with full attributes",
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/TargetRelationshipData"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApiVersion"
+        },
+        "links": {
+          "$ref": "#/components/schemas/RelationshipLinks"
+        }
+      },
+      "required": [
+        "data",
+        "jsonapi",
+        "links"
+      ],
+      "type": "object"
+    }
+  },
+  "referenced_common_schemas": [
+    "RelationshipLinks"
+  ]
+}

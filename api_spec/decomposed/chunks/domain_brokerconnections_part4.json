@@ -1087,7 +1087,7 @@
     }
   ],
   "schemas": {
-    "GithubCrAttributes": {
+    "HarborCrAttributes": {
       "properties": {
         "required": {
           "properties": {
@@ -1121,7 +1121,7 @@
         },
         "type": {
           "enum": [
-            "github-cr"
+            "harbor-cr"
           ],
           "type": "string"
         },
@@ -1138,78 +1138,7 @@
       ],
       "type": "object"
     },
-    "SecretAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "encrypted": {
-          "type": "string"
-        },
-        "expires_at": {
-          "format": "date-time",
-          "type": "string"
-        },
-        "nonce": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "nonce",
-        "encrypted",
-        "expires_at"
-      ],
-      "type": "object"
-    },
-    "GetBrokerConnectionResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/BrokerConnectionResponseResource"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "BrokerContextAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "context": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "type": "object"
-        }
-      },
-      "required": [
-        "context"
-      ],
-      "type": "object"
-    },
-    "JiraBearerAuth": {
-      "properties": {
-        "jira_hostname": {
-          "example": "jira.yourdomain.com",
-          "type": "string"
-        },
-        "jira_pat": {
-          "format": "uuid",
-          "type": "string"
-        }
-      },
-      "required": [
-        "jira_hostname",
-        "jira_pat"
-      ],
-      "type": "object"
-    },
-    "DigitalOceanCrAttributes": {
+    "GcrAttributes": {
       "properties": {
         "required": {
           "properties": {
@@ -1224,22 +1153,26 @@
             "cr_base": {
               "type": "string"
             },
-            "cr_token": {
+            "cr_password": {
               "format": "uuid",
+              "type": "string"
+            },
+            "cr_username": {
               "type": "string"
             }
           },
           "required": [
-            "broker_client_url",
-            "cr_agent_url",
             "cr_base",
-            "cr_token"
+            "cr_username",
+            "cr_password",
+            "broker_client_url",
+            "cr_agent_url"
           ],
           "type": "object"
         },
         "type": {
           "enum": [
-            "digitalocean-cr"
+            "gcr"
           ],
           "type": "string"
         },
@@ -1253,6 +1186,92 @@
       "required": [
         "type",
         "required"
+      ],
+      "type": "object"
+    },
+    "GitHubEnterpriseAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "github": {
+              "example": "ghe.yourdomain.com",
+              "type": "string"
+            },
+            "github_token": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "broker_client_url",
+            "github",
+            "github_token"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "github-enterprise"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "CheckmarxAttributes": {
+      "properties": {
+        "checkmarx": {
+          "example": "checkmarx.customer.com",
+          "type": "string"
+        },
+        "checkmarx_password": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "checkmarx_username": {
+          "example": "<username>",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checkmarx",
+        "checkmarx_password",
+        "checkmarx_username"
+      ],
+      "type": "object"
+    },
+    "ConnectionRelationships__0": {
+      "additionalProperties": true,
+      "properties": {
+        "broker_connections": {
+          "items": {
+            "$ref": "#/components/schemas/ConnectionRelationship"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "broker_connections"
       ],
       "type": "object"
     },
@@ -1307,7 +1326,28 @@
       ],
       "type": "object"
     },
-    "DockerHubAttributes": {
+    "AppliedIntegrationsRelationships": {
+      "additionalProperties": true,
+      "properties": {
+        "applied_integrations": {
+          "items": {
+            "$ref": "#/components/schemas/AppliedIntegrationRelationship"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "applied_integrations"
+      ],
+      "type": "object"
+    },
+    "AcrAttributes": {
       "properties": {
         "required": {
           "properties": {
@@ -1341,187 +1381,7 @@
         },
         "type": {
           "enum": [
-            "docker-hub"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "SonarqubeAttributes": {
-      "properties": {
-        "sonarqube_api_token": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "sonarqube_host_url": {
-          "example": "sonarqube.customer.com",
-          "type": "string"
-        }
-      },
-      "required": [
-        "sonarqube_host_url",
-        "sonarqube_api_token"
-      ],
-      "type": "object"
-    },
-    "GenericConfigurationAttributes": {
-      "properties": {
-        "configuration": {
-          "properties": {
-            "required": {
-              "additionalProperties": {
-                "type": "string"
-              },
-              "type": "object"
-            },
-            "type": {
-              "type": "string"
-            },
-            "validations": {
-              "items": {
-                "type": "object"
-              },
-              "type": "array"
-            }
-          },
-          "required": [
-            "type",
-            "required"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "configuration"
-      ],
-      "type": "object"
-    },
-    "ConnectionAttributes": {
-      "properties": {
-        "deployment_id": {
-          "description": "Associated Deployment ID",
-          "format": "uuid",
-          "type": "string"
-        },
-        "identifier": {
-          "description": "Broker identifier",
-          "format": "uuid",
-          "type": "string"
-        },
-        "name": {
-          "description": "Associated name",
-          "type": "string"
-        },
-        "secrets": {
-          "properties": {
-            "primary": {
-              "$ref": "#/components/schemas/SecretAttributes"
-            },
-            "secondary": {
-              "$ref": "#/components/schemas/SecretAttributes"
-            }
-          },
-          "required": [
-            "primary",
-            "secondary"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "deployment_id",
-        "name"
-      ],
-      "type": "object"
-    },
-    "NexusCrAttributes": {
-      "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "cr_agent_url": {
-              "example": "https://<agent-host>:<agent-port>",
-              "type": "string"
-            },
-            "cr_base": {
-              "type": "string"
-            },
-            "cr_password": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "cr_username": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "cr_base",
-            "cr_username",
-            "cr_password",
-            "broker_client_url",
-            "cr_agent_url"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "nexus-cr"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "ConfigurationResponseAttributes": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/GenericConfigurationAttributes"
-        }
-      ]
-    },
-    "AppRiskAttributes": {
-      "properties": {
-        "required": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/CheckmarxAttributes"
-            },
-            {
-              "$ref": "#/components/schemas/SonarqubeAttributes"
-            },
-            {
-              "$ref": "#/components/schemas/AllAppRiskAttributes"
-            }
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "apprisk"
+            "acr"
           ],
           "type": "string"
         },
@@ -1560,54 +1420,28 @@
       ],
       "type": "object"
     },
-    "BrokerConnectionResponseResource": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/CommonConnectionResponseAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "readOnly": true,
-          "type": "string"
-        },
-        "relationships": {
-          "items": {
-            "$ref": "#/components/schemas/BrokerContextResource"
-          },
-          "type": "array"
-        },
-        "type": {
-          "enum": [
-            "broker_connection"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "attributes",
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
-    "NexusAttributes": {
+    "GitHubAttributes": {
       "properties": {
         "required": {
           "properties": {
-            "base_nexus_url": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "github_token": {
               "format": "uuid",
               "type": "string"
             }
           },
           "required": [
-            "base_nexus_url"
+            "broker_client_url",
+            "github_token"
           ],
           "type": "object"
         },
         "type": {
           "enum": [
-            "nexus"
+            "github"
           ],
           "type": "string"
         },
@@ -1624,17 +1458,13 @@
       ],
       "type": "object"
     },
-    "AppliedIntegrationRelationship": {
+    "ConnectionRelationship": {
       "additionalProperties": false,
       "properties": {
         "data": {
           "properties": {
             "id": {
               "description": "Associated item id",
-              "type": "string"
-            },
-            "org_id": {
-              "description": "Associated org id",
               "type": "string"
             },
             "type": {
@@ -1644,7 +1474,6 @@
           },
           "required": [
             "id",
-            "org_id",
             "type"
           ],
           "type": "object"
@@ -1652,6 +1481,108 @@
       },
       "required": [
         "data"
+      ],
+      "type": "object"
+    },
+    "GetBrokerConnectionResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/BrokerConnectionResponseResource"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "DigitalOceanCrAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "cr_agent_url": {
+              "example": "https://<agent-host>:<agent-port>",
+              "type": "string"
+            },
+            "cr_base": {
+              "type": "string"
+            },
+            "cr_token": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "broker_client_url",
+            "cr_agent_url",
+            "cr_base",
+            "cr_token"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "digitalocean-cr"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "WorkloadAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "workload_internal_uri": {
+              "type": "string"
+            },
+            "workload_type_id": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "workload_type_id",
+            "workload_internal_uri"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "workload"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
       ],
       "type": "object"
     },
@@ -1709,208 +1640,58 @@
       ],
       "type": "object"
     },
-    "QuayCrAttributes": {
+    "ConnectionAttributes": {
       "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "cr_agent_url": {
-              "example": "https://<agent-host>:<agent-port>",
-              "type": "string"
-            },
-            "cr_base": {
-              "type": "string"
-            },
-            "cr_password": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "cr_username": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "cr_base",
-            "cr_username",
-            "cr_password",
-            "broker_client_url",
-            "cr_agent_url"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "quay-cr"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "ConnectionRelationship": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "properties": {
-            "id": {
-              "description": "Associated item id",
-              "type": "string"
-            },
-            "type": {
-              "description": "Associated item type",
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "type"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "Jira": {
-      "properties": {
-        "jira_hostname": {
-          "example": "jira.yourdomain.com",
-          "type": "string"
-        },
-        "jira_password": {
+        "deployment_id": {
+          "description": "Associated Deployment ID",
           "format": "uuid",
           "type": "string"
         },
-        "jira_username": {
-          "example": "<jira-username>",
+        "identifier": {
+          "description": "Broker identifier",
+          "format": "uuid",
           "type": "string"
-        }
-      },
-      "required": [
-        "jira_hostname",
-        "jira_password",
-        "jira_username"
-      ],
-      "type": "object"
-    },
-    "CommonConnectionAttributes": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/ConnectionAttributes"
         },
-        {
-          "$ref": "#/components/schemas/ConfigurationAttributes"
-        }
-      ]
-    },
-    "ArtifactoryAttributes": {
-      "properties": {
-        "required": {
+        "name": {
+          "description": "Associated name",
+          "type": "string"
+        },
+        "secrets": {
           "properties": {
-            "artifactory_url": {
-              "format": "uuid",
-              "type": "string"
+            "primary": {
+              "$ref": "#/components/schemas/SecretAttributes"
+            },
+            "secondary": {
+              "$ref": "#/components/schemas/SecretAttributes"
             }
           },
           "required": [
-            "artifactory_url"
+            "primary",
+            "secondary"
           ],
           "type": "object"
-        },
-        "type": {
-          "enum": [
-            "artifactory"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
         }
       },
       "required": [
-        "type",
-        "required"
+        "deployment_id",
+        "name"
       ],
       "type": "object"
     },
-    "GitHubServerAppAttributes": {
+    "SonarqubeAttributes": {
       "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "github": {
-              "example": "ghe.yourdomain.com",
-              "type": "string"
-            },
-            "github_api": {
-              "example": "api.ghe.yourdomain.com",
-              "type": "string"
-            },
-            "github_app_client_id": {
-              "example": "<app-client-id>",
-              "type": "string"
-            },
-            "github_app_id": {
-              "example": "<app-id>",
-              "type": "string"
-            },
-            "github_app_installation_id": {
-              "example": "<app-installation-id>",
-              "type": "string"
-            },
-            "github_app_private_pem_path": {
-              "example": "<path-to-private-pem-file>",
-              "type": "string"
-            }
-          },
-          "required": [
-            "broker_client_url",
-            "github",
-            "github_api",
-            "github_app_client_id",
-            "github_app_id",
-            "github_app_installation_id",
-            "github_app_private_pem_path"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "github-server-app"
-          ],
+        "sonarqube_api_token": {
+          "format": "uuid",
           "type": "string"
         },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
+        "sonarqube_host_url": {
+          "example": "sonarqube.customer.com",
+          "type": "string"
         }
       },
       "required": [
-        "type",
-        "required"
+        "sonarqube_host_url",
+        "sonarqube_api_token"
       ],
       "type": "object"
     },
@@ -1965,134 +1746,21 @@
       ],
       "type": "object"
     },
-    "WorkloadAttributes": {
+    "BitbucketServerAttributes": {
       "properties": {
         "required": {
-          "properties": {
-            "workload_internal_uri": {
-              "type": "string"
-            },
-            "workload_type_id": {
-              "format": "uuid",
-              "type": "string"
-            }
-          },
-          "required": [
-            "workload_type_id",
-            "workload_internal_uri"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "workload"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "BrokerContextResource": {
-      "additionalProperties": true,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/BrokerContextAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "readOnly": true,
-          "type": "string"
-        },
-        "relationships": {
-          "allOf": [
+          "oneOf": [
             {
-              "$ref": "#/components/schemas/ConnectionRelationships__0"
+              "$ref": "#/components/schemas/BitbucketServer"
             },
             {
-              "$ref": "#/components/schemas/AppliedIntegrationsRelationships"
+              "$ref": "#/components/schemas/BitbucketServerBearerAuth"
             }
           ]
         },
         "type": {
           "enum": [
-            "broker_context"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "attributes",
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
-    "AppliedIntegrationsRelationships": {
-      "additionalProperties": true,
-      "properties": {
-        "applied_integrations": {
-          "items": {
-            "$ref": "#/components/schemas/AppliedIntegrationRelationship"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "applied_integrations"
-      ],
-      "type": "object"
-    },
-    "HarborCrAttributes": {
-      "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "cr_agent_url": {
-              "example": "https://<agent-host>:<agent-port>",
-              "type": "string"
-            },
-            "cr_base": {
-              "type": "string"
-            },
-            "cr_password": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "cr_username": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "cr_base",
-            "cr_username",
-            "cr_password",
-            "broker_client_url",
-            "cr_agent_url"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "harbor-cr"
+            "bitbucket-server"
           ],
           "type": "string"
         },
@@ -2109,107 +1777,20 @@
       ],
       "type": "object"
     },
-    "GitlabCrAttributes": {
+    "JiraBearerAuth": {
       "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "cr_agent_url": {
-              "example": "https://<agent-host>:<agent-port>",
-              "type": "string"
-            },
-            "cr_base": {
-              "type": "string"
-            },
-            "cr_password": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "cr_username": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "cr_base",
-            "cr_username",
-            "cr_password",
-            "broker_client_url",
-            "cr_agent_url"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "gitlab-cr"
-          ],
+        "jira_hostname": {
+          "example": "jira.yourdomain.com",
           "type": "string"
         },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
+        "jira_pat": {
+          "format": "uuid",
+          "type": "string"
         }
       },
       "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "AllAppRiskAttributes": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/CheckmarxAttributes"
-        },
-        {
-          "$ref": "#/components/schemas/SonarqubeAttributes"
-        }
-      ]
-    },
-    "GitLabAttributes": {
-      "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "gitlab": {
-              "example": "gitlab.yourdomain.com",
-              "type": "string"
-            },
-            "gitlab_token": {
-              "format": "uuid",
-              "type": "string"
-            }
-          },
-          "required": [
-            "broker_client_url",
-            "gitlab",
-            "gitlab_token"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "gitlab"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
+        "jira_hostname",
+        "jira_pat"
       ],
       "type": "object"
     },
@@ -2326,7 +1907,75 @@
       ],
       "type": "object"
     },
-    "AcrAttributes": {
+    "AzureReposAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "azure_repos_host": {
+              "example": "my-azure-repos-host/tfs",
+              "type": "string"
+            },
+            "azure_repos_org": {
+              "example": "<username>:<password>@<yourdomain.artifactory.com>/artifactory",
+              "type": "string"
+            },
+            "azure_repos_token": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            }
+          },
+          "required": [
+            "azure_repos_host",
+            "azure_repos_org",
+            "azure_repos_token",
+            "broker_client_url"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "azure-repos"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "CommonConnectionResponseAttributes": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/ConnectionAttributes"
+        },
+        {
+          "$ref": "#/components/schemas/ConfigurationResponseAttributes"
+        }
+      ]
+    },
+    "AllAppRiskAttributes": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/CheckmarxAttributes"
+        },
+        {
+          "$ref": "#/components/schemas/SonarqubeAttributes"
+        }
+      ]
+    },
+    "QuayCrAttributes": {
       "properties": {
         "required": {
           "properties": {
@@ -2360,7 +2009,7 @@
         },
         "type": {
           "enum": [
-            "acr"
+            "quay-cr"
           ],
           "type": "string"
         },
@@ -2377,30 +2026,102 @@
       ],
       "type": "object"
     },
-    "BitbucketServer": {
+    "Jira": {
       "properties": {
-        "bitbucket": {
-          "example": "bitbucket.yourdomain.com",
+        "jira_hostname": {
+          "example": "jira.yourdomain.com",
           "type": "string"
         },
-        "bitbucket_password": {
+        "jira_password": {
           "format": "uuid",
           "type": "string"
         },
-        "bitbucket_username": {
-          "example": "<username>",
-          "type": "string"
-        },
-        "broker_client_url": {
-          "example": "https://<broker.client.hostname>:<port>",
+        "jira_username": {
+          "example": "<jira-username>",
           "type": "string"
         }
       },
       "required": [
-        "bitbucket",
-        "bitbucket_password",
-        "bitbucket_username",
-        "broker_client_url"
+        "jira_hostname",
+        "jira_password",
+        "jira_username"
+      ],
+      "type": "object"
+    },
+    "AppliedIntegrationRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "properties": {
+            "id": {
+              "description": "Associated item id",
+              "type": "string"
+            },
+            "org_id": {
+              "description": "Associated org id",
+              "type": "string"
+            },
+            "type": {
+              "description": "Associated item type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "org_id",
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "BrokerContextAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "context"
+      ],
+      "type": "object"
+    },
+    "JiraAttributes": {
+      "properties": {
+        "required": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Jira"
+            },
+            {
+              "$ref": "#/components/schemas/JiraBearerAuth"
+            }
+          ]
+        },
+        "type": {
+          "enum": [
+            "jira"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
       ],
       "type": "object"
     },
@@ -2431,38 +2152,198 @@
       ],
       "type": "object"
     },
-    "AzureReposAttributes": {
+    "SecretAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "encrypted": {
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "nonce": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nonce",
+        "encrypted",
+        "expires_at"
+      ],
+      "type": "object"
+    },
+    "CommonConnectionAttributes": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/ConnectionAttributes"
+        },
+        {
+          "$ref": "#/components/schemas/ConfigurationAttributes"
+        }
+      ]
+    },
+    "DockerHubAttributes": {
       "properties": {
         "required": {
           "properties": {
-            "azure_repos_host": {
-              "example": "my-azure-repos-host/tfs",
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
               "type": "string"
             },
-            "azure_repos_org": {
-              "example": "<username>:<password>@<yourdomain.artifactory.com>/artifactory",
+            "cr_agent_url": {
+              "example": "https://<agent-host>:<agent-port>",
               "type": "string"
             },
-            "azure_repos_token": {
+            "cr_base": {
+              "type": "string"
+            },
+            "cr_password": {
               "format": "uuid",
               "type": "string"
             },
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
+            "cr_username": {
               "type": "string"
             }
           },
           "required": [
-            "azure_repos_host",
-            "azure_repos_org",
-            "azure_repos_token",
-            "broker_client_url"
+            "cr_base",
+            "cr_username",
+            "cr_password",
+            "broker_client_url",
+            "cr_agent_url"
           ],
           "type": "object"
         },
         "type": {
           "enum": [
-            "azure-repos"
+            "docker-hub"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "GitlabCrAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "cr_agent_url": {
+              "example": "https://<agent-host>:<agent-port>",
+              "type": "string"
+            },
+            "cr_base": {
+              "type": "string"
+            },
+            "cr_password": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "cr_username": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cr_base",
+            "cr_username",
+            "cr_password",
+            "broker_client_url",
+            "cr_agent_url"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "gitlab-cr"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "NexusAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "base_nexus_url": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "base_nexus_url"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "nexus"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "ConfigurationResponseAttributes": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/GenericConfigurationAttributes"
+        }
+      ]
+    },
+    "AppRiskAttributes": {
+      "properties": {
+        "required": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/CheckmarxAttributes"
+            },
+            {
+              "$ref": "#/components/schemas/SonarqubeAttributes"
+            },
+            {
+              "$ref": "#/components/schemas/AllAppRiskAttributes"
+            }
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "apprisk"
           ],
           "type": "string"
         },
@@ -2542,172 +2423,34 @@
       ],
       "type": "object"
     },
-    "GitHubEnterpriseAttributes": {
+    "BitbucketServer": {
       "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "github": {
-              "example": "ghe.yourdomain.com",
-              "type": "string"
-            },
-            "github_token": {
-              "format": "uuid",
-              "type": "string"
-            }
-          },
-          "required": [
-            "broker_client_url",
-            "github",
-            "github_token"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "github-enterprise"
-          ],
+        "bitbucket": {
+          "example": "bitbucket.yourdomain.com",
           "type": "string"
         },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "CommonConnectionResponseAttributes": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/ConnectionAttributes"
-        },
-        {
-          "$ref": "#/components/schemas/ConfigurationResponseAttributes"
-        }
-      ]
-    },
-    "GitHubAttributes": {
-      "properties": {
-        "required": {
-          "properties": {
-            "broker_client_url": {
-              "example": "https://<broker.client.hostname>:<port>",
-              "type": "string"
-            },
-            "github_token": {
-              "format": "uuid",
-              "type": "string"
-            }
-          },
-          "required": [
-            "broker_client_url",
-            "github_token"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "github"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "JiraAttributes": {
-      "properties": {
-        "required": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/Jira"
-            },
-            {
-              "$ref": "#/components/schemas/JiraBearerAuth"
-            }
-          ]
-        },
-        "type": {
-          "enum": [
-            "jira"
-          ],
-          "type": "string"
-        },
-        "validations": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "type",
-        "required"
-      ],
-      "type": "object"
-    },
-    "ConnectionRelationships__0": {
-      "additionalProperties": true,
-      "properties": {
-        "broker_connections": {
-          "items": {
-            "$ref": "#/components/schemas/ConnectionRelationship"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "broker_connections"
-      ],
-      "type": "object"
-    },
-    "CheckmarxAttributes": {
-      "properties": {
-        "checkmarx": {
-          "example": "checkmarx.customer.com",
-          "type": "string"
-        },
-        "checkmarx_password": {
+        "bitbucket_password": {
           "format": "uuid",
           "type": "string"
         },
-        "checkmarx_username": {
+        "bitbucket_username": {
           "example": "<username>",
+          "type": "string"
+        },
+        "broker_client_url": {
+          "example": "https://<broker.client.hostname>:<port>",
           "type": "string"
         }
       },
       "required": [
-        "checkmarx",
-        "checkmarx_password",
-        "checkmarx_username"
+        "bitbucket",
+        "bitbucket_password",
+        "bitbucket_username",
+        "broker_client_url"
       ],
       "type": "object"
     },
-    "GcrAttributes": {
+    "GithubCrAttributes": {
       "properties": {
         "required": {
           "properties": {
@@ -2741,7 +2484,7 @@
         },
         "type": {
           "enum": [
-            "gcr"
+            "github-cr"
           ],
           "type": "string"
         },
@@ -2758,21 +2501,23 @@
       ],
       "type": "object"
     },
-    "BitbucketServerAttributes": {
+    "ArtifactoryAttributes": {
       "properties": {
         "required": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/BitbucketServer"
-            },
-            {
-              "$ref": "#/components/schemas/BitbucketServerBearerAuth"
+          "properties": {
+            "artifactory_url": {
+              "format": "uuid",
+              "type": "string"
             }
-          ]
+          },
+          "required": [
+            "artifactory_url"
+          ],
+          "type": "object"
         },
         "type": {
           "enum": [
-            "bitbucket-server"
+            "artifactory"
           ],
           "type": "string"
         },
@@ -2788,11 +2533,266 @@
         "required"
       ],
       "type": "object"
+    },
+    "NexusCrAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "cr_agent_url": {
+              "example": "https://<agent-host>:<agent-port>",
+              "type": "string"
+            },
+            "cr_base": {
+              "type": "string"
+            },
+            "cr_password": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "cr_username": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cr_base",
+            "cr_username",
+            "cr_password",
+            "broker_client_url",
+            "cr_agent_url"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "nexus-cr"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "BrokerConnectionResponseResource": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/CommonConnectionResponseAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "readOnly": true,
+          "type": "string"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/components/schemas/BrokerContextResource"
+          },
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "broker_connection"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "attributes",
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "GitLabAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "gitlab": {
+              "example": "gitlab.yourdomain.com",
+              "type": "string"
+            },
+            "gitlab_token": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "broker_client_url",
+            "gitlab",
+            "gitlab_token"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "gitlab"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "GitHubServerAppAttributes": {
+      "properties": {
+        "required": {
+          "properties": {
+            "broker_client_url": {
+              "example": "https://<broker.client.hostname>:<port>",
+              "type": "string"
+            },
+            "github": {
+              "example": "ghe.yourdomain.com",
+              "type": "string"
+            },
+            "github_api": {
+              "example": "api.ghe.yourdomain.com",
+              "type": "string"
+            },
+            "github_app_client_id": {
+              "example": "<app-client-id>",
+              "type": "string"
+            },
+            "github_app_id": {
+              "example": "<app-id>",
+              "type": "string"
+            },
+            "github_app_installation_id": {
+              "example": "<app-installation-id>",
+              "type": "string"
+            },
+            "github_app_private_pem_path": {
+              "example": "<path-to-private-pem-file>",
+              "type": "string"
+            }
+          },
+          "required": [
+            "broker_client_url",
+            "github",
+            "github_api",
+            "github_app_client_id",
+            "github_app_id",
+            "github_app_installation_id",
+            "github_app_private_pem_path"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "github-server-app"
+          ],
+          "type": "string"
+        },
+        "validations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "GenericConfigurationAttributes": {
+      "properties": {
+        "configuration": {
+          "properties": {
+            "required": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": {
+              "type": "string"
+            },
+            "validations": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "type",
+            "required"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "configuration"
+      ],
+      "type": "object"
+    },
+    "BrokerContextResource": {
+      "additionalProperties": true,
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/BrokerContextAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "readOnly": true,
+          "type": "string"
+        },
+        "relationships": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/ConnectionRelationships__0"
+            },
+            {
+              "$ref": "#/components/schemas/AppliedIntegrationsRelationships"
+            }
+          ]
+        },
+        "type": {
+          "enum": [
+            "broker_context"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "attributes",
+        "id",
+        "type"
+      ],
+      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

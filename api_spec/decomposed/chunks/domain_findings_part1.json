@@ -1,0 +1,865 @@
+{
+  "tag": "Findings",
+  "endpoint_count": 3,
+  "schema_count": 14,
+  "endpoints_summary": [
+    {
+      "method": "GET",
+      "path": "/orgs/{org_id}/document_jobs/{job_id}",
+      "operation_id": "getFindingsDocumentJob",
+      "summary": "Get a findings-document job. (Early Access)"
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/{org_id}/documents/{document_id}",
+      "operation_id": "getDocument",
+      "summary": "Get a completed findings document. (Early Access)"
+    },
+    {
+      "method": "POST",
+      "path": "/orgs/{org_id}/findings/documents",
+      "operation_id": "createTestFindingsDoc",
+      "summary": "Create a new findings document. (Early Access)"
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/orgs/{org_id}/document_jobs/{job_id}",
+      "method": "GET",
+      "operation_id": "getFindingsDocumentJob",
+      "summary": "Get a findings-document job. (Early Access)",
+      "details": {
+        "description": "Get a Document Conversion job.\n\nThe Findings API is Asynchronous, and Document conversions begun through the API\nare assigned a Job ID which references the in-progress document conversion. The\nJob ID is provided in a successful response from the CreateTestFindingsDoc or CreateComponentFindingsDoc\nendpoint.\n\nThis endpoint is used to poll for the status of a document conversion using its\nassociated Job ID.\n\nWhen the Job is Finished and the Document is ready for consumption,\na Related link will be populated in the response with a link to the finished document along\nwith its id that can be used to call the getDocument endpoint.\n\n#### Required permissions\n\n- `View Organization (org.read)`",
+        "operationId": "getFindingsDocumentJob",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.request_id"
+          },
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.interaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.version"
+          },
+          {
+            "description": "Snyk Org ID under which to run or query information\nabout a Job or Test.",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Job ID returned from the Test API to query.",
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/FindingsDocumentJobData"
+                    },
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/io.snyk.api.common.JsonApi"
+                    },
+                    "links": {
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                      },
+                      "properties": {
+                        "related": {
+                          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                        },
+                        "self": {
+                          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/io.snyk.api.common.Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "jsonapi",
+                    "links"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful API response with a single resource",
+            "headers": {
+              "deprecation": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-lifecycle-stage": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-requested": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-served": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "sunset": {
+                "description": "A header containing the date of when the underlying endpoint will be removed. This header is only present if the endpoint has been deprecated. For information purposes only. Returned as a date in the format: YYYY-MM-DD",
+                "example": "2021-08-02",
+                "schema": {
+                  "format": "date",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "303": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/FindingsDocumentJobData"
+                    },
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/io.snyk.api.common.JsonApi"
+                    },
+                    "links": {
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                      },
+                      "properties": {
+                        "related": {
+                          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                        },
+                        "self": {
+                          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/io.snyk.api.common.Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "jsonapi",
+                    "links"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Redirect to another resource after async processing.",
+            "headers": {
+              "deprecation": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-lifecycle-stage": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-requested": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-served": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "sunset": {
+                "description": "A header containing the date of when the underlying endpoint will be removed. This header is only present if the endpoint has been deprecated. For information purposes only. Returned as a date in the format: YYYY-MM-DD",
+                "example": "2021-08-02",
+                "schema": {
+                  "format": "date",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/io.snyk.api.common.ErrorDocument"
+                }
+              }
+            },
+            "description": "Invalid input",
+            "headers": {
+              "deprecation": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-lifecycle-stage": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-requested": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-served": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "sunset": {
+                "description": "A header containing the date of when the underlying endpoint will be removed. This header is only present if the endpoint has been deprecated. For information purposes only. Returned as a date in the format: YYYY-MM-DD",
+                "example": "2021-08-02",
+                "schema": {
+                  "format": "date",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a findings-document job. (Early Access)",
+        "tags": [
+          "Findings"
+        ],
+        "x-snyk-api-lifecycle": "released",
+        "x-snyk-api-releases": [
+          "2024-10-15~beta",
+          "2026-09-09~beta"
+        ],
+        "x-snyk-api-resource": "tests",
+        "x-snyk-api-stability": "beta",
+        "x-snyk-api-version": "2026-09-09~beta",
+        "x-stability-level": "beta"
+      }
+    },
+    {
+      "path": "/orgs/{org_id}/documents/{document_id}",
+      "method": "GET",
+      "operation_id": "getDocument",
+      "summary": "Get a completed findings document. (Early Access)",
+      "details": {
+        "description": "Get a completed findings document.\n\nA Document returned through this endpoint is intended to\nbe findings converted to a specified document type using the\nDocument ID returned from the getFindingsDocumentJob endpoint.\n\nThe document's raw bytes are streamed back directly in the response body.\n\n#### Required permissions\n\n- `View Organization (org.read)`",
+        "operationId": "getDocument",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.request_id"
+          },
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.interaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.version"
+          },
+          {
+            "description": "Snyk Org ID under which to run or query information\nabout a Job or Test.",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/DocumentIdParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Response from the Findings API to download a completed document."
+          },
+          "400": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/io.snyk.api.common.ErrorDocument"
+                }
+              }
+            },
+            "description": "Invalid input",
+            "headers": {
+              "deprecation": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-lifecycle-stage": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-requested": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-served": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "sunset": {
+                "description": "A header containing the date of when the underlying endpoint will be removed. This header is only present if the endpoint has been deprecated. For information purposes only. Returned as a date in the format: YYYY-MM-DD",
+                "example": "2021-08-02",
+                "schema": {
+                  "format": "date",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a completed findings document. (Early Access)",
+        "tags": [
+          "Findings"
+        ],
+        "x-snyk-api-lifecycle": "released",
+        "x-snyk-api-releases": [
+          "2024-10-15~beta",
+          "2026-09-09~beta"
+        ],
+        "x-snyk-api-resource": "tests",
+        "x-snyk-api-stability": "beta",
+        "x-snyk-api-version": "2026-09-09~beta",
+        "x-stability-level": "beta"
+      }
+    },
+    {
+      "path": "/orgs/{org_id}/findings/documents",
+      "method": "POST",
+      "operation_id": "createTestFindingsDoc",
+      "summary": "Create a new findings document. (Early Access)",
+      "details": {
+        "description": "Create a new findings document using a TestID and non-required ComponentID.\n\nProvide a test ID to start the process for converting this test's\nfindings (or a component's findings with an additional component ID)into a document of a given\nformat (SARIF or CycloneDX). A Job ID is returned that can be used to poll for the completion of the\ndocument conversion via GetFindingsDocumentJob.\n\n#### Required permissions\n\n- `View Organization (org.read)`\n\n- `Test packages (org.package.test)`",
+        "operationId": "createTestFindingsDoc",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.request_id"
+          },
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.interaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/io.snyk.api.request.SnykApiRequest.version"
+          },
+          {
+            "description": "Snyk Org ID under which to run or query information\nabout a Job or Test.",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFindingsDocumentRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "attributes": {
+                          "$ref": "#/components/schemas/FindingsDocumentJobAttributes"
+                        },
+                        "id": {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        "type": {
+                          "enum": [
+                            "findings_document_jobs"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id",
+                        "attributes"
+                      ],
+                      "type": "object"
+                    },
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/io.snyk.api.common.JsonApi"
+                    },
+                    "links": {
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                      },
+                      "properties": {
+                        "related": {
+                          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                        },
+                        "self": {
+                          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/io.snyk.api.common.Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "jsonapi",
+                    "links"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The request has been accepted for processing, but processing has not yet completed.",
+            "headers": {
+              "content-location": {
+                "description": "A pointer to the newly created Test resource",
+                "required": true,
+                "schema": {
+                  "format": "string",
+                  "type": "string"
+                }
+              },
+              "deprecation": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-lifecycle-stage": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-requested": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-served": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "sunset": {
+                "description": "A header containing the date of when the underlying endpoint will be removed. This header is only present if the endpoint has been deprecated. For information purposes only. Returned as a date in the format: YYYY-MM-DD",
+                "example": "2021-08-02",
+                "schema": {
+                  "format": "date",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/io.snyk.api.common.ErrorDocument"
+                }
+              }
+            },
+            "description": "Invalid input",
+            "headers": {
+              "deprecation": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-lifecycle-stage": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-requested": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "snyk-version-served": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "sunset": {
+                "description": "A header containing the date of when the underlying endpoint will be removed. This header is only present if the endpoint has been deprecated. For information purposes only. Returned as a date in the format: YYYY-MM-DD",
+                "example": "2021-08-02",
+                "schema": {
+                  "format": "date",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a new findings document. (Early Access)",
+        "tags": [
+          "Findings"
+        ],
+        "x-snyk-api-lifecycle": "released",
+        "x-snyk-api-releases": [
+          "2024-10-15~beta",
+          "2026-09-09~beta"
+        ],
+        "x-snyk-api-resource": "tests",
+        "x-snyk-api-stability": "beta",
+        "x-snyk-api-version": "2026-09-09~beta",
+        "x-stability-level": "beta"
+      }
+    }
+  ],
+  "schemas": {
+    "io.snyk.api.common.Meta": {
+      "additionalProperties": {},
+      "description": "Free-form object that may contain non-standard information.",
+      "type": "object"
+    },
+    "io.snyk.api.common.Error": {
+      "properties": {
+        "code": {
+          "description": "An application-specific error code, expressed as a string value.",
+          "type": "string"
+        },
+        "detail": {
+          "description": "A human-readable explanation specific to this occurrence of the problem.",
+          "type": "string"
+        },
+        "id": {
+          "description": "A unique identifier for this particular occurrence of the problem.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "links": {
+          "$ref": "#/components/schemas/io.snyk.api.common.ErrorLink"
+        },
+        "meta": {
+          "type": "object"
+        },
+        "source": {
+          "properties": {
+            "parameter": {
+              "type": "string"
+            },
+            "pointer": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "status": {
+          "description": "The HTTP status code applicable to this problem, expressed as a string value.",
+          "pattern": "^[45]\\d\\d$",
+          "type": "string"
+        },
+        "title": {
+          "description": "A short, human-readable summary of the problem that SHOULD NOT change from occurrence to occurrence of the problem, except for purposes of localization.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "io.snyk.api.common.LinkString": {
+      "format": "uri",
+      "type": "string"
+    },
+    "io.snyk.api.common.ErrorLink": {
+      "additionalProperties": {
+        "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+      },
+      "description": "A link that leads to further details about this particular occurrance of the problem.",
+      "properties": {
+        "about": {
+          "$ref": "#/components/schemas/io.snyk.api.common.LinkProperty"
+        }
+      },
+      "type": "object"
+    },
+    "FindingsDocumentJobData": {
+      "description": "FindingsDocumentJobData represents a Findings-document Job resource\nobject.",
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/FindingsDocumentJobAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "findings_document_jobs"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "attributes",
+        "type"
+      ],
+      "type": "object"
+    },
+    "io.snyk.api.common.JsonApi": {
+      "properties": {
+        "version": {
+          "description": "Version of the JSON API specification this server supports.",
+          "enum": [
+            "1.0"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "type": "object"
+    },
+    "FindingsDocumentJobAttributes": {
+      "description": "FindingsDocumentJobAttributes represents the attributes of a\nFindings-document-generation Job resource.",
+      "properties": {
+        "component_id": {
+          "description": "The ID of the component to generate a document for.",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Creation time of the job resource.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "error": {
+          "description": "An error message to inform the customer of any issues that\nhappened while processing the job.",
+          "type": "string"
+        },
+        "format": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/DocumentFormat"
+            }
+          ],
+          "description": "The format requested for the generated document."
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/TestExecutionStates"
+            }
+          ],
+          "description": "State of the document conversion job, whether it is pending, running, complete or errored."
+        },
+        "test_id": {
+          "description": "The ID of the test to generate a document for.",
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "format",
+        "created_at",
+        "test_id"
+      ],
+      "type": "object"
+    },
+    "DocumentFormat": {
+      "description": "Available formats findings can be converted into.",
+      "enum": [
+        "sarif",
+        "cyclonedx",
+        "snyk_schema"
+      ],
+      "type": "string"
+    },
+    "TestExecutionStates": {
+      "enum": [
+        "pending",
+        "started",
+        "finished",
+        "errored"
+      ],
+      "type": "string"
+    },
+    "CreateFindingsDocumentRequestBody": {
+      "description": "Request body for creating a new findings document.",
+      "properties": {
+        "data": {
+          "properties": {
+            "attributes": {
+              "$ref": "#/components/schemas/FindingsDocumentAttributes"
+            },
+            "type": {
+              "enum": [
+                "findings_document_requests"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "io.snyk.api.common.LinkObject": {
+      "properties": {
+        "href": {
+          "$ref": "#/components/schemas/io.snyk.api.common.LinkString"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/io.snyk.api.common.Meta"
+        }
+      },
+      "required": [
+        "href"
+      ],
+      "type": "object"
+    },
+    "io.snyk.api.common.LinkProperty": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/io.snyk.api.common.LinkString"
+        },
+        {
+          "$ref": "#/components/schemas/io.snyk.api.common.LinkObject"
+        }
+      ]
+    },
+    "FindingsDocumentAttributes": {
+      "description": "Attributes for creating a new findings document.",
+      "properties": {
+        "component_id": {
+          "description": "The ID of the component to generate a document for.",
+          "type": "string"
+        },
+        "format": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/DocumentFormat"
+            }
+          ],
+          "description": "Desired output format for the generated Findings document."
+        },
+        "test_id": {
+          "description": "The ID of the test to generate a document for.",
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "test_id"
+      ],
+      "type": "object"
+    },
+    "io.snyk.api.common.ErrorDocument": {
+      "properties": {
+        "errors": {
+          "items": {
+            "$ref": "#/components/schemas/io.snyk.api.common.Error"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/io.snyk.api.common.JsonApi"
+        }
+      },
+      "required": [
+        "jsonapi",
+        "errors"
+      ],
+      "type": "object"
+    }
+  },
+  "referenced_common_schemas": []
+}

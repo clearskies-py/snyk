@@ -23,6 +23,7 @@
       "operation_id": "getCatalogProgress",
       "summary": "Get collective learning progress (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Retrieves aggregated counts of users' lesson or learning path statuses (completed, in progress, todo) across all catalog resources for an organization.\n\n#### Required permissions\n\n- `View Organization Snyk Learn Reports (org.learn_report.read)`",
         "operationId": "getCatalogProgress",
         "parameters": [
@@ -129,6 +130,7 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     },
@@ -138,6 +140,7 @@
       "operation_id": "getUsersProgress",
       "summary": "Get individual user learning progress (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Retrieves detailed learning progress status per user, including completion dates and history for each catalog resource.\n\n#### Required permissions\n\n- `View Organization Snyk Learn Reports (org.learn_report.read)`",
         "operationId": "getUsersProgress",
         "parameters": [
@@ -259,23 +262,44 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     }
   ],
   "schemas": {
-    "ProgressRelationships": {
+    "CatalogProgress": {
       "properties": {
-        "catalog": {
-          "$ref": "#/components/schemas/CatalogRelationship"
+        "attributes": {
+          "$ref": "#/components/schemas/CatalogProgressAttributes"
         },
-        "user": {
-          "$ref": "#/components/schemas/UserRelationship"
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "relationships": {
+          "properties": {
+            "catalog": {
+              "$ref": "#/components/schemas/CatalogRelationship"
+            }
+          },
+          "required": [
+            "catalog"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "progress"
+          ],
+          "type": "string"
         }
       },
       "required": [
-        "user",
-        "catalog"
+        "id",
+        "type",
+        "attributes",
+        "relationships"
       ],
       "type": "object"
     },
@@ -319,164 +343,6 @@
         "todo_count",
         "in_progress_count",
         "completed_count"
-      ],
-      "type": "object"
-    },
-    "UsersProgress": {
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/UsersProgressAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "relationships": {
-          "$ref": "#/components/schemas/ProgressRelationships"
-        },
-        "type": {
-          "enum": [
-            "progress"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "attributes",
-        "relationships"
-      ],
-      "type": "object"
-    },
-    "CatalogProgress": {
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/CatalogProgressAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "relationships": {
-          "properties": {
-            "catalog": {
-              "$ref": "#/components/schemas/CatalogRelationship"
-            }
-          },
-          "required": [
-            "catalog"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "progress"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "attributes",
-        "relationships"
-      ],
-      "type": "object"
-    },
-    "CatalogProgressResponse": {
-      "properties": {
-        "data": {
-          "items": {
-            "$ref": "#/components/schemas/CatalogProgress"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        },
-        "meta": {
-          "properties": {
-            "total_org_members": {
-              "description": "Total number of organization members for which the progress report is generated",
-              "minimum": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "total_org_members"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "jsonapi",
-        "links",
-        "data"
-      ],
-      "type": "object"
-    },
-    "UsersProgressAttributes": {
-      "properties": {
-        "completion_date": {
-          "format": "date-time",
-          "type": "string"
-        },
-        "completion_history": {
-          "items": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "is_expired": {
-          "type": "boolean"
-        },
-        "resource": {
-          "enum": [
-            "learning_path",
-            "lesson"
-          ],
-          "type": "string"
-        },
-        "status": {
-          "enum": [
-            "completed",
-            "inProgress",
-            "todo"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "status",
-        "resource",
-        "completion_history"
-      ],
-      "type": "object"
-    },
-    "UsersProgressResponse": {
-      "properties": {
-        "data": {
-          "items": {
-            "$ref": "#/components/schemas/UsersProgress"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "jsonapi",
-        "links",
-        "data"
       ],
       "type": "object"
     },
@@ -594,11 +460,149 @@
         "data"
       ],
       "type": "object"
+    },
+    "UsersProgressResponse": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/UsersProgress"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "jsonapi",
+        "links",
+        "data"
+      ],
+      "type": "object"
+    },
+    "ProgressRelationships": {
+      "properties": {
+        "catalog": {
+          "$ref": "#/components/schemas/CatalogRelationship"
+        },
+        "user": {
+          "$ref": "#/components/schemas/UserRelationship"
+        }
+      },
+      "required": [
+        "user",
+        "catalog"
+      ],
+      "type": "object"
+    },
+    "UsersProgress": {
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/UsersProgressAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/ProgressRelationships"
+        },
+        "type": {
+          "enum": [
+            "progress"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "attributes",
+        "relationships"
+      ],
+      "type": "object"
+    },
+    "CatalogProgressResponse": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/CatalogProgress"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        },
+        "meta": {
+          "properties": {
+            "total_org_members": {
+              "description": "Total number of organization members for which the progress report is generated",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "total_org_members"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "jsonapi",
+        "links",
+        "data"
+      ],
+      "type": "object"
+    },
+    "UsersProgressAttributes": {
+      "properties": {
+        "completion_date": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "completion_history": {
+          "items": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_expired": {
+          "type": "boolean"
+        },
+        "resource": {
+          "enum": [
+            "learning_path",
+            "lesson"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "inProgress",
+            "todo"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "resource",
+        "completion_history"
+      ],
+      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

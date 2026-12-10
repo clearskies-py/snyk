@@ -2172,6 +2172,27 @@
     }
   ],
   "schemas": {
+    "ListBrokerDeploymentsResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/BrokerDeploymentResource"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
     "BrokerDeploymentAttributes": {
       "additionalProperties": false,
       "properties": {
@@ -2235,32 +2256,11 @@
         "type"
       ],
       "type": "object"
-    },
-    "ListBrokerDeploymentsResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "items": {
-            "$ref": "#/components/schemas/BrokerDeploymentResource"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

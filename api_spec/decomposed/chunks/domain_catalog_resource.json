@@ -17,6 +17,7 @@
       "operation_id": "listLearnCatalog",
       "summary": "List and filter Snyk Learn catalog resources (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Returns lessons and learning paths. Optional filters narrow lessons by\nCWE, CVE, Snyk rule, and/or ecosystem.\n\nMultiple identifier params are ANDed by default. Set `best_match=true` for\npriority match: `rules`, then `cves`, then `cwes` (first bucket with\nhits wins). `ecosystem` is applied after identifier matching.\n\nWith filters active, a learning path is returned only if it contains a\nmatching lesson; `attributes.lesson_ids` lists those lessons only.\n\nFor `cwes`, `cves`, and `rules`, pass multiple values comma-separated in\none parameter (e.g. `?cwes=CWE-79,CWE-89`). Repeated parameters\n(e.g. `?cwes=CWE-79&cwes=CWE-89`) are not accepted.\n",
         "operationId": "listLearnCatalog",
         "parameters": [
@@ -130,6 +131,7 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     }
@@ -245,8 +247,8 @@
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

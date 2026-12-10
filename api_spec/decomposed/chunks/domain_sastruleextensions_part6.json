@@ -7,7 +7,7 @@
       "method": "DELETE",
       "path": "/groups/{group_id}/sast/rule_extensions/{rule_extension_id}",
       "operation_id": "deleteSastRuleExtension",
-      "summary": "Delete a SAST rule extension by SAST rule extension ID"
+      "summary": "Delete a SAST Rule Extension by SAST Rule Extension ID"
     }
   ],
   "endpoints": [
@@ -15,9 +15,9 @@
       "path": "/groups/{group_id}/sast/rule_extensions/{rule_extension_id}",
       "method": "DELETE",
       "operation_id": "deleteSastRuleExtension",
-      "summary": "Delete a SAST rule extension by SAST rule extension ID",
+      "summary": "Delete a SAST Rule Extension by SAST Rule Extension ID",
       "details": {
-        "description": "Delete the SAST rule extension for the requested SAST rule extension ID. Draft rule extensions can be deleted unconditionally. Published rule extensions can only be deleted if they have no assignments. All assignments must be removed before a published rule extension can be deleted.\n\n#### Required permissions\n\n- `group.rule_extension.delete`",
+        "description": "Delete the SAST Rule Extension for the requested SAST Rule Extension ID. Draft Rule Extensions can be deleted unconditionally. Published Rule Extensions can only be deleted if they have no assignments. All assignments must be removed before a published Rule Extension can be deleted.\n\n#### Required permissions\n\n- `group.rule_extension.delete`",
         "operationId": "deleteSastRuleExtension",
         "parameters": [
           {
@@ -50,7 +50,7 @@
         ],
         "responses": {
           "204": {
-            "description": "SAST rule extension deleted successfully.",
+            "description": "SAST Rule Extension deleted successfully.",
             "headers": {
               "deprecation": {
                 "description": "The deprecation date of the underlying endpoint. For more information, please refer to the deprecation header RFC:\nhttps://tools.ietf.org/id/draft-dalal-deprecation-header-01.html\n",
@@ -1288,7 +1288,7 @@
             }
           }
         },
-        "summary": "Delete a SAST rule extension by SAST rule extension ID",
+        "summary": "Delete a SAST Rule Extension by SAST Rule Extension ID",
         "tags": [
           "SastRuleExtensions"
         ],

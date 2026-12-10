@@ -2155,26 +2155,33 @@
     }
   ],
   "schemas": {
-    "SecretAttributes": {
+    "ListBrokerConnectionsResponse": {
       "additionalProperties": false,
       "properties": {
-        "encrypted": {
-          "type": "string"
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/BrokerConnectionResponseResource"
+          },
+          "type": "array"
         },
-        "expires_at": {
-          "format": "date-time",
-          "type": "string"
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
         },
-        "nonce": {
-          "type": "string"
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
         }
       },
       "required": [
-        "nonce",
-        "encrypted",
-        "expires_at"
+        "data"
       ],
       "type": "object"
+    },
+    "ConfigurationResponseAttributes": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/GenericConfigurationAttributes"
+        }
+      ]
     },
     "ConnectionRelationship": {
       "additionalProperties": false,
@@ -2199,6 +2206,37 @@
       },
       "required": [
         "data"
+      ],
+      "type": "object"
+    },
+    "CommonConnectionResponseAttributes": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/ConnectionAttributes"
+        },
+        {
+          "$ref": "#/components/schemas/ConfigurationResponseAttributes"
+        }
+      ]
+    },
+    "AppliedIntegrationsRelationships": {
+      "additionalProperties": true,
+      "properties": {
+        "applied_integrations": {
+          "items": {
+            "$ref": "#/components/schemas/AppliedIntegrationRelationship"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "applied_integrations"
       ],
       "type": "object"
     },
@@ -2232,62 +2270,6 @@
         "type"
       ],
       "type": "object"
-    },
-    "BrokerContextAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "context": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "type": "object"
-        }
-      },
-      "required": [
-        "context"
-      ],
-      "type": "object"
-    },
-    "AppliedIntegrationRelationship": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "properties": {
-            "id": {
-              "description": "Associated item id",
-              "type": "string"
-            },
-            "org_id": {
-              "description": "Associated org id",
-              "type": "string"
-            },
-            "type": {
-              "description": "Associated item type",
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "org_id",
-            "type"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "CommonConnectionResponseAttributes": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/ConnectionAttributes"
-        },
-        {
-          "$ref": "#/components/schemas/ConfigurationResponseAttributes"
-        }
-      ]
     },
     "BrokerContextResource": {
       "additionalProperties": true,
@@ -2324,12 +2306,58 @@
       ],
       "type": "object"
     },
-    "AppliedIntegrationsRelationships": {
+    "AppliedIntegrationRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "properties": {
+            "id": {
+              "description": "Associated item id",
+              "type": "string"
+            },
+            "org_id": {
+              "description": "Associated org id",
+              "type": "string"
+            },
+            "type": {
+              "description": "Associated item type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "org_id",
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "BrokerContextAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "context"
+      ],
+      "type": "object"
+    },
+    "ConnectionRelationships__0": {
       "additionalProperties": true,
       "properties": {
-        "applied_integrations": {
+        "broker_connections": {
           "items": {
-            "$ref": "#/components/schemas/AppliedIntegrationRelationship"
+            "$ref": "#/components/schemas/ConnectionRelationship"
           },
           "type": "array"
         },
@@ -2341,7 +2369,7 @@
         }
       },
       "required": [
-        "applied_integrations"
+        "broker_connections"
       ],
       "type": "object"
     },
@@ -2374,6 +2402,27 @@
       },
       "required": [
         "configuration"
+      ],
+      "type": "object"
+    },
+    "SecretAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "encrypted": {
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "nonce": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nonce",
+        "encrypted",
+        "expires_at"
       ],
       "type": "object"
     },
@@ -2414,60 +2463,11 @@
         "name"
       ],
       "type": "object"
-    },
-    "ConnectionRelationships__0": {
-      "additionalProperties": true,
-      "properties": {
-        "broker_connections": {
-          "items": {
-            "$ref": "#/components/schemas/ConnectionRelationship"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "broker_connections"
-      ],
-      "type": "object"
-    },
-    "ConfigurationResponseAttributes": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/GenericConfigurationAttributes"
-        }
-      ]
-    },
-    "ListBrokerConnectionsResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "items": {
-            "$ref": "#/components/schemas/BrokerConnectionResponseResource"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

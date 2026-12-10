@@ -7,7 +7,7 @@
       "method": "DELETE",
       "path": "/groups/{group_id}/rule_extensions/assignments",
       "operation_id": "deleteAssignments",
-      "summary": "Delete assignments for rule extensions"
+      "summary": "Delete assignments for Rule Extensions"
     },
     {
       "method": "GET",
@@ -19,7 +19,7 @@
       "method": "POST",
       "path": "/groups/{group_id}/rule_extensions/assignments",
       "operation_id": "createAssignments",
-      "summary": "Create bulk assignments for rule extensions"
+      "summary": "Create bulk assignments for Rule Extensions"
     }
   ],
   "endpoints": [
@@ -27,9 +27,9 @@
       "path": "/groups/{group_id}/rule_extensions/assignments",
       "method": "DELETE",
       "operation_id": "deleteAssignments",
-      "summary": "Delete assignments for rule extensions",
+      "summary": "Delete assignments for Rule Extensions",
       "details": {
-        "description": "Delete assignments for rule extensions with Group or Organization scope.\n\n#### Required permissions\n\n- `group.rule_extension.edit`",
+        "description": "Delete assignments for Rule Extensions with Group or Organization scope.\n\n#### Required permissions\n\n- `group.rule_extension.edit`",
         "operationId": "deleteAssignments",
         "parameters": [
           {
@@ -1068,7 +1068,7 @@
             }
           }
         },
-        "summary": "Delete assignments for rule extensions",
+        "summary": "Delete assignments for Rule Extensions",
         "tags": [
           "Assignments"
         ],
@@ -1088,7 +1088,7 @@
       "operation_id": "listAssignments",
       "summary": "List all assignments for a group",
       "details": {
-        "description": "Returns a paginated list of all rule extension assignments for the requested group.\n\n**Pagination:** The `starting_after` and `ending_before` query parameters are mutually exclusive. Providing both will result in a 400 Bad Request response.\n\n**Filtering:** The `org_id` and `group_id` query parameters are mutually exclusive. Providing both will result in a 400 Bad Request response.\n\n#### Required permissions\n\n- `group.rule_extension.read`",
+        "description": "Returns a paginated list of all Rule Extension assignments for the requested group.\n\n**Pagination:** The `starting_after` and `ending_before` query parameters are mutually exclusive. Providing both will result in a 400 Bad Request response.\n\n**Filtering:** The `org_id` and `group_id` query parameters are mutually exclusive. Providing both will result in a 400 Bad Request response.\n\n#### Required permissions\n\n- `group.rule_extension.read`",
         "operationId": "listAssignments",
         "parameters": [
           {
@@ -2414,9 +2414,9 @@
       "path": "/groups/{group_id}/rule_extensions/assignments",
       "method": "POST",
       "operation_id": "createAssignments",
-      "summary": "Create bulk assignments for rule extensions",
+      "summary": "Create bulk assignments for Rule Extensions",
       "details": {
-        "description": "Assign published rule extensions with Group or Organization scope.\n\n#### Required permissions\n\n- `group.rule_extension.edit`",
+        "description": "Assign published Rule Extensions with Group or Organization scope.\n\n#### Required permissions\n\n- `group.rule_extension.edit`",
         "operationId": "createAssignments",
         "parameters": [
           {
@@ -2461,7 +2461,7 @@
         },
         "responses": {
           "204": {
-            "description": "Assignments for rule extension successfully created.",
+            "description": "Assignments for Rule Extension successfully created.",
             "headers": {
               "deprecation": {
                 "description": "The deprecation date of the underlying endpoint. For more information, please refer to the deprecation header RFC:\nhttps://tools.ietf.org/id/draft-dalal-deprecation-header-01.html\n",
@@ -3934,7 +3934,7 @@
             }
           }
         },
-        "summary": "Create bulk assignments for rule extensions",
+        "summary": "Create bulk assignments for Rule Extensions",
         "tags": [
           "Assignments"
         ],
@@ -3950,39 +3950,12 @@
     }
   ],
   "schemas": {
-    "AssignmentsResponseBody": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/AssignmentsResponseData"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/Links"
-        }
-      },
-      "required": [
-        "data",
-        "jsonapi",
-        "links"
-      ],
-      "type": "object"
-    },
     "AssignmentsResponseData": {
       "description": "Array of assignments for the requested group.",
       "items": {
         "$ref": "#/components/schemas/AssignmentResponse"
       },
       "type": "array"
-    },
-    "AssignmentType": {
-      "description": "The type identifier for the \"assignments\" resource.",
-      "enum": [
-        "assignments"
-      ],
-      "type": "string"
     },
     "AssignmentResponse": {
       "additionalProperties": false,
@@ -4010,6 +3983,26 @@
       ],
       "type": "object"
     },
+    "AssignmentsResponseBody": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/AssignmentsResponseData"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/Links"
+        }
+      },
+      "required": [
+        "data",
+        "jsonapi",
+        "links"
+      ],
+      "type": "object"
+    },
     "Assignment": {
       "additionalProperties": false,
       "properties": {
@@ -4023,6 +4016,41 @@
       "required": [
         "type",
         "relationships"
+      ],
+      "type": "object"
+    },
+    "AssignmentScope": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/AssignmentScopeData"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "AssignmentType": {
+      "description": "The type identifier for the \"assignments\" resource.",
+      "enum": [
+        "assignments"
+      ],
+      "type": "string"
+    },
+    "AssignmentScopeData": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/components/schemas/AssignmentScopeId"
+        },
+        "type": {
+          "$ref": "#/components/schemas/AssignmentScopeType"
+        }
+      },
+      "required": [
+        "id",
+        "type"
       ],
       "type": "object"
     },
@@ -4042,6 +4070,18 @@
       ],
       "type": "object"
     },
+    "AssignmentsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/AssignmentsRequestData"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
     "AssignmentRuleExtension": {
       "additionalProperties": false,
       "properties": {
@@ -4053,6 +4093,16 @@
         "data"
       ],
       "type": "object"
+    },
+    "AssignmentsRequestData": {
+      "description": "Array of assignments for the requested rule extensions.",
+      "items": {
+        "$ref": "#/components/schemas/Assignment"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
     },
     "AssignmentRelationships": {
       "additionalProperties": false,
@@ -4086,56 +4136,6 @@
       },
       "required": [
         "created_at"
-      ],
-      "type": "object"
-    },
-    "AssignmentScopeData": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "$ref": "#/components/schemas/AssignmentScopeId"
-        },
-        "type": {
-          "$ref": "#/components/schemas/AssignmentScopeType"
-        }
-      },
-      "required": [
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
-    "AssignmentsRequestData": {
-      "description": "Array of assignments for the requested rule extensions.",
-      "items": {
-        "$ref": "#/components/schemas/Assignment"
-      },
-      "maxItems": 100,
-      "minItems": 1,
-      "type": "array",
-      "uniqueItems": true
-    },
-    "AssignmentScope": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/AssignmentScopeData"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "AssignmentsRequest": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/AssignmentsRequestData"
-        }
-      },
-      "required": [
-        "data"
       ],
       "type": "object"
     }

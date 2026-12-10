@@ -595,39 +595,6 @@
       "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$",
       "type": "string"
     },
-    "SbomResource": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "example": "b68b0b85-d039-4c05-abc0-04eb50ca0fe9",
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "$ref": "#/components/schemas/Types"
-        }
-      },
-      "required": [
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
-    "SbomTestCreateAttributes": {
-      "properties": {
-        "format": {
-          "type": "string"
-        },
-        "sbom": {
-          "additionalProperties": true,
-          "type": "object"
-        }
-      },
-      "required": [
-        "sbom"
-      ],
-      "type": "object"
-    },
     "SbomDocument": {
       "additionalProperties": true,
       "type": "object"
@@ -649,6 +616,39 @@
       "required": [
         "jsonapi",
         "data"
+      ],
+      "type": "object"
+    },
+    "SbomTestCreateAttributes": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "sbom": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "sbom"
+      ],
+      "type": "object"
+    },
+    "SbomResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "example": "b68b0b85-d039-4c05-abc0-04eb50ca0fe9",
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/components/schemas/Types"
+        }
+      },
+      "required": [
+        "id",
+        "type"
       ],
       "type": "object"
     },

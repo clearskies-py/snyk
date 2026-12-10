@@ -7,7 +7,7 @@
       "method": "GET",
       "path": "/groups/{group_id}/sast/rule_extensions/tests/{test_id}/results",
       "operation_id": "getSastImpactTestResult",
-      "summary": "Retrieve the impact test result for a SAST rule extension."
+      "summary": "Retrieve the impact test result for a SAST Rule Extension."
     }
   ],
   "endpoints": [
@@ -15,7 +15,7 @@
       "path": "/groups/{group_id}/sast/rule_extensions/tests/{test_id}/results",
       "method": "GET",
       "operation_id": "getSastImpactTestResult",
-      "summary": "Retrieve the impact test result for a SAST rule extension.",
+      "summary": "Retrieve the impact test result for a SAST Rule Extension.",
       "details": {
         "description": "Get the test result of a Snyk Code project to understand the impact of the input SAST Rule Extension.\n\n#### Required permissions\n\n- `group.rule_extension.read`",
         "operationId": "getSastImpactTestResult",
@@ -71,7 +71,7 @@
                 }
               }
             },
-            "description": "Returns the test results of the input SAST rule extension against a Snyk Code project.",
+            "description": "Returns the test results of the input SAST Rule Extension against a Snyk Code project.",
             "headers": {
               "deprecation": {
                 "description": "The deprecation date of the underlying endpoint. For more information, please refer to the deprecation header RFC:\nhttps://tools.ietf.org/id/draft-dalal-deprecation-header-01.html\n",
@@ -1309,7 +1309,7 @@
             }
           }
         },
-        "summary": "Retrieve the impact test result for a SAST rule extension.",
+        "summary": "Retrieve the impact test result for a SAST Rule Extension.",
         "tags": [
           "SastRuleExtensions"
         ],
@@ -1325,133 +1325,12 @@
     }
   ],
   "schemas": {
-    "SelfLink": {
-      "additionalProperties": false,
-      "example": {
-        "self": "https://example.com/api/this_resource"
-      },
-      "properties": {
-        "self": {
-          "example": "https://example.com/api/resource",
-          "oneOf": [
-            {
-              "description": "A string containing the link\u2019s URL.",
-              "example": "https://example.com/api/resource",
-              "type": "string"
-            },
-            {
-              "additionalProperties": false,
-              "example": {
-                "href": "https://example.com/api/resource"
-              },
-              "properties": {
-                "href": {
-                  "description": "A string containing the link\u2019s URL.",
-                  "example": "https://example.com/api/resource",
-                  "type": "string"
-                },
-                "meta": {
-                  "additionalProperties": true,
-                  "description": "Free-form object that may contain non-standard information.",
-                  "example": {
-                    "key1": "value1",
-                    "key2": {
-                      "sub_key": "sub_value"
-                    },
-                    "key3": [
-                      "array_value1",
-                      "array_value2"
-                    ]
-                  },
-                  "type": "object"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            }
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "SastTestChangeItem": {
-      "additionalProperties": false,
-      "properties": {
-        "file_path": {
-          "description": "The relative path to the primary file associated with the finding",
-          "example": "src/main/java/DemoController.java",
-          "type": "string"
-        },
-        "location": {
-          "$ref": "#/components/schemas/SastTestChangeItemLocation"
-        },
-        "priority_score": {
-          "description": "The calculated priority score for the finding, indicating its relative importance. Scores range from 0 to 1000.",
-          "example": 856,
-          "format": "int32",
-          "maximum": 1000,
-          "type": "integer"
-        },
-        "rule_id": {
-          "description": "The SARIF result.ruleId for the finding, in the format \"<language>/<short_rule_name>\" (e.g. \"javascript/XSS\"). The language prefix can be stripped by the consumer to derive the short rule name.",
-          "example": "javascript/XSS",
-          "type": "string"
-        },
-        "severity": {
-          "description": "Severity level of the issue.",
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ],
-          "example": "medium",
-          "type": "string"
-        }
-      },
-      "required": [
-        "rule_id",
-        "location",
-        "severity",
-        "priority_score",
-        "file_path"
-      ],
-      "type": "object"
-    },
-    "ProjectID": {
-      "description": "The relevant uuid for the project against which to run the test.",
-      "format": "uuid",
-      "type": "string"
-    },
-    "SastRuleExtensionTypes": {
-      "description": "The type of the SAST rule extensions determine the Snyk SAST analysis behavior against the input fully qualified name.",
+    "TestResultsType": {
+      "description": "The type identifier for the \"results\" resource.",
       "enum": [
-        "flows_through_sanitizer",
-        "if_true_sanitizer",
-        "if_false_sanitizer",
-        "any_usage_sanitizer"
+        "results"
       ],
       "type": "string"
-    },
-    "SastTestResultsResponseBody": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/SastTestResultsData"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/SelfLink"
-        }
-      },
-      "required": [
-        "data",
-        "links"
-      ],
-      "type": "object"
     },
     "SastTestResultsAddedFindings": {
       "additionalProperties": false,
@@ -1476,77 +1355,37 @@
       ],
       "type": "object"
     },
-    "TestResultsType": {
-      "description": "The type identifier for the \"results\" resource.",
+    "SastRuleExtensionTypes": {
+      "description": "The type of the SAST rule extensions determine the Snyk SAST analysis behavior against the input fully qualified name.",
       "enum": [
-        "results"
+        "flows_through_sanitizer",
+        "if_true_sanitizer",
+        "if_false_sanitizer",
+        "any_usage_sanitizer"
       ],
       "type": "string"
     },
-    "SastTestResultsRemovedFindings": {
+    "OrgID": {
+      "description": "The org id for the relevant project against which to run the test.",
+      "format": "uuid",
+      "type": "string"
+    },
+    "SastTestResultsResponseBody": {
       "additionalProperties": false,
       "properties": {
-        "changes": {
-          "description": "Details of the findings removed.",
-          "items": {
-            "$ref": "#/components/schemas/SastTestChangeItem"
-          },
-          "type": "array"
+        "data": {
+          "$ref": "#/components/schemas/SastTestResultsData"
         },
-        "count": {
-          "description": "The total number of findings removed as a result of the rule extension.",
-          "example": 4,
-          "format": "int32",
-          "type": "integer"
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/SelfLink"
         }
       },
       "required": [
-        "count",
-        "changes"
-      ],
-      "type": "object"
-    },
-    "TestRuleKeys": {
-      "description": "Array of rule keys for the impact test.",
-      "items": {
-        "maxLength": 200,
-        "type": "string"
-      },
-      "maxItems": 2400,
-      "minItems": 1,
-      "type": "array",
-      "uniqueItems": true
-    },
-    "SastTestChangeItemLocation": {
-      "additionalProperties": false,
-      "description": "Code region where the finding was found.",
-      "properties": {
-        "end_column": {
-          "example": 25,
-          "format": "int32",
-          "type": "integer"
-        },
-        "end_line": {
-          "example": 345,
-          "format": "int32",
-          "type": "integer"
-        },
-        "start_column": {
-          "example": 10,
-          "format": "int32",
-          "type": "integer"
-        },
-        "start_line": {
-          "example": 345,
-          "format": "int32",
-          "type": "integer"
-        }
-      },
-      "required": [
-        "start_line",
-        "start_column",
-        "end_line",
-        "end_column"
+        "data",
+        "links"
       ],
       "type": "object"
     },
@@ -1595,11 +1434,89 @@
       ],
       "type": "object"
     },
-    "SastRuleExtensionFullyQualifiedName": {
-      "description": "The fully qualified name of a function that performs sanitization in your codebase. Should Snyk SAST analysis detect this function being used, issues for the given rule will not be raised.",
-      "maxLength": 1000,
-      "pattern": "^\\S+$",
+    "TestRuleKeys": {
+      "description": "Array of rule keys for the impact test.",
+      "items": {
+        "maxLength": 200,
+        "type": "string"
+      },
+      "maxItems": 2400,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "SastTestChangeItemLocation": {
+      "additionalProperties": false,
+      "description": "Code region where the finding was found.",
+      "properties": {
+        "end_column": {
+          "example": 25,
+          "format": "int32",
+          "type": "integer"
+        },
+        "end_line": {
+          "example": 345,
+          "format": "int32",
+          "type": "integer"
+        },
+        "start_column": {
+          "example": 10,
+          "format": "int32",
+          "type": "integer"
+        },
+        "start_line": {
+          "example": 345,
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_line",
+        "start_column",
+        "end_line",
+        "end_column"
+      ],
+      "type": "object"
+    },
+    "ProjectID": {
+      "description": "The relevant uuid for the project against which to run the test.",
+      "format": "uuid",
       "type": "string"
+    },
+    "SastTestResultsRemovedFindings": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "description": "Details of the findings removed.",
+          "items": {
+            "$ref": "#/components/schemas/SastTestChangeItem"
+          },
+          "type": "array"
+        },
+        "count": {
+          "description": "The total number of findings removed as a result of the rule extension.",
+          "example": 4,
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "SelfLink": {
+      "additionalProperties": false,
+      "example": {
+        "self": "https://example.com/api/this_resource"
+      },
+      "properties": {
+        "self": {
+          "$ref": "#/components/schemas/LinkProperty"
+        }
+      },
+      "type": "object"
     },
     "ProjectCommitSha": {
       "description": "The relevant commit sha for the project against which the test was run.",
@@ -1607,9 +1524,53 @@
       "pattern": "^[0-9a-f]{40}$",
       "type": "string"
     },
-    "OrgID": {
-      "description": "The org id for the relevant project against which to run the test.",
-      "format": "uuid",
+    "SastTestChangeItem": {
+      "additionalProperties": false,
+      "properties": {
+        "file_path": {
+          "description": "The relative path to the primary file associated with the finding",
+          "example": "src/main/java/DemoController.java",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/components/schemas/SastTestChangeItemLocation"
+        },
+        "priority_score": {
+          "description": "The calculated priority score for the finding, indicating its relative importance. Scores range from 0 to 1000.",
+          "example": 856,
+          "format": "int32",
+          "maximum": 1000,
+          "type": "integer"
+        },
+        "rule_id": {
+          "description": "The SARIF result.ruleId for the finding, in the format \"<language>/<short_rule_name>\" (e.g. \"javascript/XSS\"). The language prefix can be stripped by the consumer to derive the short rule name.",
+          "example": "javascript/XSS",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Severity level of the issue.",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "example": "medium",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "location",
+        "severity",
+        "priority_score",
+        "file_path"
+      ],
+      "type": "object"
+    },
+    "SastRuleExtensionFullyQualifiedName": {
+      "description": "The fully qualified name of a function that performs sanitization in your codebase. Should Snyk SAST analysis detect this function being used, issues for the given rule will not be raised.",
+      "maxLength": 1000,
+      "pattern": "^\\S+$",
       "type": "string"
     },
     "SastTestResultsData": {
@@ -1637,6 +1598,7 @@
     }
   },
   "referenced_common_schemas": [
+    "LinkProperty",
     "JsonApi"
   ]
 }

@@ -1678,102 +1678,6 @@
     }
   ],
   "schemas": {
-    "IntegrationRelationship": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "properties": {
-            "id": {
-              "description": "Associated integration id",
-              "type": "string"
-            },
-            "integration_type": {
-              "description": "Associated connection type",
-              "type": "string"
-            },
-            "org_id": {
-              "type": "string"
-            },
-            "type": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "type"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "IntegrationRelationships": {
-      "additionalProperties": false,
-      "properties": {
-        "integrations_relationships": {
-          "items": {
-            "$ref": "#/components/schemas/IntegrationRelationship"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "integrations_relationships"
-      ],
-      "type": "object"
-    },
-    "UpdateBrokerConnectionIntegrationWithContextResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/BrokerConnectionIntegrationWithContextResource"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "BrokerConnectionIntegrationWithContextResource": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "format": "uuid",
-          "readOnly": true,
-          "type": "string"
-        },
-        "relationships": {
-          "$ref": "#/components/schemas/IntegrationRelationships"
-        },
-        "type": {
-          "enum": [
-            "broker_context"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "relationships",
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
     "UpdateBrokerConnectionIntegrationWithContext": {
       "additionalProperties": false,
       "properties": {
@@ -1814,11 +1718,107 @@
         "data"
       ],
       "type": "object"
+    },
+    "IntegrationRelationships": {
+      "additionalProperties": false,
+      "properties": {
+        "integrations_relationships": {
+          "items": {
+            "$ref": "#/components/schemas/IntegrationRelationship"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "integrations_relationships"
+      ],
+      "type": "object"
+    },
+    "BrokerConnectionIntegrationWithContextResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "readOnly": true,
+          "type": "string"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/IntegrationRelationships"
+        },
+        "type": {
+          "enum": [
+            "broker_context"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "relationships",
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "IntegrationRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "properties": {
+            "id": {
+              "description": "Associated integration id",
+              "type": "string"
+            },
+            "integration_type": {
+              "description": "Associated connection type",
+              "type": "string"
+            },
+            "org_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "UpdateBrokerConnectionIntegrationWithContextResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/BrokerConnectionIntegrationWithContextResource"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

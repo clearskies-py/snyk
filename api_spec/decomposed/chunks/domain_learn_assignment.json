@@ -151,6 +151,7 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     },
@@ -160,6 +161,7 @@
       "operation_id": "listOrgAssignments",
       "summary": "Retrieve a list of assignments for an organization (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Allows an admin to obtain a comprehensive list of all assignments within their organization.\n\n#### Required permissions\n\n- `View Organization assignments (org.learn_assignment.read)`",
         "operationId": "listOrgAssignments",
         "parameters": [
@@ -263,6 +265,7 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     },
@@ -272,6 +275,7 @@
       "operation_id": "updateOrgAssignments",
       "summary": "Update due date for assignments in an organization. (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Allows an admin to update the due date for existing assignments within their organization.\n\n#### Required permissions\n\n- `Edit assignments (org.learn_assignment.edit)`",
         "operationId": "updateOrgAssignments",
         "parameters": [
@@ -379,6 +383,7 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     },
@@ -388,6 +393,7 @@
       "operation_id": "createOrgAssignments",
       "summary": "Bulk creation of assignments for users in an organization. (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Allows an admin to create assignments in bulk for all or a subset of users within their organization.\n\n#### Required permissions\n\n- `Create assignments (org.learn_assignment.create)`",
         "operationId": "createOrgAssignments",
         "parameters": [
@@ -467,6 +473,7 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     },
@@ -476,6 +483,7 @@
       "operation_id": "deleteOrgAssignmentsBulk",
       "summary": "Bulk deletion of assignments in an organization (Early Access)",
       "details": {
+        "deprecated": true,
         "description": "Allows an admin to delete multiple assignments within their organization.\n\n**Note**: Assignments that are part of a Learning Program cannot be deleted through this endpoint.\n\n#### Required permissions\n\n- `Delete assignments (org.learn_assignment.delete)`",
         "operationId": "deleteOrgAssignmentsBulk",
         "parameters": [
@@ -584,16 +592,12 @@
         "x-snyk-documentation": {
           "category": "learn"
         },
+        "x-snyk-sunset-eligible": "2026-12-31",
         "x-stability-level": "beta"
       }
     }
   ],
   "schemas": {
-    "Types": {
-      "example": "resource",
-      "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$",
-      "type": "string"
-    },
     "LessonAssignmentRecordAttributes": {
       "allOf": [
         {
@@ -627,78 +631,21 @@
         }
       ]
     },
-    "UpdateAssignmentsPayload": {
+    "AssignmentCreationResource": {
       "properties": {
-        "assignments_ids": {
-          "items": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "type": "array"
+        "attributes": {
+          "$ref": "#/components/schemas/AssignmentCreationAttributes"
         },
-        "due_date": {
-          "format": "date",
+        "type": {
+          "enum": [
+            "lesson_assignment"
+          ],
           "type": "string"
         }
       },
       "required": [
-        "assignments_ids",
-        "due_date"
-      ],
-      "type": "object"
-    },
-    "CreateAssignmentsPayload": {
-      "properties": {
-        "contact_email": {
-          "description": "Custom contact email to display in email templates when customized_contact_details is true",
-          "format": "email",
-          "type": "string"
-        },
-        "contact_name": {
-          "description": "Custom contact name to display in email templates when customized_contact_details is true",
-          "type": "string"
-        },
-        "customized_contact_details": {
-          "default": false,
-          "description": "Flag to indicate if custom contact details should be used in email templates",
-          "type": "boolean"
-        },
-        "data": {
-          "description": "Array of assignment creation objects. Must contain at least one assignment.",
-          "items": {
-            "$ref": "#/components/schemas/AssignmentCreationResource"
-          },
-          "minItems": 1,
-          "type": "array"
-        },
-        "due_date": {
-          "format": "date",
-          "type": "string"
-        },
-        "email_custom_message": {
-          "description": "Custom message given by assignment creator for email notification.",
-          "type": "string"
-        },
-        "email_notification": {
-          "description": "Email notification is enabled or not for new assignment creation",
-          "type": "boolean"
-        },
-        "email_receive_copy": {
-          "description": "Assigner will receive a copy of the email",
-          "type": "boolean"
-        },
-        "reset_learning_progress": {
-          "description": "Global flag to reset progress for all lesson assignments in the request",
-          "type": "boolean"
-        },
-        "reset_progress_before": {
-          "description": "Reset progress for all lesson assignments before this date (exclusive)",
-          "format": "date",
-          "type": "string"
-        }
-      },
-      "required": [
-        "data"
+        "type",
+        "attributes"
       ],
       "type": "object"
     },
@@ -732,29 +679,6 @@
       ],
       "type": "object"
     },
-    "LessonAssignmentDecoratedResource": {
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/LessonAssignmentDecoratedAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "lesson_assignment"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "attributes"
-      ],
-      "type": "object"
-    },
     "LessonAssignmentCreationAttributes": {
       "properties": {
         "due_date": {
@@ -775,56 +699,10 @@
       ],
       "type": "object"
     },
-    "AssignmentCreationResource": {
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/AssignmentCreationAttributes"
-        },
-        "type": {
-          "enum": [
-            "lesson_assignment"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "attributes"
-      ],
-      "type": "object"
-    },
-    "DeleteOrgAssignmentsBulkRequest": {
-      "properties": {
-        "data": {
-          "description": "Array of assignment resource identifiers to delete. Must contain at least one assignment.",
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "format": "uuid",
-                "type": "string"
-              },
-              "type": {
-                "enum": [
-                  "lesson_assignment"
-                ],
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "type"
-            ],
-            "type": "object"
-          },
-          "minItems": 1,
-          "type": "array"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
+    "Types": {
+      "example": "resource",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$",
+      "type": "string"
     },
     "LessonAssignmentDecoratedAttributes": {
       "allOf": [
@@ -930,12 +808,143 @@
         "lesson_ids"
       ],
       "type": "object"
+    },
+    "LessonAssignmentDecoratedResource": {
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/LessonAssignmentDecoratedAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "lesson_assignment"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "attributes"
+      ],
+      "type": "object"
+    },
+    "CreateAssignmentsPayload": {
+      "properties": {
+        "contact_email": {
+          "description": "Custom contact email to display in email templates when customized_contact_details is true",
+          "format": "email",
+          "type": "string"
+        },
+        "contact_name": {
+          "description": "Custom contact name to display in email templates when customized_contact_details is true",
+          "type": "string"
+        },
+        "customized_contact_details": {
+          "default": false,
+          "description": "Flag to indicate if custom contact details should be used in email templates",
+          "type": "boolean"
+        },
+        "data": {
+          "description": "Array of assignment creation objects. Must contain at least one assignment.",
+          "items": {
+            "$ref": "#/components/schemas/AssignmentCreationResource"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "due_date": {
+          "format": "date",
+          "type": "string"
+        },
+        "email_custom_message": {
+          "description": "Custom message given by assignment creator for email notification.",
+          "type": "string"
+        },
+        "email_notification": {
+          "description": "Email notification is enabled or not for new assignment creation",
+          "type": "boolean"
+        },
+        "email_receive_copy": {
+          "description": "Assigner will receive a copy of the email",
+          "type": "boolean"
+        },
+        "reset_learning_progress": {
+          "description": "Global flag to reset progress for all lesson assignments in the request",
+          "type": "boolean"
+        },
+        "reset_progress_before": {
+          "description": "Reset progress for all lesson assignments before this date (exclusive)",
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
+    "UpdateAssignmentsPayload": {
+      "properties": {
+        "assignments_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "due_date": {
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assignments_ids",
+        "due_date"
+      ],
+      "type": "object"
+    },
+    "DeleteOrgAssignmentsBulkRequest": {
+      "properties": {
+        "data": {
+          "description": "Array of assignment resource identifiers to delete. Must contain at least one assignment.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "lesson_assignment"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "type"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
     "JsonApi",
+    "PaginatedLinks",
     "ErrorDocument"
   ]
 }

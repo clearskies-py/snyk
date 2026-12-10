@@ -2,9 +2,23 @@
   "description": "Common parameters shared across endpoints",
   "parameters": {
     "Accept": {
+      "description": "Accept header",
       "in": "header",
       "name": "Accept",
       "schema": {
+        "type": "string"
+      }
+    },
+    "AccountTypeFilter": {
+      "description": "Filter the response by the account type of the member. Defaults to \"user\" when omitted.",
+      "in": "query",
+      "name": "account_type",
+      "schema": {
+        "default": "user",
+        "enum": [
+          "user",
+          "service"
+        ],
         "type": "string"
       }
     },
@@ -266,6 +280,15 @@
         "$ref": "#/components/schemas/DateInterval"
       }
     },
+    "ComponentIdParam": {
+      "description": "Component ID whose Findings should be listed.",
+      "in": "path",
+      "name": "component_id",
+      "required": true,
+      "schema": {
+        "type": "string"
+      }
+    },
     "ConnectionId": {
       "description": "Connection ID",
       "in": "path",
@@ -281,6 +304,18 @@
       "in": "query",
       "name": "connection_type",
       "schema": {
+        "type": "string"
+      }
+    },
+    "ContentEncodingHeader": {
+      "description": "Content encoding header for compressed request bodies",
+      "in": "header",
+      "name": "content-encoding",
+      "schema": {
+        "enum": [
+          "gzip",
+          "x-gzip"
+        ],
         "type": "string"
       }
     },
@@ -382,6 +417,16 @@
       "description": "Deployment ID",
       "in": "path",
       "name": "deployment_id",
+      "required": true,
+      "schema": {
+        "format": "uuid",
+        "type": "string"
+      }
+    },
+    "DocumentIdParam": {
+      "description": "ID of a completed Findings document.",
+      "in": "path",
+      "name": "document_id",
       "required": true,
       "schema": {
         "format": "uuid",
@@ -605,6 +650,15 @@
         "type": "string"
       }
     },
+    "HasRiskAssessmentFilter": {
+      "description": "When true, return only models that have risk scores; when false, only models without them.\n",
+      "example": true,
+      "in": "query",
+      "name": "has_risk_assessment",
+      "schema": {
+        "type": "boolean"
+      }
+    },
     "HasUsersAssigned": {
       "description": "returns current memberships of the role in the meta relationships section",
       "in": "query",
@@ -633,6 +687,15 @@
       "schema": {
         "format": "uuid",
         "type": "string"
+      }
+    },
+    "IgnoreCase": {
+      "description": "Match package names and versions without regard to case. Accepts `true` or `false`; any other value is rejected with 400. When several stored package identifiers differ only by case, an exact match is preferred; otherwise the first identifier in bytewise order is used. Only that identifier is queried, so issues stored under its other case variants are not returned. Versions and vulnerable ranges are lowercased before comparison. Some ecosystems (for example RPM, npm, RubyGems and Debian) order mixed-case qualifiers case-sensitively, so this can both add and remove issues.",
+      "in": "query",
+      "name": "ignore_case",
+      "schema": {
+        "default": false,
+        "type": "boolean"
       }
     },
     "Ignored": {
@@ -742,6 +805,18 @@
         "type": "string"
       }
     },
+    "JsonContentTypeHeader": {
+      "description": "Content type header",
+      "in": "header",
+      "name": "content-type",
+      "required": true,
+      "schema": {
+        "enum": [
+          "application/vnd.api+json"
+        ],
+        "type": "string"
+      }
+    },
     "Kind": {
       "description": "Filter resources by kind (multi-value, comma-separated): cloud",
       "example": "cloud",
@@ -760,6 +835,16 @@
       "name": "kind",
       "schema": {
         "$ref": "#/components/schemas/EnvironmentKind"
+      }
+    },
+    "LastUpdatedAfterFilter": {
+      "description": "Return only models whose `last_updated` is after this date and time. `last_updated` is when the model's data was last updated in Snyk's Risk Database.\n",
+      "example": "2025-01-01T00:00:00Z",
+      "in": "query",
+      "name": "last_updated_after",
+      "schema": {
+        "format": "date-time",
+        "type": "string"
       }
     },
     "LessonEcosystem": {
@@ -858,6 +943,37 @@
         "type": "array"
       },
       "style": "form"
+    },
+    "ModelIdParam": {
+      "description": "The ID of the model in Snyk's Risk Database.",
+      "example": "0b7a2c1e-5d3f-4e8a-9c6b-1f2e3d4c5b6a",
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+        "format": "uuid",
+        "type": "string"
+      }
+    },
+    "ModelNameFilter": {
+      "description": "Return only the model with this name: its source ID, an alias, or a provider-prefixed name, for example, `openai/gpt-4`. Matching is case-insensitive.\n",
+      "example": "meta-llama/Llama-3.1-8B-Instruct",
+      "in": "query",
+      "name": "model_name",
+      "schema": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "MultipartFormDataContentTypeHeader": {
+      "description": "Multipart form content type header",
+      "in": "header",
+      "name": "content-type",
+      "required": true,
+      "schema": {
+        "pattern": "^multipart/form-data; boundary=.+$",
+        "type": "string"
+      }
     },
     "Name": {
       "description": "Filter resources by name (multi-value, comma-separated)",
@@ -1159,6 +1275,42 @@
         "type": "string"
       }
     },
+    "ProjectStatus": {
+      "description": "A filter to select issues from monitored or deactivated projects.",
+      "examples": {
+        "active": {
+          "value": "active"
+        },
+        "inactive": {
+          "value": "inactive"
+        }
+      },
+      "in": "query",
+      "name": "project_status",
+      "schema": {
+        "$ref": "#/components/schemas/ProjectStatus"
+      },
+      "style": "form"
+    },
+    "ProviderFilter": {
+      "description": "Return only models whose provider slug matches one of the given values (case-insensitive). Comma-separated, e.g. provider=openai,anthropic.\n",
+      "example": [
+        "openai",
+        "anthropic"
+      ],
+      "explode": false,
+      "in": "query",
+      "name": "provider",
+      "schema": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "style": "form"
+    },
     "QueryExpand": {
       "description": "Expand the response with additional fields. When set to `count`, the response will include a `meta` object containing a `total_count` field with the total number of organizations in the group, ignoring any filters applied to the original query.",
       "in": "query",
@@ -1282,6 +1434,15 @@
         "type": "string"
       }
     },
+    "RequestId": {
+      "description": "Unique ID used to track the request",
+      "in": "header",
+      "name": "snyk-request-id",
+      "schema": {
+        "format": "uuid",
+        "type": "string"
+      }
+    },
     "ResourceId": {
       "description": "Filter resources by resource ID (multi-value, comma-separated)",
       "example": "example-bucket",
@@ -1316,6 +1477,15 @@
         "type": "array"
       },
       "style": "form"
+    },
+    "RiskAssessmentCompleteFilter": {
+      "description": "When true, return only models whose risk assessment is complete; when false, only models whose assessment is missing or partial.\n",
+      "example": true,
+      "in": "query",
+      "name": "risk_assessment_complete",
+      "schema": {
+        "type": "boolean"
+      }
     },
     "RoleFilter": {
       "description": "Filter the response for results only with the specified role.",
@@ -1517,8 +1687,21 @@
       },
       "x-snyk-internal": true
     },
+    "SourceTypes": {
+      "description": "A filter to select issues from one or more target [sources](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-projects#origin-or-source).\n",
+      "explode": false,
+      "in": "query",
+      "name": "source_types",
+      "schema": {
+        "items": {
+          "$ref": "#/components/schemas/SourceType"
+        },
+        "type": "array"
+      },
+      "style": "form"
+    },
     "SparseFieldsets": {
-      "description": "Sparse fieldsets allow clients to request only specific fields for a given resource type.\nUse the format `fields[<type>]=field1,field2` where `<type>` is the JSON:API resource type.\n\n**Container image fields** (use with `fields[container_images]`):\n- `class` - Classification of the asset\n- `registry` - Container registry hostname\n- `repository` - Repository path\n- `config_digest` - Image config digest\n- `distribution_digests` - Distribution digests (manifest/index pairs)\n- `image_tags` - Distinct image tags across all discovery sources\n- `built_at` - When the image was built\n- `size_bytes` - Size of the image in bytes\n- `author` - Image author\n- `architecture` - CPU architecture\n- `os` - Operating system\n- `variant` - CPU architecture variant\n- `os_version` - Operating system version\n- `os_features` - OS features\n- `config` - Image runtime configuration (OCI config)\n- `root_fs` - Root filesystem information\n- `history` - Image build history\n- `inferred_base_images` - Inferred base images\n- `teams` - Teams associated with the asset\n- `labels` - Labels associated with the asset\n- `tags` - Key-value tags for the asset\n- `risk_score` - Risk score for the asset\n- `test_surfaces` - Test surfaces for the asset\n- `issues` - Issue counts by severity\n- `created_at` - When the asset was created\n- `updated_at` - When the asset was last updated\n- `last_scan` - When the asset was last scanned\n- `scan_engines` - Scan engines applied to the asset\n\nNote: `type` and `id` are always included regardless of field selection.\n",
+      "description": "Sparse fieldsets allow clients to request only specific fields for a given resource type.\nUse the format `fields[<type>]=field1,field2` where `<type>` is the JSON:API resource type.\n\n**Container image fields** (use with `fields[container_images]`):\n- `class` - Classification of the asset\n- `registry` - Container registry hostname\n- `repository` - Repository path\n- `config_digest` - Image config digest\n- `distribution_digests` - Distribution digests (manifest/index pairs)\n- `image_tags` - Distinct image tags across all discovery sources\n- `built_at` - When the image was built\n- `size_bytes` - Size of the image in bytes\n- `author` - Image author\n- `architecture` - CPU architecture\n- `os` - Operating system\n- `variant` - CPU architecture variant\n- `os_version` - Operating system version\n- `os_pretty_name` - Human-readable operating system name\n- `os_features` - OS features\n- `config` - Image runtime configuration (OCI config)\n- `root_fs` - Root filesystem information\n- `history` - Image build history\n- `inferred_base_images` - Inferred base images\n- `teams` - Teams associated with the asset\n- `labels` - Labels associated with the asset\n- `aliases` - Alternate identifiers for the asset\n- `abstract_id` - Identifier of the abstract asset this asset is a variant of\n- `discovery_scopes` - Groups the asset is discovered in, by discovery source type\n- `tags` - Key-value tags for the asset\n- `risk_score` - Risk score for the asset\n- `test_surfaces` - Test surfaces for the asset\n- `issues` - Issue counts by severity\n- `created_at` - When the asset was created\n- `updated_at` - When the asset was last updated\n- `last_scan` - When the asset was last scanned\n- `scan_engines` - Scan engines applied to the asset\n\n`fields[repositories]` accepts the repository attributes and the shared asset fields, including `aliases`, `abstract_id`, and `discovery_scopes`.\n\n`fields[incubating]` accepts `subtype`, `metadata` and the shared asset fields, including `aliases`.\n\nNote: `type` and `id` are always included regardless of field selection.\n",
       "example": {
         "container_images": "registry,repository,config_digest"
       },
@@ -1631,6 +1814,17 @@
         "type": "string"
       }
     },
+    "TenantIdParam": {
+      "description": "Tenant ID",
+      "example": "e4a039e5-968b-4f1a-b190-caf3514243b5",
+      "in": "path",
+      "name": "tenant_id",
+      "required": true,
+      "schema": {
+        "format": "uuid",
+        "type": "string"
+      }
+    },
     "TenantId__0": {
       "description": "Unique identifier of the tenant.",
       "in": "path",
@@ -1705,6 +1899,26 @@
         "type": "string"
       }
     },
+    "UploadRevisionId": {
+      "description": "Upload Revision ID",
+      "in": "path",
+      "name": "upload_revision_id",
+      "required": true,
+      "schema": {
+        "format": "uuid",
+        "type": "string"
+      }
+    },
+    "UserAgent": {
+      "description": "The client that sent the request, as per RFC 7231.",
+      "in": "header",
+      "name": "user-agent",
+      "required": true,
+      "schema": {
+        "maxLength": 200,
+        "type": "string"
+      }
+    },
     "UserId": {
       "description": "Filter logs by user ID.",
       "example": "0d3728ec-eebf-484d-9907-ba238019f10b",
@@ -1751,7 +1965,7 @@
     },
     "Version": {
       "description": "The requested version of the endpoint to process the request",
-      "example": "2026-03-25",
+      "example": "2026-09-09",
       "in": "query",
       "name": "version",
       "required": true,

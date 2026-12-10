@@ -2165,6 +2165,18 @@
     }
   ],
   "schemas": {
+    "CreateBrokerConnectionIntegration": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/IntegrationResource"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
     "GetBrokerConnectionIntegrationResponse": {
       "additionalProperties": false,
       "properties": {
@@ -2180,6 +2192,24 @@
       },
       "required": [
         "data"
+      ],
+      "type": "object"
+    },
+    "IntegrationResource": {
+      "additionalProperties": false,
+      "properties": {
+        "integration_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "description": "Connection type",
+          "example": "github",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
       ],
       "type": "object"
     },
@@ -2202,41 +2232,11 @@
         }
       },
       "type": "object"
-    },
-    "IntegrationResource": {
-      "additionalProperties": false,
-      "properties": {
-        "integration_id": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "description": "Connection type",
-          "example": "github",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "type": "object"
-    },
-    "CreateBrokerConnectionIntegration": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "$ref": "#/components/schemas/IntegrationResource"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }
