@@ -60,6 +60,7 @@ class SnykProject(Model):
         },
         can_create=False,
         can_count=True,
+        update_relationships=True,
         resource_type="project",
     )
 
