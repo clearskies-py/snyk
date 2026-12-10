@@ -155,10 +155,20 @@ class TestSnykV1PaginationAdapter:
         response = self._mock_response({"id": "1", "name": "single"})
         assert self.adapter.extract_next_page_data(response, self._make_query()) == {}
 
-    def test_non_empty_page_without_limit_requests_next_page(self):
-        """Without a limit the page size is unknown, so a non-empty page moves to the next page."""
-        response = self._mock_response({"snapshots": [{"id": "1"}]})
-        assert self.adapter.extract_next_page_data(response, self._make_query()) == {"page": 2}
+    def test_non_empty_page_without_limit_or_total_stops_pagination(self):
+        """Without a limit or a total the endpoint is treated as unpaginated, so no second request is made."""
+        response = self._mock_response({"orgs": [{"id": "1"}]})
+        assert self.adapter.extract_next_page_data(response, self._make_query()) == {}
+
+    def test_without_limit_follows_total_until_reached(self):
+        """Without a limit, a body ``total`` larger than what was fetched so far asks for the next page."""
+        response = self._mock_response({"results": [{"id": "1"}, {"id": "2"}], "total": 5})
+        assert self.adapter.extract_next_page_data(response, self._make_query(page=2)) == {"page": 3}
+
+    def test_without_limit_stops_when_total_reached(self):
+        """An unpaginated endpoint returning everything plus ``total`` (e.g. webhooks) stops after one page."""
+        response = self._mock_response({"results": [{"id": "1"}, {"id": "2"}], "total": 2})
+        assert self.adapter.extract_next_page_data(response, self._make_query()) == {}
 
 
 class TestSnykVersionUrlAdapter:

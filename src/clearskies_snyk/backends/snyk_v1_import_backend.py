@@ -61,7 +61,9 @@ class SnykV1ImportBackend(SnykV1Backend):
         for parameter in used_routing_parameters:
             del data[parameter]
 
-        response = self.execute_request(url, request_method, json=data, headers=self.headers)
+        response = self.execute_request(
+            url, request_method, json=self.map_create_request(data, model), headers=self.get_create_headers()
+        )
 
         # The import API always returns a 201 with empty body and job ID in Location header
         # According to API spec, the response content is always empty and only the Location header is provided

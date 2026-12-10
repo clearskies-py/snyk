@@ -5,9 +5,10 @@ from typing import Any
 import clearskies
 from clearskies import configs
 from clearskies.authentication import Authentication
-from clearskies.backends.adapters import PaginationAdapter
+from clearskies.backends.adapters import PaginationAdapter, UrlAdapter
 from clearskies.decorators import parameters_to_properties
 from clearskies.di import inject
+from clearskies.functional import string
 from clearskies.query import Query
 
 from clearskies_snyk.backends.adapters import SnykV1PaginationAdapter, extract_v1_records
@@ -92,6 +93,11 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
     limit_parameter_name = configs.String(default="perPage")
     headers = configs.StringDict(default={"Content-Type": "application/json"})
 
+    """
+    HTTP method for list requests. A few v1 list endpoints (e.g. dependencies, licenses) only accept POST.
+    """
+    records_request_method = configs.Select(["GET", "POST"], default="GET")
+
     can_count = False
 
     @parameters_to_properties
@@ -110,6 +116,7 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
         can_delete: bool | None = True,
         can_query: bool | None = True,
         pagination_adapter: PaginationAdapter | None = None,
+        records_request_method: str = "GET",
     ):
         # Wire v1 page-based pagination adapter as default when not overridden by caller.
         if pagination_adapter is None:
@@ -137,3 +144,50 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
         """
         records = extract_v1_records(response_data)
         return super().map_records_response(response_data if records is None else records, query, query_data)
+
+    def records_method(self, query: Query) -> str:
+        return self.records_request_method
+
+    def update_method(self, id: int | str, data: dict[str, Any], model: clearskies.Model) -> str:
+        """Send updates with PUT: the v1 API has no PATCH endpoints."""
+        return "PUT"
+
+    def update_url(self, id: int | str, data: dict[str, Any], model: clearskies.Model) -> tuple[str, list[str]]:
+        """
+        Build the update URL; don't append the id when it is already part of the path.
+
+        Singleton resources such as ``group/{group_id}/settings`` use a routing parameter as their id, so
+        the default ``{destination}/{id}`` would point at ``group/g-1/settings/g-1``.
+
+        Routing values can come from the saved record rather than the save data; only report the ones in
+        ``data``, because the caller deletes each reported key from it.
+        """
+        destination = model.destination_name()
+        url_adapter = self.url_adapter_instance
+        if "{" + model.id_column_name + "}" in destination and isinstance(url_adapter, UrlAdapter):
+            url, used = url_adapter.finalize_url(destination, {"id": id, **model.get_raw_data(), **data}, "update")
+        else:
+            url, used = super().update_url(id, data, model)
+        return url, [name for name in used if name in data]
+
+    def map_create_request(self, data: dict[str, Any], model: clearskies.Model) -> dict[str, Any]:
+        return self.to_api_keys(data)
+
+    def map_update_request(self, id: int | str, data: dict[str, Any], model: clearskies.Model) -> dict[str, Any]:
+        return self.to_api_keys(data)
+
+    def to_api_keys(self, data: dict[str, Any]) -> dict[str, Any]:
+        """
+        Rename top-level keys from model names to API names (``exclusion_globs`` -> ``exclusionGlobs``).
+
+        clearskies only converts casing for query parameters and responses, so request bodies are converted
+        here. ``api_to_model_map`` is applied in reverse first.  Nested values are sent as given.
+        """
+        model_to_api: dict[str, str] = {}
+        for api_name, model_names in self.api_to_model_map.items():
+            for model_name in model_names if isinstance(model_names, list) else [model_names]:
+                model_to_api.setdefault(model_name, api_name)
+        return {
+            model_to_api.get(key, string.swap_casing(key, self.model_casing, self.api_casing)): value
+            for key, value in data.items()
+        }
