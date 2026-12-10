@@ -78,3 +78,14 @@ def test_update_org_membership_role_uses_org_types() -> None:
             "relationships": {"role": {"data": {"id": "r-2", "type": "org_role"}}},
         }
     }
+
+
+def test_update_with_empty_204_response_keeps_parent_and_new_role() -> None:
+    model, requests = build(SnykOrgMembership, {})
+    requests.request.return_value.content = b""
+    membership = model.model({"id": "m-1", "org_id": "o-1", "user_id": "u-1", "role_id": "r-1"})
+
+    membership.save({"role_id": "r-2"})
+
+    assert membership.role_id == "r-2"
+    assert membership.org_id == "o-1"
