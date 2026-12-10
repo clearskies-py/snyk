@@ -177,23 +177,23 @@ class TestSnykVersionUrlAdapter:
     def setup_method(self):
         self.adapter = SnykVersionUrlAdapter(
             base_url="https://api.snyk.io/rest/",
-            api_version="2026-03-25",
+            api_version="2026-09-09",
         )
 
     def test_create_url_has_version(self):
         """Create operations get ?version= appended."""
         url, _ = self.adapter.finalize_url("orgs", {}, "create")
-        assert "version=2026-03-25" in url
+        assert "version=2026-09-09" in url
 
     def test_update_url_has_version(self):
         """Update operations get ?version= appended."""
         url, _ = self.adapter.finalize_url("orgs/org-1", {}, "update")
-        assert "version=2026-03-25" in url
+        assert "version=2026-09-09" in url
 
     def test_delete_url_has_version(self):
         """Delete operations get ?version= appended."""
         url, _ = self.adapter.finalize_url("orgs/org-1", {}, "delete")
-        assert "version=2026-03-25" in url
+        assert "version=2026-09-09" in url
 
     def test_records_url_has_no_version(self):
         """Records operations do NOT get version appended (comes from pagination_to_request_parameters)."""
@@ -203,7 +203,7 @@ class TestSnykVersionUrlAdapter:
     def test_version_separator_ampersand_when_query_string_present(self):
         """Uses & when URL already has a query string."""
         url, _ = self.adapter.finalize_url("orgs?foo=bar", {}, "create")
-        assert "?foo=bar&version=2026-03-25" in url
+        assert "?foo=bar&version=2026-09-09" in url
 
     def test_custom_api_version(self):
         """Custom api_version is used."""

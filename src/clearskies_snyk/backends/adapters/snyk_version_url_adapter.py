@@ -24,16 +24,16 @@ class SnykVersionUrlAdapter(UrlAdapter):
     backend = SnykBackend(
         url_adapter=SnykVersionUrlAdapter(
             base_url="https://api.snyk.io/rest/",
-            api_version="2026-03-25",
+            api_version="2026-09-09",
         )
     )
     ```
     """
 
-    api_version = configs.String(default="2026-03-25")
+    api_version = configs.String(default="2026-09-09")
 
     @decorators.parameters_to_properties
-    def __init__(self, base_url: str = "", url_suffix: str = "", api_version: str = "2026-03-25"):
+    def __init__(self, base_url: str = "", url_suffix: str = "", api_version: str = "2026-09-09"):
         self.finalize_and_validate_configuration()
 
     def finalize_url(
