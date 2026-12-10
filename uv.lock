@@ -196,7 +196,7 @@ wheels = [
 
 [[package]]
 name = "clear-skies-snyk"
-version = "2.1.2"
+version = "2.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "certifi" },

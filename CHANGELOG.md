@@ -5,9 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-10
+
+### Added
+- Add tenant app install, risk model and component finding models
+- Add fields and filters new in Snyk API 2026-09-09
+
+### Changed
+- Default to Snyk REST API version 2026-09-09
+- Update Snyk REST API spec to version 2026-09-09
+- Drop unused dacite and parametrize reference tests
+
+### Fixed
+- Send model filters under the spec's query parameter names in [#5](https://github.com/clearskies-py/snyk/pull/5)
+- Send relationships only where the PATCH schema needs it in [#4](https://github.com/clearskies-py/snyk/pull/4)
+- Fix REST updates, counting and header overrides
+- Paginate only v1 endpoints that support it in [#3](https://github.com/clearskies-py/snyk/pull/3)
+- Make v1 writes, updates and pagination match the API
+- Let SnykTenantMembership change a member's role in [#2](https://github.com/clearskies-py/snyk/pull/2)
+- Cover membership role update with an empty 204 response
+- Send org relationships when creating org memberships
+- Assert reference models resolve to the exported class in [#1](https://github.com/clearskies-py/snyk/pull/1)
+
 ## [2.1.2] - 2026-12-09
 
 ### Changed
+- Bump version to v2.1.2 by @github-actions[bot]
 - Update dependencies
 
 ### Fixed
@@ -200,6 +223,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## New Contributors
 * @github-actions[bot] made their first contribution
 * @ made their first contribution
+[2.2.0]: https://github.com/clearskies-py/snyk/compare/v2.1.2..v2.2.0
 [2.1.2]: https://github.com/clearskies-py/snyk/compare/v2.1.1..v2.1.2
 [2.1.1]: https://github.com/clearskies-py/snyk/compare/v2.1.0..v2.1.1
 [2.1.0]: https://github.com/clearskies-py/snyk/compare/v2.0.17..v2.1.0
