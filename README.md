@@ -110,7 +110,7 @@ backend = SnykBackend(
 )
 
 # Custom API version
-backend = SnykBackend(api_version="2024-10-15")
+backend = SnykBackend(api_version="2026-03-25")
 ```
 
 ## Available Models

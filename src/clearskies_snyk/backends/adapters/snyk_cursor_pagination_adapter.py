@@ -26,7 +26,7 @@ class SnykCursorPaginationAdapter(PaginationAdapter):
     {
         "data": [...],
         "links": {
-            "next": "/rest/orgs?starting_after=abc123&version=2024-10-15"
+            "next": "/rest/orgs?starting_after=abc123&version=2026-09-09"
         }
     }
     ```

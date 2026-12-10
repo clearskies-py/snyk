@@ -81,7 +81,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
     {
         "data": [...],
         "links": {
-            "next": "/rest/orgs?starting_after=abc123&version=2026-03-25"
+            "next": "/rest/orgs?starting_after=abc123&version=2026-09-09"
         }
     }
     ```
@@ -91,7 +91,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
 
     ## API Version
 
-    The Snyk REST API requires a version parameter. By default, this is set to "2026-03-25".
+    The Snyk REST API requires a version parameter. By default, this is set to "2026-09-09".
     You can override this by setting the `api_version` parameter.
 
     ## Relationship Mapping
@@ -125,7 +125,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
     """
 
     base_url = configs.String(default="https://api.snyk.io/rest/")
-    api_version = configs.String(default="2026-03-25")
+    api_version = configs.String(default="2026-09-09")
     authentication = inject.ByName("snyk_auth")  # type: ignore[assignment]  # ty: ignore[incompatible-mutable-override]
     requests = inject.Requests()
     api_casing = configs.Select(["snake_case", "camelCase", "TitleCase"], default="snake_case")
@@ -152,7 +152,7 @@ class SnykBackend(clearskies.backends.ApiBackend):
     def __init__(
         self,
         base_url: str | None = "https://api.snyk.io/rest/",
-        api_version: str = "2026-03-25",
+        api_version: str = "2026-09-09",
         authentication: Authentication | None = None,
         model_casing: str = "snake_case",
         api_casing: str = "snake_case",
