@@ -98,6 +98,12 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
     """
     records_request_method = configs.Select(["GET", "POST"], default="GET")
 
+    """
+    Whether the endpoint supports ``page``/``perPage``. Most v1 list endpoints don't and return the same full list
+    for every page, so asking for a next page there would never end.
+    """
+    paginated = configs.Boolean(default=False)
+
     can_count = False
 
     @parameters_to_properties
@@ -117,6 +123,7 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
         can_query: bool | None = True,
         pagination_adapter: PaginationAdapter | None = None,
         records_request_method: str = "GET",
+        paginated: bool = False,
     ):
         # Wire v1 page-based pagination adapter as default when not overridden by caller.
         if pagination_adapter is None:
@@ -147,6 +154,18 @@ class SnykV1Backend(clearskies.backends.ApiBackend):
 
     def records_method(self, query: Query) -> str:
         return self.records_request_method
+
+    def build_records_request(self, query: Query) -> tuple[str, str, dict[str, Any], dict[str, str]]:
+        """POST list endpoints (dependencies, licenses) require a body; send an empty ``filters`` object."""
+        url, method, body, headers = super().build_records_request(query)
+        if method == "POST" and not body:
+            body = {"filters": {}}
+        return url, method, body, headers
+
+    def get_next_page_data_from_response(self, query: Query, response: Any) -> dict[str, Any]:
+        if not self.paginated:
+            return {}
+        return super().get_next_page_data_from_response(query, response)
 
     def update_method(self, id: int | str, data: dict[str, Any], model: clearskies.Model) -> str:
         """Send updates with PUT: the v1 API has no PATCH endpoints."""

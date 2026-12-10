@@ -37,7 +37,12 @@ class SnykIntegrationSetting(Model):
 
     id_column_name: str = "integration_id"
 
-    backend = SnykV1Backend(can_create=False, can_delete=False)
+    backend = SnykV1Backend(
+        # The API keeps the acronym upper case, which the snake/camel conversion can't produce.
+        api_to_model_map={"dockerfileSCMEnabled": "dockerfile_scm_enabled"},
+        can_create=False,
+        can_delete=False,
+    )
 
     @classmethod
     def destination_name(cls: type[Self]) -> str:
