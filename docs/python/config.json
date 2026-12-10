@@ -76,8 +76,11 @@
                 "clearskies_snyk.models.snyk_slack_project_notification_settings.SnykSlackProjectNotificationSettings",
                 "clearskies_snyk.models.snyk_target.SnykTarget",
                 "clearskies_snyk.models.snyk_tenant.SnykTenant",
+                "clearskies_snyk.models.snyk_tenant_app_install.SnykTenantAppInstall",
                 "clearskies_snyk.models.snyk_tenant_membership.SnykTenantMembership",
+                "clearskies_snyk.models.snyk_tenant_risk_model.SnykTenantRiskModel",
                 "clearskies_snyk.models.snyk_tenant_role.SnykTenantRole",
+                "clearskies_snyk.models.snyk_test_component_finding.SnykTestComponentFinding",
                 "clearskies_snyk.models.snyk_test_job.SnykTestJob"
             ]
         },

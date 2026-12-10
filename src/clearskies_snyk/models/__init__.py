@@ -74,8 +74,11 @@ from clearskies_snyk.models.snyk_slack_project_notification_settings import (
 )
 from clearskies_snyk.models.snyk_target import SnykTarget
 from clearskies_snyk.models.snyk_tenant import SnykTenant
+from clearskies_snyk.models.snyk_tenant_app_install import SnykTenantAppInstall
 from clearskies_snyk.models.snyk_tenant_membership import SnykTenantMembership
+from clearskies_snyk.models.snyk_tenant_risk_model import SnykTenantRiskModel
 from clearskies_snyk.models.snyk_tenant_role import SnykTenantRole
+from clearskies_snyk.models.snyk_test_component_finding import SnykTestComponentFinding
 from clearskies_snyk.models.snyk_test_job import SnykTestJob
 
 __all__ = [
@@ -142,8 +145,11 @@ __all__ = [
     "SnykSlackProjectNotificationSettings",
     "SnykTarget",
     "SnykTenant",
+    "SnykTenantAppInstall",
     "SnykTenantMembership",
+    "SnykTenantRiskModel",
     "SnykTenantRole",
+    "SnykTestComponentFinding",
     "SnykTestJob",
     # Submodules
     "references",

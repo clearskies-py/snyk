@@ -125,11 +125,12 @@ backend = SnykBackend(api_version="2026-03-25")
 | **Issues** | `SnykOrgIssue`, `SnykGroupIssue` |
 | **Policies** | `SnykOrgPolicy`, `SnykOrgPolicyEvent`, `SnykGroupPolicy` |
 | **Service Accounts** | `SnykOrgServiceAccount`, `SnykGroupServiceAccount` |
-| **Apps** | `SnykOrgApp`, `SnykOrgAppBot`, `SnykOrgAppInstall`, `SnykGroupAppInstall`, `SnykSelfApp` |
+| **Apps** | `SnykOrgApp`, `SnykOrgAppBot`, `SnykOrgAppInstall`, `SnykGroupAppInstall`, `SnykTenantAppInstall`, `SnykSelfApp` |
 | **Cloud** | `SnykCloudEnvironment`, `SnykCloudResource`, `SnykCloudScan` |
 | **Containers** | `SnykContainerImage`, `SnykCustomBaseImage` |
 | **Settings** | `SnykOrgSettingsIac`, `SnykOrgSettingsSast`, `SnykOrgSettingsOpenSource`, `SnykGroupSettingsIac` |
-| **Tenants** | `SnykTenant`, `SnykTenantMembership`, `SnykTenantRole` |
+| **Tenants** | `SnykTenant`, `SnykTenantMembership`, `SnykTenantRole`, `SnykTenantRiskModel` |
+| **Tests** | `SnykTestJob`, `SnykSbomTest`, `SnykTestComponentFinding` |
 | **Other** | `SnykCollection`, `SnykTarget`, `SnykPackage`, `SnykAiBom`, `SnykLearnAssignment`, and more |
 
 ### V1 API Models

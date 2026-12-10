@@ -40,6 +40,8 @@ from clearskies_snyk.models import (
     SnykProject,
     SnykTarget,
     SnykTenant,
+    SnykTenantRiskModel,
+    SnykTestComponentFinding,
 )
 
 
@@ -173,6 +175,8 @@ MODEL_TO_SPEC_MAP = {
     SnykTenant: ("Tenants", ["TenantAttributes"]),
     SnykBrokerConnection: ("BrokerConnections", ["BrokerConnectionAttributes"]),
     SnykBrokerDeployment: ("BrokerDeployments", ["BrokerDeploymentAttributes"]),
+    SnykTenantRiskModel: ("Model", ["ModelAttributes"]),
+    SnykTestComponentFinding: ("Findings", ["FindingAttributes"]),
 }
 
 
