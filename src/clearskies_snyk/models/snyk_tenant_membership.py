@@ -5,7 +5,7 @@ from typing import Self
 from clearskies import Model
 from clearskies.columns import BelongsToId, BelongsToModel, Boolean, Datetime, Json, Select, String
 
-from clearskies_snyk.backends import SnykBackend
+from clearskies_snyk.backends import SnykMembershipBackend
 from clearskies_snyk.models.references import snyk_tenant_reference
 
 
@@ -31,12 +31,15 @@ class SnykTenantMembership(Model):
 
         # Access the parent tenant
         print(f"Tenant: {membership.tenant.name}")
+
+        # Change a member's role
+        membership.save({"role_id": "tenant-role-id-456"})
     ```
     """
 
     id_column_name: str = "id"
 
-    backend = SnykBackend(resource_type="tenant_membership", can_create=False)
+    backend = SnykMembershipBackend(resource_type="tenant_membership", can_create=False)
 
     @classmethod
     def destination_name(cls: type[Self]) -> str:
@@ -72,6 +75,11 @@ class SnykTenantMembership(Model):
     The role relationship data.
     """
     role = Json()
+
+    """
+    The ID of the member's tenant role. Save a new value to change the role.
+    """
+    role_id = String()
 
     """
     The user relationship data.

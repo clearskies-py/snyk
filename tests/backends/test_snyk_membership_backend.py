@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 from clearskies.authentication import Public
 from clearskies.di import Di
 
-from clearskies_snyk.models import SnykGroupMembership, SnykOrgMembership
+from clearskies_snyk.models import SnykGroupMembership, SnykOrgMembership, SnykTenantMembership
 
 
 def build(model_class: type, response_data: dict[str, Any]) -> tuple[Any, MagicMock]:
@@ -89,3 +89,48 @@ def test_update_with_empty_204_response_keeps_parent_and_new_role() -> None:
 
     assert membership.role_id == "r-2"
     assert membership.org_id == "o-1"
+
+
+def test_tenant_membership_reads_role_id_from_relationships() -> None:
+    model, _ = build(
+        SnykTenantMembership,
+        {
+            "data": [
+                {
+                    "id": "m-1",
+                    "type": "tenant_membership",
+                    "attributes": {"created_at": "2026-01-01T00:00:00Z"},
+                    "relationships": {
+                        "role": {"data": {"id": "r-1", "type": "tenant_role"}},
+                        "tenant": {"data": {"id": "t-1", "type": "tenant"}},
+                        "user": {"data": {"id": "u-1", "type": "user"}},
+                    },
+                }
+            ],
+            "links": {},
+        },
+    )
+
+    membership = model.where("tenant_id=t-1").first()
+
+    assert membership.role_id == "r-1"
+
+
+def test_update_tenant_membership_role_sends_required_relationship() -> None:
+    model, requests = build(SnykTenantMembership, {})
+    requests.request.return_value.content = b""
+    membership = model.model({"id": "m-1", "tenant_id": "t-1", "role_id": "r-1"})
+
+    membership.save({"role_id": "r-2"})
+
+    method, url, body = sent(requests)
+    assert method == "PATCH"
+    assert url.startswith("https://api.snyk.io/rest/tenants/t-1/memberships/m-1?")
+    assert body == {
+        "data": {
+            "type": "tenant_membership",
+            "id": "m-1",
+            "attributes": {},
+            "relationships": {"role": {"data": {"id": "r-2", "type": "tenant_role"}}},
+        }
+    }
