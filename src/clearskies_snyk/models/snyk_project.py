@@ -59,6 +59,7 @@ class SnykProject(Model):
             "type": "project_type",
         },
         can_create=False,
+        can_count=True,
         resource_type="project",
     )
 

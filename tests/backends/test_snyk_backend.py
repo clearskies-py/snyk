@@ -176,9 +176,14 @@ class TestSnykBackendCount(unittest.TestCase):
             with self.assertRaises(ValueError, msg="meta.count"):
                 backend.count(mock_query)
 
-    def test_can_count_true_on_base_backend(self) -> None:
-        """SnykBackend.can_count is True — count() is attempted and raises ValueError if meta.count absent."""
-        assert SnykBackend.can_count is True
+    def test_can_count_only_on_models_whose_endpoint_returns_a_count(self) -> None:
+        """Counting is off by default; targets and projects turn it on because their endpoints return meta.count."""
+        from clearskies_snyk.models import SnykOrg, SnykProject, SnykTarget
+
+        assert SnykBackend().can_count is False
+        assert SnykOrg.backend.can_count is False
+        assert SnykTarget.backend.can_count is True
+        assert SnykProject.backend.can_count is True
 
     def test_records_populates_total_count_from_meta(self) -> None:
         """records() sets total_count when meta.count is present in the response."""
