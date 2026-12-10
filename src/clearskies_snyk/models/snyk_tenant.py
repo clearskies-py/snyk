@@ -8,7 +8,9 @@ from clearskies.columns import Boolean, Datetime, HasMany, Select, String
 from clearskies_snyk.backends import SnykBackend
 from clearskies_snyk.models.references import (
     snyk_broker_deployment_reference,
+    snyk_tenant_app_install_reference,
     snyk_tenant_membership_reference,
+    snyk_tenant_risk_model_reference,
     snyk_tenant_role_reference,
 )
 
@@ -108,6 +110,26 @@ class SnykTenant(Model):
     """
     broker_deployments = HasMany(
         snyk_broker_deployment_reference.SnykBrokerDeploymentReference,
+        foreign_column_name="tenant_id",
+    )
+
+    """
+    Snyk Apps installed for this tenant.
+
+    HasMany relationship to SnykTenantAppInstall.
+    """
+    app_installs = HasMany(
+        snyk_tenant_app_install_reference.SnykTenantAppInstallReference,
+        foreign_column_name="tenant_id",
+    )
+
+    """
+    AI models in the Snyk Risk Database for this tenant.
+
+    HasMany relationship to SnykTenantRiskModel.
+    """
+    risk_models = HasMany(
+        snyk_tenant_risk_model_reference.SnykTenantRiskModelReference,
         foreign_column_name="tenant_id",
     )
 

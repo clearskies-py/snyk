@@ -17,6 +17,8 @@ from clearskies_snyk.models import (
     SnykOrgPolicy,
     SnykProject,
     SnykTarget,
+    SnykTenant,
+    SnykTestComponentFinding,
 )
 
 GROUP_MEMBERSHIPS = {
@@ -151,6 +153,8 @@ def test_group_membership_orgs_uses_user_id_filter() -> None:
             "rest/groups/g-1/sso_connections/sso-1/users?",
         ),
         (SnykOrgPolicy, {"id": "pol-1", "org_id": "o-1"}, "events", "rest/orgs/o-1/policies/pol-1/events?"),
+        (SnykTenant, {"id": "ten-1"}, "app_installs", "rest/tenants/ten-1/apps/installs?"),
+        (SnykTenant, {"id": "ten-1"}, "risk_models", "rest/tenants/ten-1/risk_db/models?"),
     ],
 )
 def test_nested_relationship_builds_full_url(
@@ -223,3 +227,39 @@ def test_member_user_fields_are_filled_from_relationships(
     assert member.name == "A"
     assert member.username == "a"
     assert getattr(member, role_column) == role_name
+
+
+COMPONENT_FINDINGS = {
+    "data": [
+        {
+            "id": "f-1",
+            "type": "findings",
+            "attributes": {"title": "Example finding", "finding_type": "sca", "cause_of_failure": True},
+            "relationships": {
+                "org": {"data": {"id": "o-1", "type": "org"}},
+                "project": {"data": {"id": "p-1", "type": "project"}},
+            },
+        }
+    ],
+    "links": {},
+}
+
+
+def test_test_component_findings_fill_path_and_relationship_ids() -> None:
+    requests = FakeRequests({"/findings": COMPONENT_FINDINGS})
+    finding = (
+        build_di(requests)
+        .build(SnykTestComponentFinding, cache=False)
+        .where("org_id=o-1")
+        .where("test_id=t-1")
+        .where("component_id=c-1")
+        .first()
+    )
+
+    assert requests.urls[0].startswith("https://api.snyk.io/rest/orgs/o-1/tests/t-1/components/c-1/findings?")
+    assert finding.title == "Example finding"
+    assert finding.finding_type == "sca"
+    assert finding.finding_resource_type == "findings"
+    assert finding.cause_of_failure is True
+    assert finding.org_id == "o-1"
+    assert finding.project_id == "p-1"

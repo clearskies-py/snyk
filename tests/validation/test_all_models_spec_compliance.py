@@ -92,8 +92,11 @@ from clearskies_snyk.models import (
     SnykTarget,
     # Tenant models
     SnykTenant,
+    SnykTenantAppInstall,
     SnykTenantMembership,
+    SnykTenantRiskModel,
     SnykTenantRole,
+    SnykTestComponentFinding,
     SnykTestJob,
 )
 
@@ -184,6 +187,12 @@ MODEL_DESTINATION_MAP = {
     "SnykTenant": ("tenants", SnykTenant),
     "SnykTenantMembership": ("tenants/{tenant_id}/memberships", SnykTenantMembership),
     "SnykTenantRole": ("tenants/{tenant_id}/roles", SnykTenantRole),
+    "SnykTenantAppInstall": ("tenants/{tenant_id}/apps/installs", SnykTenantAppInstall),
+    "SnykTenantRiskModel": ("tenants/{tenant_id}/risk_db/models", SnykTenantRiskModel),
+    "SnykTestComponentFinding": (
+        "orgs/{org_id}/tests/{test_id}/components/{component_id}/findings",
+        SnykTestComponentFinding,
+    ),
     # Broker models
     "SnykBrokerConnection": ("orgs/{org_id}/brokers/connections", SnykBrokerConnection),
     "SnykBrokerConnectionIntegration": (
@@ -404,6 +413,7 @@ class TestSpecCoverageByTag:
             SnykOrgAppBot,
             SnykOrgAppInstall,
             SnykGroupAppInstall,
+            SnykTenantAppInstall,
             SnykSelfApp,
             SnykSelfAppSession,
         ]
@@ -424,7 +434,7 @@ class TestSpecCoverageByTag:
 
     def test_tenants_tag_coverage(self, spec: dict[str, Any]) -> None:
         """Verify Tenants tag endpoints have models."""
-        tenant_models = [SnykTenant, SnykTenantMembership, SnykTenantRole]
+        tenant_models = [SnykTenant, SnykTenantMembership, SnykTenantRole, SnykTenantRiskModel]
         for model in tenant_models:
             assert hasattr(model, "destination_name"), f"{model.__name__} missing destination_name"
 

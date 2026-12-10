@@ -168,12 +168,21 @@ from clearskies_snyk.models.references.snyk_slack_channel_reference import (
     SnykSlackChannelReference,
 )
 from clearskies_snyk.models.references.snyk_target_reference import SnykTargetReference
+from clearskies_snyk.models.references.snyk_tenant_app_install_reference import (
+    SnykTenantAppInstallReference,
+)
 from clearskies_snyk.models.references.snyk_tenant_membership_reference import (
     SnykTenantMembershipReference,
 )
 from clearskies_snyk.models.references.snyk_tenant_reference import SnykTenantReference
+from clearskies_snyk.models.references.snyk_tenant_risk_model_reference import (
+    SnykTenantRiskModelReference,
+)
 from clearskies_snyk.models.references.snyk_tenant_role_reference import (
     SnykTenantRoleReference,
+)
+from clearskies_snyk.models.references.snyk_test_component_finding_reference import (
+    SnykTestComponentFindingReference,
 )
 from clearskies_snyk.models.references.snyk_test_job_reference import (
     SnykTestJobReference,
@@ -241,9 +250,12 @@ __all__ = [
     "SnykSelfAppSessionReference",
     "SnykSlackChannelReference",
     "SnykTargetReference",
+    "SnykTenantAppInstallReference",
     "SnykTenantMembershipReference",
     "SnykTenantReference",
+    "SnykTenantRiskModelReference",
     "SnykTenantRoleReference",
+    "SnykTestComponentFindingReference",
     "SnykTestJobReference",
     "SnykWebhookReference",
 ]
