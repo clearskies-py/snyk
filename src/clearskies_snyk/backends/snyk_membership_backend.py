@@ -56,14 +56,14 @@ class SnykMembershipBackend(SnykBackend):
 
     1. **Create Operations**: Builds relationships structure with user, role, and org/group
     2. **Update Operations**: Only sends role relationship (memberships can only change roles)
-    3. **Dynamic Types**: Automatically determines org vs group context and sets appropriate types
-       - `org_membership` vs `group_membership`
-       - `org_role` vs `group_role`
+    3. **Dynamic Types**: Takes org, group or tenant from the model's destination and sets the types
+       - `org_membership` / `group_membership` / `tenant_membership`
+       - `org_role` / `group_role` / `tenant_role`
 
     ## Supported Operations
 
     - **Create**: Add a user to an organization or group with a specific role
-    - **Update**: Change a user's role within an organization or group
+    - **Update**: Change a user's role within an organization, group or tenant
     - **Delete**: Remove a user's membership
     - **Query**: List and filter memberships (handled by parent [`SnykBackend`](snyk_backend.py))
     """
@@ -78,8 +78,9 @@ class SnykMembershipBackend(SnykBackend):
         url, _ = super().update_url(id, data, model)
         return url, []
 
-    def _is_org(self, model: "clearskies.Model") -> bool:
-        return model.destination_name().startswith("orgs/")
+    def _scope(self, model: "clearskies.Model") -> str:
+        """Return ``org``, ``group`` or ``tenant``, from the first segment of the model's destination."""
+        return model.destination_name().split("/", 1)[0].removesuffix("s")
 
     def map_create_request(self, data: dict[str, Any], model: "clearskies.Model") -> dict[str, Any]:
         """
@@ -113,7 +114,7 @@ class SnykMembershipBackend(SnykBackend):
             }
             ```
         """
-        is_org = self._is_org(model)
+        is_org = self._scope(model) == "org"
         membership_type = "org_membership" if is_org else "group_membership"
         role_type = "org_role" if is_org else "group_role"
 
@@ -166,17 +167,15 @@ class SnykMembershipBackend(SnykBackend):
             }
             ```
         """
-        is_org = self._is_org(model)
-        membership_type = "org_membership" if is_org else "group_membership"
-        role_type = "org_role" if is_org else "group_role"
+        scope = self._scope(model)
 
         return {
             "data": {
-                "type": membership_type,
+                "type": f"{scope}_membership",
                 "id": str(id),
                 "attributes": {},  # Required by the API but must be empty
                 "relationships": {
-                    "role": {"data": {"id": data.get("role_id"), "type": role_type}},
+                    "role": {"data": {"id": data.get("role_id"), "type": f"{scope}_role"}},
                 },
             }
         }
