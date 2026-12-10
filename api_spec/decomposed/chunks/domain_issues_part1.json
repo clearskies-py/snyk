@@ -95,6 +95,12 @@
             }
           },
           {
+            "$ref": "#/components/parameters/SourceTypes"
+          },
+          {
+            "$ref": "#/components/parameters/ProjectStatus"
+          },
+          {
             "$ref": "#/components/parameters/EffectiveSeverityLevel"
           },
           {

@@ -362,9 +362,9 @@
     }
   ],
   "schemas": {
-    "Types": {
-      "example": "resource",
-      "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$",
+    "PullRequsetTemplateId": {
+      "example": "https://api.snyk.io/rest/groups/7626925e-4b0f-11ee-be56-0242ac120002/pull_request_template",
+      "format": "uri",
       "type": "string"
     },
     "PullRequestTemplateAttributes": {
@@ -392,15 +392,15 @@
       },
       "type": "object"
     },
-    "PullRequsetTemplateId": {
-      "example": "https://api.snyk.io/rest/groups/7626925e-4b0f-11ee-be56-0242ac120002/pull_request_template",
-      "format": "uri",
+    "Types": {
+      "example": "resource",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$",
       "type": "string"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

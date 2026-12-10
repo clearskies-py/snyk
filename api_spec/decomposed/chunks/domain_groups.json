@@ -323,7 +323,8 @@
                 "$ref": "#/components/schemas/CreateGroupMembershipRequestBody"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -1035,6 +1036,117 @@
     }
   ],
   "schemas": {
+    "GroupMembership": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "properties": {
+            "created_at": {
+              "description": "The date that the group membership was created on",
+              "example": "2021-05-29T09:50:54.014Z",
+              "format": "date-time"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "example": "331ede0a-de94-456f-b788-166caeca58bf",
+          "format": "uuid",
+          "type": "string"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/GroupMembershipRelationships"
+        },
+        "type": {
+          "description": "Content type.",
+          "example": "group_membership",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "attributes",
+        "relationships"
+      ],
+      "type": "object"
+    },
+    "GroupMembershipOrgMembershipOrgData": {
+      "properties": {
+        "data": {
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "properties": {
+                "name": {
+                  "description": "The name of the prg",
+                  "example": "Example org",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "example": "331ede0a-de94-456f-b788-166caeca58bf",
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": {
+              "example": "org",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "GroupMembershipOrgMembership": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "properties": {
+            "created_at": {
+              "description": "The date that the org membership was created on",
+              "example": "2021-05-29T09:50:54.014Z",
+              "format": "date-time"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "example": "331ede0a-de94-456f-b788-166caeca58bf",
+          "format": "uuid",
+          "type": "string"
+        },
+        "org_membership_count": {
+          "description": "Org memberships for this user within this group.",
+          "type": "number"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/GroupMembershipOrgMembershipRelationships"
+        },
+        "type": {
+          "description": "Content type.",
+          "example": "org_membership",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "attributes",
+        "relationships"
+      ],
+      "type": "object"
+    },
     "GroupMembershipGroupData": {
       "properties": {
         "data": {
@@ -1072,6 +1184,78 @@
       },
       "type": "object"
     },
+    "GroupMembershipOrgMembershipRoleData": {
+      "properties": {
+        "data": {
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "properties": {
+                "name": {
+                  "description": "The name of the role",
+                  "example": "Admin role",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "example": "331ede0a-de94-456f-b788-166caeca58bf",
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": {
+              "example": "org_role",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "GroupMembershipAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "description": "The time when this group membership was created",
+          "example": "2022-03-16T00:00:00Z",
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at"
+      ],
+      "type": "object"
+    },
+    "GroupMembershipOrgMembershipRelationships": {
+      "additionalProperties": false,
+      "properties": {
+        "org": {
+          "$ref": "#/components/schemas/GroupMembershipOrgMembershipOrgData"
+        },
+        "role": {
+          "$ref": "#/components/schemas/GroupMembershipOrgMembershipRoleData"
+        },
+        "user": {
+          "$ref": "#/components/schemas/GroupMembershipOrgMembershipUserData"
+        }
+      },
+      "required": [
+        "role",
+        "org",
+        "user"
+      ],
+      "type": "object"
+    },
     "CreateGroupMembershipRequestBody": {
       "properties": {
         "data": {
@@ -1099,9 +1283,15 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "id"
+                      ],
                       "type": "object"
                     }
                   },
+                  "required": [
+                    "data"
+                  ],
                   "type": "object"
                 },
                 "role": {
@@ -1123,9 +1313,15 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "id"
+                      ],
                       "type": "object"
                     }
                   },
+                  "required": [
+                    "data"
+                  ],
                   "type": "object"
                 },
                 "user": {
@@ -1147,9 +1343,15 @@
                           "type": "string"
                         }
                       },
+                      "required": [
+                        "id"
+                      ],
                       "type": "object"
                     }
                   },
+                  "required": [
+                    "data"
+                  ],
                   "type": "object"
                 }
               },
@@ -1169,12 +1371,18 @@
               "type": "string"
             }
           },
+          "required": [
+            "relationships"
+          ],
           "type": "object"
         }
       },
+      "required": [
+        "data"
+      ],
       "type": "object"
     },
-    "GroupMembershipOrgMembershipOrgData": {
+    "GroupMembershipRoleData": {
       "properties": {
         "data": {
           "additionalProperties": false,
@@ -1182,8 +1390,8 @@
             "attributes": {
               "properties": {
                 "name": {
-                  "description": "The name of the prg",
-                  "example": "Example org",
+                  "description": "The name of the role",
+                  "example": "Admin role",
                   "type": "string"
                 }
               },
@@ -1198,7 +1406,7 @@
               "type": "string"
             },
             "type": {
-              "example": "org",
+              "example": "group_role",
               "type": "string"
             }
           },
@@ -1276,219 +1484,6 @@
         "type",
         "id",
         "attributes"
-      ],
-      "type": "object"
-    },
-    "GroupMembershipMeta": {
-      "additionalProperties": false,
-      "properties": {
-        "group_membership_count": {
-          "type": "number"
-        }
-      },
-      "type": "object"
-    },
-    "GroupMembership": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "properties": {
-            "created_at": {
-              "description": "The date that the group membership was created on",
-              "example": "2021-05-29T09:50:54.014Z",
-              "format": "date-time"
-            }
-          },
-          "type": "object"
-        },
-        "id": {
-          "example": "331ede0a-de94-456f-b788-166caeca58bf",
-          "format": "uuid",
-          "type": "string"
-        },
-        "relationships": {
-          "$ref": "#/components/schemas/GroupMembershipRelationships"
-        },
-        "type": {
-          "description": "Content type.",
-          "example": "group_membership",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "id",
-        "attributes",
-        "relationships"
-      ],
-      "type": "object"
-    },
-    "GroupMembershipOrgMembershipUserData": {
-      "properties": {
-        "data": {
-          "additionalProperties": false,
-          "properties": {
-            "attributes": {
-              "properties": {
-                "email": {
-                  "description": "The eamil of the user",
-                  "example": "user@test.com",
-                  "type": "string"
-                },
-                "name": {
-                  "description": "The name of the user",
-                  "example": "User2",
-                  "type": "string"
-                },
-                "username": {
-                  "description": "The username of the user",
-                  "example": "User name 2",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "name",
-                "username",
-                "email"
-              ],
-              "type": "object"
-            },
-            "id": {
-              "example": "331ede0a-de94-456f-b788-166caeca58bf",
-              "format": "uuid",
-              "type": "string"
-            },
-            "type": {
-              "example": "user",
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "attributes"
-          ],
-          "type": "object"
-        }
-      },
-      "type": "object"
-    },
-    "GroupMembershipOrgMembershipRoleData": {
-      "properties": {
-        "data": {
-          "additionalProperties": false,
-          "properties": {
-            "attributes": {
-              "properties": {
-                "name": {
-                  "description": "The name of the role",
-                  "example": "Admin role",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "name"
-              ],
-              "type": "object"
-            },
-            "id": {
-              "example": "331ede0a-de94-456f-b788-166caeca58bf",
-              "format": "uuid",
-              "type": "string"
-            },
-            "type": {
-              "example": "org_role",
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "attributes"
-          ],
-          "type": "object"
-        }
-      },
-      "type": "object"
-    },
-    "Group": {
-      "additionalProperties": true,
-      "properties": {
-        "attributes": {
-          "additionalProperties": true,
-          "properties": {
-            "name": {
-              "description": "The name of the group.",
-              "example": "My Group",
-              "type": "string"
-            }
-          },
-          "required": [
-            "name"
-          ],
-          "type": "object"
-        },
-        "id": {
-          "example": "331ede0a-de94-456f-b788-166caeca58bf",
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "description": "Content type.",
-          "example": "group",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "id",
-        "attributes"
-      ],
-      "type": "object"
-    },
-    "GroupMembershipResponseData": {
-      "additionalProperties": false,
-      "items": {
-        "properties": {
-          "attributes": {
-            "$ref": "#/components/schemas/GroupMembershipAttributes"
-          },
-          "id": {
-            "example": "331ede0a-de94-456f-b788-166caeca58bf",
-            "format": "uuid",
-            "type": "string"
-          },
-          "meta": {
-            "$ref": "#/components/schemas/GroupMembershipMeta"
-          },
-          "relationships": {
-            "$ref": "#/components/schemas/GroupMembershipRelationships"
-          },
-          "type": {
-            "description": "Content type",
-            "example": "group_membership",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "type": "array"
-    },
-    "GroupMembershipOrgMembershipRelationships": {
-      "additionalProperties": false,
-      "properties": {
-        "org": {
-          "$ref": "#/components/schemas/GroupMembershipOrgMembershipOrgData"
-        },
-        "role": {
-          "$ref": "#/components/schemas/GroupMembershipOrgMembershipRoleData"
-        },
-        "user": {
-          "$ref": "#/components/schemas/GroupMembershipOrgMembershipUserData"
-        }
-      },
-      "required": [
-        "role",
-        "org",
-        "user"
       ],
       "type": "object"
     },
@@ -1593,6 +1588,103 @@
       },
       "type": "object"
     },
+    "GroupMembershipRelationships": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "$ref": "#/components/schemas/GroupMembershipGroupData"
+        },
+        "role": {
+          "$ref": "#/components/schemas/GroupMembershipRoleData"
+        },
+        "user": {
+          "$ref": "#/components/schemas/GroupMembershipUserData"
+        }
+      },
+      "required": [
+        "role",
+        "group",
+        "user"
+      ],
+      "type": "object"
+    },
+    "GroupMembershipOrgMembershipUserData": {
+      "properties": {
+        "data": {
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "properties": {
+                "email": {
+                  "description": "The eamil of the user",
+                  "example": "user@test.com",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "The name of the user",
+                  "example": "User2",
+                  "type": "string"
+                },
+                "username": {
+                  "description": "The username of the user",
+                  "example": "User name 2",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "username",
+                "email"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "example": "331ede0a-de94-456f-b788-166caeca58bf",
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": {
+              "example": "user",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "GroupMembershipResponseData": {
+      "additionalProperties": false,
+      "items": {
+        "properties": {
+          "attributes": {
+            "$ref": "#/components/schemas/GroupMembershipAttributes"
+          },
+          "id": {
+            "example": "331ede0a-de94-456f-b788-166caeca58bf",
+            "format": "uuid",
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/GroupMembershipMeta"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/GroupMembershipRelationships"
+          },
+          "type": {
+            "description": "Content type",
+            "example": "group_membership",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
     "SSOConnectionAttributes": {
       "additionalProperties": false,
       "properties": {
@@ -1605,6 +1697,15 @@
       "required": [
         "name"
       ],
+      "type": "object"
+    },
+    "GroupMembershipMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "group_membership_count": {
+          "type": "number"
+        }
+      },
       "type": "object"
     },
     "SSOConnection": {
@@ -1631,37 +1732,21 @@
       ],
       "type": "object"
     },
-    "GroupMembershipRelationships": {
-      "additionalProperties": false,
-      "properties": {
-        "group": {
-          "$ref": "#/components/schemas/GroupMembershipGroupData"
-        },
-        "role": {
-          "$ref": "#/components/schemas/GroupMembershipRoleData"
-        },
-        "user": {
-          "$ref": "#/components/schemas/GroupMembershipUserData"
-        }
-      },
-      "required": [
-        "role",
-        "group",
-        "user"
-      ],
-      "type": "object"
-    },
-    "GroupMembershipOrgMembership": {
-      "additionalProperties": false,
+    "Group": {
+      "additionalProperties": true,
       "properties": {
         "attributes": {
+          "additionalProperties": true,
           "properties": {
-            "created_at": {
-              "description": "The date that the org membership was created on",
-              "example": "2021-05-29T09:50:54.014Z",
-              "format": "date-time"
+            "name": {
+              "description": "The name of the group.",
+              "example": "My Group",
+              "type": "string"
             }
           },
+          "required": [
+            "name"
+          ],
           "type": "object"
         },
         "id": {
@@ -1669,77 +1754,17 @@
           "format": "uuid",
           "type": "string"
         },
-        "org_membership_count": {
-          "description": "Org memberships for this user within this group.",
-          "type": "number"
-        },
-        "relationships": {
-          "$ref": "#/components/schemas/GroupMembershipOrgMembershipRelationships"
-        },
         "type": {
           "description": "Content type.",
-          "example": "org_membership",
+          "example": "group",
           "type": "string"
         }
       },
       "required": [
         "type",
         "id",
-        "attributes",
-        "relationships"
+        "attributes"
       ],
-      "type": "object"
-    },
-    "GroupMembershipAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "created_at": {
-          "description": "The time when this group membership was created",
-          "example": "2022-03-16T00:00:00Z",
-          "format": "date-time",
-          "type": "string"
-        }
-      },
-      "required": [
-        "created_at"
-      ],
-      "type": "object"
-    },
-    "GroupMembershipRoleData": {
-      "properties": {
-        "data": {
-          "additionalProperties": false,
-          "properties": {
-            "attributes": {
-              "properties": {
-                "name": {
-                  "description": "The name of the role",
-                  "example": "Admin role",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "name"
-              ],
-              "type": "object"
-            },
-            "id": {
-              "example": "331ede0a-de94-456f-b788-166caeca58bf",
-              "format": "uuid",
-              "type": "string"
-            },
-            "type": {
-              "example": "group_role",
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "attributes"
-          ],
-          "type": "object"
-        }
-      },
       "type": "object"
     }
   },

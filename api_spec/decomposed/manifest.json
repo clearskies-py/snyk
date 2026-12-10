@@ -3,8 +3,8 @@
     "title": "Snyk API",
     "version": "REST"
   },
-  "total_endpoints": 291,
-  "total_tags": 50,
+  "total_endpoints": 310,
+  "total_tags": 52,
   "shared_files": [
     "shared/common_schemas.json",
     "shared/common_parameters.json"
@@ -15,66 +15,88 @@
       "slug": "inventory_assets_part1",
       "path": "chunks/domain_inventory_assets_part1.json",
       "endpoint_count": 6,
-      "schema_count": 46,
-      "estimated_tokens": 13384,
+      "schema_count": 51,
+      "estimated_tokens": 14422,
       "is_partial": true,
       "part": 1,
-      "total_parts": 6
+      "total_parts": 8
     },
     {
       "tag": "Inventory Assets",
       "slug": "inventory_assets_part2",
       "path": "chunks/domain_inventory_assets_part2.json",
-      "endpoint_count": 7,
-      "schema_count": 45,
-      "estimated_tokens": 14848,
+      "endpoint_count": 6,
+      "schema_count": 41,
+      "estimated_tokens": 13722,
       "is_partial": true,
       "part": 2,
-      "total_parts": 6
+      "total_parts": 8
     },
     {
       "tag": "Inventory Assets",
       "slug": "inventory_assets_part3",
       "path": "chunks/domain_inventory_assets_part3.json",
       "endpoint_count": 6,
-      "schema_count": 23,
-      "estimated_tokens": 9103,
+      "schema_count": 54,
+      "estimated_tokens": 14843,
       "is_partial": true,
       "part": 3,
-      "total_parts": 6
+      "total_parts": 8
     },
     {
       "tag": "Inventory Assets",
       "slug": "inventory_assets_part4",
       "path": "chunks/domain_inventory_assets_part4.json",
-      "endpoint_count": 8,
-      "schema_count": 47,
-      "estimated_tokens": 14861,
+      "endpoint_count": 6,
+      "schema_count": 41,
+      "estimated_tokens": 14416,
       "is_partial": true,
       "part": 4,
-      "total_parts": 6
+      "total_parts": 8
     },
     {
       "tag": "Inventory Assets",
       "slug": "inventory_assets_part5",
       "path": "chunks/domain_inventory_assets_part5.json",
       "endpoint_count": 6,
-      "schema_count": 38,
-      "estimated_tokens": 13440,
+      "schema_count": 49,
+      "estimated_tokens": 14150,
       "is_partial": true,
       "part": 5,
-      "total_parts": 6
+      "total_parts": 8
     },
     {
       "tag": "Inventory Assets",
       "slug": "inventory_assets_part6",
       "path": "chunks/domain_inventory_assets_part6.json",
-      "endpoint_count": 3,
-      "schema_count": 42,
-      "estimated_tokens": 10651,
+      "endpoint_count": 6,
+      "schema_count": 43,
+      "estimated_tokens": 13486,
       "is_partial": true,
       "part": 6,
-      "total_parts": 6
+      "total_parts": 8
+    },
+    {
+      "tag": "Inventory Assets",
+      "slug": "inventory_assets_part7",
+      "path": "chunks/domain_inventory_assets_part7.json",
+      "endpoint_count": 5,
+      "schema_count": 46,
+      "estimated_tokens": 14529,
+      "is_partial": true,
+      "part": 7,
+      "total_parts": 8
+    },
+    {
+      "tag": "Inventory Assets",
+      "slug": "inventory_assets_part8",
+      "path": "chunks/domain_inventory_assets_part8.json",
+      "endpoint_count": 1,
+      "schema_count": 6,
+      "estimated_tokens": 1402,
+      "is_partial": true,
+      "part": 8,
+      "total_parts": 8
     },
     {
       "tag": "Apps",
@@ -82,7 +104,7 @@
       "path": "chunks/domain_apps_part1.json",
       "endpoint_count": 17,
       "schema_count": 42,
-      "estimated_tokens": 14617,
+      "estimated_tokens": 14452,
       "is_partial": true,
       "part": 1,
       "total_parts": 2
@@ -91,9 +113,9 @@
       "tag": "Apps",
       "slug": "apps_part2",
       "path": "chunks/domain_apps_part2.json",
-      "endpoint_count": 11,
-      "schema_count": 31,
-      "estimated_tokens": 8968,
+      "endpoint_count": 15,
+      "schema_count": 32,
+      "estimated_tokens": 11680,
       "is_partial": true,
       "part": 2,
       "total_parts": 2
@@ -190,7 +212,7 @@
       "path": "chunks/domain_asset.json",
       "endpoint_count": 11,
       "schema_count": 25,
-      "estimated_tokens": 10995,
+      "estimated_tokens": 10871,
       "needs_splitting": false
     },
     {
@@ -198,8 +220,8 @@
       "slug": "policies",
       "path": "chunks/domain_policies.json",
       "endpoint_count": 10,
-      "schema_count": 54,
-      "estimated_tokens": 12211,
+      "schema_count": 58,
+      "estimated_tokens": 13230,
       "needs_splitting": false
     },
     {
@@ -208,7 +230,7 @@
       "path": "chunks/domain_opensourcesettings.json",
       "endpoint_count": 10,
       "schema_count": 5,
-      "estimated_tokens": 7285,
+      "estimated_tokens": 7120,
       "needs_splitting": false
     },
     {
@@ -217,7 +239,7 @@
       "path": "chunks/domain_groups.json",
       "endpoint_count": 9,
       "schema_count": 19,
-      "estimated_tokens": 7806,
+      "estimated_tokens": 7856,
       "needs_splitting": false
     },
     {
@@ -235,7 +257,7 @@
       "path": "chunks/domain_orgs.json",
       "endpoint_count": 8,
       "schema_count": 21,
-      "estimated_tokens": 8010,
+      "estimated_tokens": 7844,
       "needs_splitting": false
     },
     {
@@ -255,7 +277,7 @@
       "path": "chunks/domain_sastruleextensions_part2.json",
       "endpoint_count": 1,
       "schema_count": 19,
-      "estimated_tokens": 10760,
+      "estimated_tokens": 10599,
       "is_partial": true,
       "part": 2,
       "total_parts": 8
@@ -265,8 +287,8 @@
       "slug": "sastruleextensions_part3",
       "path": "chunks/domain_sastruleextensions_part3.json",
       "endpoint_count": 1,
-      "schema_count": 11,
-      "estimated_tokens": 9321,
+      "schema_count": 13,
+      "estimated_tokens": 8752,
       "is_partial": true,
       "part": 3,
       "total_parts": 8
@@ -276,8 +298,8 @@
       "slug": "sastruleextensions_part4",
       "path": "chunks/domain_sastruleextensions_part4.json",
       "endpoint_count": 1,
-      "schema_count": 2,
-      "estimated_tokens": 8836,
+      "schema_count": 5,
+      "estimated_tokens": 8297,
       "is_partial": true,
       "part": 4,
       "total_parts": 8
@@ -288,7 +310,7 @@
       "path": "chunks/domain_sastruleextensions_part5.json",
       "endpoint_count": 1,
       "schema_count": 15,
-      "estimated_tokens": 9356,
+      "estimated_tokens": 9195,
       "is_partial": true,
       "part": 5,
       "total_parts": 8
@@ -310,7 +332,7 @@
       "path": "chunks/domain_sastruleextensions_part7.json",
       "endpoint_count": 1,
       "schema_count": 14,
-      "estimated_tokens": 8936,
+      "estimated_tokens": 8774,
       "is_partial": true,
       "part": 7,
       "total_parts": 8
@@ -321,7 +343,7 @@
       "path": "chunks/domain_sastruleextensions_part8.json",
       "endpoint_count": 1,
       "schema_count": 18,
-      "estimated_tokens": 10691,
+      "estimated_tokens": 10529,
       "is_partial": true,
       "part": 8,
       "total_parts": 8
@@ -332,7 +354,7 @@
       "path": "chunks/domain_collection.json",
       "endpoint_count": 8,
       "schema_count": 14,
-      "estimated_tokens": 6972,
+      "estimated_tokens": 6806,
       "needs_splitting": false
     },
     {
@@ -385,7 +407,7 @@
       "path": "chunks/domain_slacksettings.json",
       "endpoint_count": 7,
       "schema_count": 11,
-      "estimated_tokens": 5296,
+      "estimated_tokens": 5131,
       "needs_splitting": false
     },
     {
@@ -403,7 +425,7 @@
       "path": "chunks/domain_issues_part1.json",
       "endpoint_count": 2,
       "schema_count": 0,
-      "estimated_tokens": 11502,
+      "estimated_tokens": 11527,
       "is_partial": true,
       "part": 1,
       "total_parts": 3
@@ -412,9 +434,9 @@
       "tag": "Issues",
       "slug": "issues_part2",
       "path": "chunks/domain_issues_part2.json",
-      "endpoint_count": 3,
-      "schema_count": 18,
-      "estimated_tokens": 14951,
+      "endpoint_count": 2,
+      "schema_count": 0,
+      "estimated_tokens": 11565,
       "is_partial": true,
       "part": 2,
       "total_parts": 3
@@ -423,9 +445,9 @@
       "tag": "Issues",
       "slug": "issues_part3",
       "path": "chunks/domain_issues_part3.json",
-      "endpoint_count": 1,
-      "schema_count": 16,
-      "estimated_tokens": 3250,
+      "endpoint_count": 2,
+      "schema_count": 20,
+      "estimated_tokens": 4508,
       "is_partial": true,
       "part": 3,
       "total_parts": 3
@@ -436,7 +458,7 @@
       "path": "chunks/domain_containerregistryimportpolicy.json",
       "endpoint_count": 6,
       "schema_count": 10,
-      "estimated_tokens": 5431,
+      "estimated_tokens": 5269,
       "needs_splitting": false
     },
     {
@@ -445,7 +467,7 @@
       "path": "chunks/domain_tenants.json",
       "endpoint_count": 6,
       "schema_count": 32,
-      "estimated_tokens": 5828,
+      "estimated_tokens": 5676,
       "needs_splitting": false
     },
     {
@@ -454,7 +476,7 @@
       "path": "chunks/domain_custom_base_images.json",
       "endpoint_count": 5,
       "schema_count": 12,
-      "estimated_tokens": 4660,
+      "estimated_tokens": 4494,
       "needs_splitting": false
     },
     {
@@ -463,7 +485,7 @@
       "path": "chunks/domain_secretsruleextensions_part1.json",
       "endpoint_count": 1,
       "schema_count": 15,
-      "estimated_tokens": 8667,
+      "estimated_tokens": 8671,
       "is_partial": true,
       "part": 1,
       "total_parts": 5
@@ -474,7 +496,7 @@
       "path": "chunks/domain_secretsruleextensions_part2.json",
       "endpoint_count": 1,
       "schema_count": 20,
-      "estimated_tokens": 10774,
+      "estimated_tokens": 10619,
       "is_partial": true,
       "part": 2,
       "total_parts": 5
@@ -496,7 +518,7 @@
       "path": "chunks/domain_secretsruleextensions_part4.json",
       "endpoint_count": 1,
       "schema_count": 15,
-      "estimated_tokens": 8958,
+      "estimated_tokens": 8800,
       "is_partial": true,
       "part": 4,
       "total_parts": 5
@@ -507,10 +529,43 @@
       "path": "chunks/domain_secretsruleextensions_part5.json",
       "endpoint_count": 1,
       "schema_count": 19,
-      "estimated_tokens": 10631,
+      "estimated_tokens": 10473,
       "is_partial": true,
       "part": 5,
       "total_parts": 5
+    },
+    {
+      "tag": "Findings",
+      "slug": "findings_part1",
+      "path": "chunks/domain_findings_part1.json",
+      "endpoint_count": 3,
+      "schema_count": 14,
+      "estimated_tokens": 4408,
+      "is_partial": true,
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "tag": "Findings",
+      "slug": "findings_part2",
+      "path": "chunks/domain_findings_part2.json",
+      "endpoint_count": 1,
+      "schema_count": 41,
+      "estimated_tokens": 16041,
+      "is_partial": true,
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "tag": "Findings",
+      "slug": "findings_part3",
+      "path": "chunks/domain_findings_part3.json",
+      "endpoint_count": 1,
+      "schema_count": 41,
+      "estimated_tokens": 16002,
+      "is_partial": true,
+      "part": 3,
+      "total_parts": 3
     },
     {
       "tag": "Learn assignment",
@@ -518,7 +573,7 @@
       "path": "chunks/domain_learn_assignment.json",
       "endpoint_count": 5,
       "schema_count": 11,
-      "estimated_tokens": 4864,
+      "estimated_tokens": 4934,
       "needs_splitting": false
     },
     {
@@ -526,8 +581,8 @@
       "slug": "projects",
       "path": "chunks/domain_projects.json",
       "endpoint_count": 5,
-      "schema_count": 21,
-      "estimated_tokens": 8853,
+      "schema_count": 23,
+      "estimated_tokens": 9042,
       "needs_splitting": false
     },
     {
@@ -602,7 +657,7 @@
       "path": "chunks/domain_tenantrole.json",
       "endpoint_count": 5,
       "schema_count": 10,
-      "estimated_tokens": 4267,
+      "estimated_tokens": 4101,
       "needs_splitting": false
     },
     {
@@ -620,7 +675,7 @@
       "path": "chunks/domain_aibom_part1.json",
       "endpoint_count": 2,
       "schema_count": 16,
-      "estimated_tokens": 9702,
+      "estimated_tokens": 11027,
       "is_partial": true,
       "part": 1,
       "total_parts": 2
@@ -631,7 +686,7 @@
       "path": "chunks/domain_aibom_part2.json",
       "endpoint_count": 2,
       "schema_count": 16,
-      "estimated_tokens": 9233,
+      "estimated_tokens": 10558,
       "is_partial": true,
       "part": 2,
       "total_parts": 2
@@ -678,7 +733,7 @@
       "path": "chunks/domain_containerimage.json",
       "endpoint_count": 3,
       "schema_count": 8,
-      "estimated_tokens": 3205,
+      "estimated_tokens": 3040,
       "needs_splitting": false
     },
     {
@@ -704,8 +759,17 @@
       "slug": "tests",
       "path": "chunks/domain_tests.json",
       "endpoint_count": 3,
-      "schema_count": 68,
-      "estimated_tokens": 15596,
+      "schema_count": 40,
+      "estimated_tokens": 9499,
+      "needs_splitting": false
+    },
+    {
+      "tag": "Upload Revision",
+      "slug": "upload_revision",
+      "path": "chunks/domain_upload_revision.json",
+      "endpoint_count": 3,
+      "schema_count": 4,
+      "estimated_tokens": 23059,
       "needs_splitting": true
     },
     {
@@ -732,7 +796,7 @@
       "path": "chunks/domain_learn_progress.json",
       "endpoint_count": 2,
       "schema_count": 9,
-      "estimated_tokens": 2491,
+      "estimated_tokens": 2521,
       "needs_splitting": false
     },
     {
@@ -741,7 +805,7 @@
       "path": "chunks/domain_languagessettings.json",
       "endpoint_count": 2,
       "schema_count": 21,
-      "estimated_tokens": 2711,
+      "estimated_tokens": 2713,
       "needs_splitting": false
     },
     {
@@ -750,7 +814,7 @@
       "path": "chunks/domain_sastsettings.json",
       "endpoint_count": 2,
       "schema_count": 1,
-      "estimated_tokens": 1385,
+      "estimated_tokens": 1460,
       "needs_splitting": false
     },
     {
@@ -768,7 +832,7 @@
       "path": "chunks/domain_slack.json",
       "endpoint_count": 2,
       "schema_count": 2,
-      "estimated_tokens": 1607,
+      "estimated_tokens": 1441,
       "needs_splitting": false
     },
     {
@@ -781,12 +845,21 @@
       "needs_splitting": false
     },
     {
+      "tag": "Model",
+      "slug": "model",
+      "path": "chunks/domain_model.json",
+      "endpoint_count": 2,
+      "schema_count": 10,
+      "estimated_tokens": 12329,
+      "needs_splitting": false
+    },
+    {
       "tag": "Group",
       "slug": "group",
       "path": "chunks/domain_group.json",
       "endpoint_count": 1,
       "schema_count": 6,
-      "estimated_tokens": 1200,
+      "estimated_tokens": 1038,
       "needs_splitting": false
     },
     {
@@ -795,7 +868,7 @@
       "path": "chunks/domain_catalog_resource.json",
       "endpoint_count": 1,
       "schema_count": 2,
-      "estimated_tokens": 1297,
+      "estimated_tokens": 1312,
       "needs_splitting": false
     },
     {
@@ -804,7 +877,7 @@
       "path": "chunks/domain_package.json",
       "endpoint_count": 1,
       "schema_count": 10,
-      "estimated_tokens": 3495,
+      "estimated_tokens": 3564,
       "needs_splitting": false
     },
     {
@@ -813,7 +886,7 @@
       "path": "chunks/domain_package_version.json",
       "endpoint_count": 1,
       "schema_count": 11,
-      "estimated_tokens": 3970,
+      "estimated_tokens": 4039,
       "needs_splitting": false
     },
     {
@@ -824,15 +897,6 @@
       "schema_count": 0,
       "estimated_tokens": 742,
       "needs_splitting": false
-    },
-    {
-      "tag": "Findings",
-      "slug": "findings",
-      "path": "chunks/domain_findings.json",
-      "endpoint_count": 1,
-      "schema_count": 41,
-      "estimated_tokens": 15480,
-      "needs_splitting": true
     },
     {
       "tag": "AccessRequests",

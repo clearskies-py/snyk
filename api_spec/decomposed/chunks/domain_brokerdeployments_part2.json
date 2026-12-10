@@ -2145,6 +2145,24 @@
     }
   ],
   "schemas": {
+    "GetBrokerDeploymentResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/BrokerDeploymentResource"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
     "CreateBrokerDeploymentRequest": {
       "additionalProperties": false,
       "properties": {
@@ -2154,31 +2172,6 @@
       },
       "required": [
         "data"
-      ],
-      "type": "object"
-    },
-    "BrokerDeploymentCreateAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "broker_app_installed_in_org_id": {
-          "description": "Org Id in which the Broker App is installed",
-          "format": "uuid",
-          "type": "string"
-        },
-        "install_id": {
-          "description": "Associated Install ID",
-          "format": "uuid",
-          "readOnly": true,
-          "type": "string"
-        },
-        "metadata": {
-          "description": "Metadata information such user/org id or metrics",
-          "type": "object"
-        }
-      },
-      "required": [
-        "broker_app_installed_in_org_id",
-        "metadata"
       ],
       "type": "object"
     },
@@ -2207,40 +2200,28 @@
       ],
       "type": "object"
     },
-    "GetBrokerDeploymentResponse": {
+    "BrokerDeploymentCreateAttributes": {
       "additionalProperties": false,
       "properties": {
-        "data": {
-          "$ref": "#/components/schemas/BrokerDeploymentResource"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "BrokerDeploymentCreateResource": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/BrokerDeploymentCreateAttributes"
-        },
-        "type": {
-          "enum": [
-            "broker_deployment"
-          ],
+        "broker_app_installed_in_org_id": {
+          "description": "Org Id in which the Broker App is installed",
+          "format": "uuid",
           "type": "string"
+        },
+        "install_id": {
+          "description": "Associated Install ID",
+          "format": "uuid",
+          "readOnly": true,
+          "type": "string"
+        },
+        "metadata": {
+          "description": "Metadata information such user/org id or metrics",
+          "type": "object"
         }
       },
       "required": [
-        "attributes",
-        "type"
+        "broker_app_installed_in_org_id",
+        "metadata"
       ],
       "type": "object"
     },
@@ -2282,11 +2263,30 @@
         "updated_at"
       ],
       "type": "object"
+    },
+    "BrokerDeploymentCreateResource": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/BrokerDeploymentCreateAttributes"
+        },
+        "type": {
+          "enum": [
+            "broker_deployment"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "attributes",
+        "type"
+      ],
+      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

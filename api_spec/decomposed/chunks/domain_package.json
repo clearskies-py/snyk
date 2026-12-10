@@ -148,184 +148,6 @@
     }
   ],
   "schemas": {
-    "PopularityDetails": {
-      "additionalProperties": false,
-      "description": "Popularity signals for the package",
-      "properties": {
-        "dependent_packages_count": {
-          "description": "Number of packages that depend on this package (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "dependent_repos_count": {
-          "description": "Number of repositories that depend on this package (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "description": {
-          "description": "Human-readable explanation of the popularity rating",
-          "type": "string"
-        },
-        "downloads": {
-          "description": "Download count (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "rating": {
-          "description": "Popularity rating based on downloads and ecosystem usage",
-          "enum": [
-            "Limited",
-            "Small",
-            "Recognized",
-            "Popular",
-            "Influential project",
-            "Key ecosystem project"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "dependent_packages_count",
-        "dependent_repos_count",
-        "downloads"
-      ],
-      "type": "object"
-    },
-    "PackageHealth": {
-      "additionalProperties": false,
-      "description": "Overall health assessment of the package based on multiple signals",
-      "properties": {
-        "community": {
-          "$ref": "#/components/schemas/CommunityDetails"
-        },
-        "description": {
-          "description": "Human-readable explanation of the overall rating",
-          "type": "string"
-        },
-        "maintenance": {
-          "$ref": "#/components/schemas/MaintenanceDetails"
-        },
-        "overall_rating": {
-          "description": "Overall health assessment of the package based on security, maintenance, community, and popularity signals",
-          "enum": [
-            "Healthy",
-            "Review recommended",
-            "Not recommended",
-            "Not enough data to compute health status"
-          ],
-          "type": "string"
-        },
-        "popularity": {
-          "$ref": "#/components/schemas/PopularityDetails"
-        },
-        "security": {
-          "$ref": "#/components/schemas/SecurityDetails"
-        }
-      },
-      "type": "object"
-    },
-    "PackageDetails": {
-      "description": "Base package details with URLs",
-      "properties": {
-        "homepage_url": {
-          "description": "Package homepage URL",
-          "example": "https://expressjs.com",
-          "type": "string"
-        },
-        "registry_url": {
-          "description": "Package registry URL",
-          "example": "https://www.npmjs.com/package/express",
-          "type": "string"
-        },
-        "repository_url": {
-          "description": "Source repository URL",
-          "example": "https://github.com/expressjs/express",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "CommunityDetails": {
-      "additionalProperties": false,
-      "description": "Community health signals for the package",
-      "properties": {
-        "description": {
-          "description": "Human-readable explanation of the community rating",
-          "type": "string"
-        },
-        "has_code_of_conduct_file": {
-          "description": "Whether the repository has a CODE_OF_CONDUCT file",
-          "type": "boolean"
-        },
-        "has_contributing_file": {
-          "description": "Whether the repository has a CONTRIBUTING file",
-          "type": "boolean"
-        },
-        "has_funding_file": {
-          "description": "Whether the repository has a FUNDING file",
-          "type": "boolean"
-        },
-        "has_readme_file": {
-          "description": "Whether the repository has a README file",
-          "type": "boolean"
-        },
-        "rating": {
-          "description": "Overall community health level, reflecting how active and engaged the package's community appears to be",
-          "enum": [
-            "Active",
-            "Sustainable",
-            "Limited"
-          ],
-          "type": "string"
-        },
-        "stargazers_count": {
-          "description": "Number of GitHub stars (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "has_code_of_conduct_file",
-        "has_contributing_file",
-        "has_funding_file",
-        "has_readme_file",
-        "stargazers_count"
-      ],
-      "type": "object"
-    },
-    "DirectVulnerabilitiesCounts": {
-      "additionalProperties": false,
-      "description": "Breakdown of direct vulnerabilities by Snyk severity level",
-      "properties": {
-        "critical": {
-          "description": "Number of critical severity vulnerabilities (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "high": {
-          "description": "Number of high severity vulnerabilities (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "low": {
-          "description": "Number of low severity vulnerabilities (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "medium": {
-          "description": "Number of medium severity vulnerabilities (>= 0)",
-          "minimum": 0,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "critical",
-        "high",
-        "medium",
-        "low"
-      ],
-      "type": "object"
-    },
     "PackageAttributes": {
       "allOf": [
         {
@@ -404,6 +226,39 @@
         "package_name": "express"
       }
     },
+    "PackageHealth": {
+      "additionalProperties": false,
+      "description": "Overall health assessment of the package based on multiple signals",
+      "properties": {
+        "community": {
+          "$ref": "#/components/schemas/CommunityDetails"
+        },
+        "description": {
+          "description": "Human-readable explanation of the overall rating",
+          "type": "string"
+        },
+        "maintenance": {
+          "$ref": "#/components/schemas/MaintenanceDetails"
+        },
+        "overall_rating": {
+          "description": "Overall health assessment of the package based on security, maintenance, community, and popularity signals",
+          "enum": [
+            "Healthy",
+            "Review recommended",
+            "Not recommended",
+            "Not enough data to compute health status"
+          ],
+          "type": "string"
+        },
+        "popularity": {
+          "$ref": "#/components/schemas/PopularityDetails"
+        },
+        "security": {
+          "$ref": "#/components/schemas/SecurityDetails"
+        }
+      },
+      "type": "object"
+    },
     "OwnerDetails": {
       "additionalProperties": false,
       "description": "Details about the package owner/maintainer",
@@ -439,9 +294,100 @@
       ],
       "type": "object"
     },
+    "CommunityDetails": {
+      "additionalProperties": false,
+      "description": "Community health signals for the package",
+      "properties": {
+        "description": {
+          "description": "Human-readable explanation of the community rating",
+          "type": "string"
+        },
+        "has_code_of_conduct_file": {
+          "description": "Whether the repository has a CODE_OF_CONDUCT file",
+          "type": "boolean"
+        },
+        "has_contributing_file": {
+          "description": "Whether the repository has a CONTRIBUTING file",
+          "type": "boolean"
+        },
+        "has_funding_file": {
+          "description": "Whether the repository has a FUNDING file",
+          "type": "boolean"
+        },
+        "has_readme_file": {
+          "description": "Whether the repository has a README file",
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Overall community health level, reflecting how active and engaged the package's community appears to be",
+          "enum": [
+            "Active",
+            "Sustainable",
+            "Limited"
+          ],
+          "type": "string"
+        },
+        "stargazers_count": {
+          "description": "Number of GitHub stars (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "has_code_of_conduct_file",
+        "has_contributing_file",
+        "has_funding_file",
+        "has_readme_file",
+        "stargazers_count"
+      ],
+      "type": "object"
+    },
+    "PopularityDetails": {
+      "additionalProperties": false,
+      "description": "Popularity signals for the package",
+      "properties": {
+        "dependent_packages_count": {
+          "description": "Number of packages that depend on this package (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dependent_repos_count": {
+          "description": "Number of repositories that depend on this package (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "description": {
+          "description": "Human-readable explanation of the popularity rating",
+          "type": "string"
+        },
+        "downloads": {
+          "description": "Download count (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rating": {
+          "description": "Popularity rating based on downloads and ecosystem usage",
+          "enum": [
+            "Limited",
+            "Small",
+            "Recognized",
+            "Popular",
+            "Influential project",
+            "Key ecosystem project"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "dependent_packages_count",
+        "dependent_repos_count",
+        "downloads"
+      ],
+      "type": "object"
+    },
     "MaintenanceDetails": {
       "additionalProperties": false,
-      "description": "Maintenance health signals for the package as a whole, based on repository-level activity. These signals reflect the overall project status. They do not represent the maintenance state of specific versions or version lines.",
+      "description": "Maintenance health signals for the package as a whole, based on repository-level activity. These signals reflect the overall project status. They do not represent the maintenance state of specific versions or version lines. Lifecycle describes registry publication status, while is_archived indicates whether the repository is archived. Rating combines lifecycle, archive status and other maintenance signals. A package can therefore have an active lifecycle while its maintenance rating is Inactive.",
       "properties": {
         "description": {
           "description": "Human-readable explanation of the maintenance rating",
@@ -508,6 +454,27 @@
       ],
       "type": "object"
     },
+    "PackageDetails": {
+      "description": "Base package details with URLs",
+      "properties": {
+        "homepage_url": {
+          "description": "Package homepage URL",
+          "example": "https://expressjs.com",
+          "type": "string"
+        },
+        "registry_url": {
+          "description": "Package registry URL",
+          "example": "https://www.npmjs.com/package/express",
+          "type": "string"
+        },
+        "repository_url": {
+          "description": "Source repository URL",
+          "example": "https://github.com/expressjs/express",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "SecurityDetails": {
       "additionalProperties": false,
       "description": "Security signals for the package",
@@ -541,6 +508,39 @@
       "required": [
         "direct_vulnerabilities",
         "direct_vulnerabilities_total"
+      ],
+      "type": "object"
+    },
+    "DirectVulnerabilitiesCounts": {
+      "additionalProperties": false,
+      "description": "Breakdown of direct vulnerabilities by Snyk severity level",
+      "properties": {
+        "critical": {
+          "description": "Number of critical severity vulnerabilities (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "high": {
+          "description": "Number of high severity vulnerabilities (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "low": {
+          "description": "Number of low severity vulnerabilities (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "medium": {
+          "description": "Number of medium severity vulnerabilities (>= 0)",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "low"
       ],
       "type": "object"
     },

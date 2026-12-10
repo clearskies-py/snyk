@@ -2171,6 +2171,38 @@
     }
   ],
   "schemas": {
+    "UpdateBrokerContextRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "properties": {
+            "attributes": {
+              "$ref": "#/components/schemas/BrokerContextAttributes"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "broker_context"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "attributes",
+            "type",
+            "id"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    },
     "ConnectionRelationship": {
       "additionalProperties": false,
       "properties": {
@@ -2194,21 +2226,6 @@
       },
       "required": [
         "data"
-      ],
-      "type": "object"
-    },
-    "BrokerContextAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "context": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "type": "object"
-        }
-      },
-      "required": [
-        "context"
       ],
       "type": "object"
     },
@@ -2261,6 +2278,63 @@
       ],
       "type": "object"
     },
+    "BrokerContextAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "context"
+      ],
+      "type": "object"
+    },
+    "ConnectionRelationships__0": {
+      "additionalProperties": true,
+      "properties": {
+        "broker_connections": {
+          "items": {
+            "$ref": "#/components/schemas/ConnectionRelationship"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "broker_connections"
+      ],
+      "type": "object"
+    },
+    "AppliedIntegrationsRelationships": {
+      "additionalProperties": true,
+      "properties": {
+        "applied_integrations": {
+          "items": {
+            "$ref": "#/components/schemas/AppliedIntegrationRelationship"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "applied_integrations"
+      ],
+      "type": "object"
+    },
     "BrokerContextResource": {
       "additionalProperties": true,
       "properties": {
@@ -2295,85 +2369,11 @@
         "type"
       ],
       "type": "object"
-    },
-    "AppliedIntegrationsRelationships": {
-      "additionalProperties": true,
-      "properties": {
-        "applied_integrations": {
-          "items": {
-            "$ref": "#/components/schemas/AppliedIntegrationRelationship"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "applied_integrations"
-      ],
-      "type": "object"
-    },
-    "UpdateBrokerContextRequest": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "properties": {
-            "attributes": {
-              "$ref": "#/components/schemas/BrokerContextAttributes"
-            },
-            "id": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "type": {
-              "enum": [
-                "broker_context"
-              ],
-              "type": "string"
-            }
-          },
-          "required": [
-            "attributes",
-            "type",
-            "id"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "ConnectionRelationships__0": {
-      "additionalProperties": true,
-      "properties": {
-        "broker_connections": {
-          "items": {
-            "$ref": "#/components/schemas/ConnectionRelationship"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "broker_connections"
-      ],
-      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

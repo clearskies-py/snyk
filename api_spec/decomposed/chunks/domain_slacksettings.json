@@ -795,110 +795,106 @@
     }
   ],
   "schemas": {
-    "SelfLink": {
-      "additionalProperties": false,
-      "example": {
-        "self": "https://example.com/api/this_resource"
-      },
-      "properties": {
-        "self": {
-          "example": "https://example.com/api/resource",
-          "oneOf": [
-            {
-              "description": "A string containing the link\u2019s URL.",
-              "example": "https://example.com/api/resource",
-              "type": "string"
-            },
-            {
-              "additionalProperties": false,
-              "example": {
-                "href": "https://example.com/api/resource"
-              },
-              "properties": {
-                "href": {
-                  "description": "A string containing the link\u2019s URL.",
-                  "example": "https://example.com/api/resource",
-                  "type": "string"
-                },
-                "meta": {
-                  "additionalProperties": true,
-                  "description": "Free-form object that may contain non-standard information.",
-                  "example": {
-                    "key1": "value1",
-                    "key2": {
-                      "sub_key": "sub_value"
-                    },
-                    "key3": [
-                      "array_value1",
-                      "array_value2"
-                    ]
-                  },
-                  "type": "object"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            }
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "GetProjectSettingsCollection": {
+    "ProjectSettingsPatchRequest": {
       "additionalProperties": false,
       "properties": {
         "data": {
-          "items": {
-            "$ref": "#/components/schemas/ProjectSettingsData"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
-        }
-      },
-      "required": [
-        "data",
-        "jsonapi",
-        "links"
-      ],
-      "type": "object"
-    },
-    "SlackDefaultSettingsData": {
-      "properties": {
-        "attributes": {
           "additionalProperties": false,
           "properties": {
-            "severity_threshold": {
-              "$ref": "#/components/schemas/SeverityThreshold"
+            "attributes": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "is_active": {
+                  "$ref": "#/components/schemas/IsActive"
+                },
+                "severity_threshold": {
+                  "$ref": "#/components/schemas/SeverityThreshold"
+                },
+                "target_channel_id": {
+                  "$ref": "#/components/schemas/TargetChannelId"
+                }
+              },
+              "type": "object"
             },
-            "target_channel_id": {
-              "$ref": "#/components/schemas/TargetChannelId"
+            "id": {
+              "$ref": "#/components/schemas/Uuid"
             },
-            "target_channel_name": {
-              "$ref": "#/components/schemas/TargetChannelName"
+            "type": {
+              "enum": [
+                "slack"
+              ],
+              "type": "string"
             }
           },
           "required": [
-            "target_channel_id",
-            "target_channel_name",
-            "severity_threshold"
+            "type",
+            "attributes",
+            "id"
           ],
           "type": "object"
-        },
-        "id": {
-          "$ref": "#/components/schemas/Uuid"
-        },
-        "type": {
-          "example": "slack",
-          "type": "string"
         }
       },
+      "type": "object"
+    },
+    "SettingsAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "severity_threshold": {
+          "$ref": "#/components/schemas/SeverityThreshold"
+        },
+        "target_channel_id": {
+          "$ref": "#/components/schemas/TargetChannelId"
+        }
+      },
+      "required": [
+        "target_channel_id",
+        "severity_threshold"
+      ],
+      "type": "object"
+    },
+    "TargetChannelId": {
+      "example": "slack://channel?team=team-id&id=channel-id",
+      "format": "uri",
+      "type": "string"
+    },
+    "SeverityThreshold": {
+      "description": "Minimum Snyk issue severity to send a notification for, messages will not be sent for any issue below this value",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "example": "high",
+      "type": "string"
+    },
+    "SettingsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "$ref": "#/components/schemas/SettingsAttributes"
+            },
+            "type": {
+              "enum": [
+                "slack"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ],
       "type": "object"
     },
     "ProjectSettingsData": {
@@ -943,123 +939,88 @@
       },
       "type": "object"
     },
-    "SettingsAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "severity_threshold": {
-          "$ref": "#/components/schemas/SeverityThreshold"
-        },
-        "target_channel_id": {
-          "$ref": "#/components/schemas/TargetChannelId"
-        }
-      },
-      "required": [
-        "target_channel_id",
-        "severity_threshold"
-      ],
-      "type": "object"
-    },
-    "ProjectSettingsPatchRequest": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "additionalProperties": false,
-          "properties": {
-            "attributes": {
-              "additionalProperties": false,
-              "minProperties": 1,
-              "properties": {
-                "is_active": {
-                  "$ref": "#/components/schemas/IsActive"
-                },
-                "severity_threshold": {
-                  "$ref": "#/components/schemas/SeverityThreshold"
-                },
-                "target_channel_id": {
-                  "$ref": "#/components/schemas/TargetChannelId"
-                }
-              },
-              "type": "object"
-            },
-            "id": {
-              "$ref": "#/components/schemas/Uuid"
-            },
-            "type": {
-              "enum": [
-                "slack"
-              ],
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "attributes",
-            "id"
-          ],
-          "type": "object"
-        }
-      },
-      "type": "object"
-    },
-    "SettingsRequest": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "additionalProperties": false,
-          "properties": {
-            "attributes": {
-              "$ref": "#/components/schemas/SettingsAttributes"
-            },
-            "type": {
-              "enum": [
-                "slack"
-              ],
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "attributes"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "data"
-      ],
-      "type": "object"
-    },
-    "SeverityThreshold": {
-      "description": "Minimum Snyk issue severity to send a notification for, messages will not be sent for any issue below this value",
-      "enum": [
-        "low",
-        "medium",
-        "high",
-        "critical"
-      ],
-      "example": "high",
-      "type": "string"
-    },
-    "TargetChannelId": {
-      "example": "slack://channel?team=team-id&id=channel-id",
-      "format": "uri",
-      "type": "string"
-    },
     "IsActive": {
       "description": "Current status of the project settings.",
       "example": true,
       "type": "boolean"
     },
+    "GetProjectSettingsCollection": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/ProjectSettingsData"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
+        }
+      },
+      "required": [
+        "data",
+        "jsonapi",
+        "links"
+      ],
+      "type": "object"
+    },
+    "SelfLink": {
+      "additionalProperties": false,
+      "example": {
+        "self": "https://example.com/api/this_resource"
+      },
+      "properties": {
+        "self": {
+          "$ref": "#/components/schemas/LinkProperty"
+        }
+      },
+      "type": "object"
+    },
     "TargetChannelName": {
       "example": "channel-name",
       "minLength": 1,
       "type": "string"
+    },
+    "SlackDefaultSettingsData": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": false,
+          "properties": {
+            "severity_threshold": {
+              "$ref": "#/components/schemas/SeverityThreshold"
+            },
+            "target_channel_id": {
+              "$ref": "#/components/schemas/TargetChannelId"
+            },
+            "target_channel_name": {
+              "$ref": "#/components/schemas/TargetChannelName"
+            }
+          },
+          "required": [
+            "target_channel_id",
+            "target_channel_name",
+            "severity_threshold"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "$ref": "#/components/schemas/Uuid"
+        },
+        "type": {
+          "example": "slack",
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
+    "Uuid",
     "JsonApi",
-    "Uuid"
+    "PaginatedLinks"
   ]
 }

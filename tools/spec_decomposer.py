@@ -56,6 +56,7 @@ def save_json(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as f:
         json.dump(data, f, indent=2)
+        f.write("\n")
 
 
 def find_schema_refs(obj: Any) -> set[str]:

@@ -1418,101 +1418,11 @@
     }
   ],
   "schemas": {
-    "SelfLink": {
+    "RepositoryAliasesData": {
       "additionalProperties": false,
-      "example": {
-        "self": "https://example.com/api/this_resource"
-      },
-      "properties": {
-        "self": {
-          "example": "https://example.com/api/resource",
-          "oneOf": [
-            {
-              "description": "A string containing the link\u2019s URL.",
-              "example": "https://example.com/api/resource",
-              "type": "string"
-            },
-            {
-              "additionalProperties": false,
-              "example": {
-                "href": "https://example.com/api/resource"
-              },
-              "properties": {
-                "href": {
-                  "description": "A string containing the link\u2019s URL.",
-                  "example": "https://example.com/api/resource",
-                  "type": "string"
-                },
-                "meta": {
-                  "additionalProperties": true,
-                  "description": "Free-form object that may contain non-standard information.",
-                  "example": {
-                    "key1": "value1",
-                    "key2": {
-                      "sub_key": "sub_value"
-                    },
-                    "key3": [
-                      "array_value1",
-                      "array_value2"
-                    ]
-                  },
-                  "type": "object"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            }
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "AssetTagsUpdate": {
-      "additionalProperties": false,
-      "description": "Updates the asset's custom tags by adding or removing tag key-value pairs.\n",
-      "properties": {
-        "add": {
-          "additionalProperties": {
-            "maxLength": 40,
-            "pattern": "^[a-zA-Z0-9_/:?#@&=+%~-]+$",
-            "type": "string"
-          },
-          "description": "Tags to add to the asset (key-value pairs). Tag keys must be 1-30 characters long and contain only alphanumeric characters, underscores, and hyphens.\n",
-          "type": "object"
-        },
-        "remove": {
-          "description": "Tag keys to remove from the asset",
-          "items": {
-            "maxLength": 30,
-            "pattern": "^[a-zA-Z0-9_-]+$",
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "UpdateAssetAttributes": {
-      "additionalProperties": false,
-      "properties": {
-        "class": {
-          "$ref": "#/components/schemas/AssetClass"
-        },
-        "labels": {
-          "$ref": "#/components/schemas/AssetLabelsUpdate"
-        },
-        "tags": {
-          "$ref": "#/components/schemas/AssetTagsUpdate"
-        }
-      },
-      "type": "object"
-    },
-    "RemoveRepositoryAliasRequestData": {
       "properties": {
         "attributes": {
-          "$ref": "#/components/schemas/RemoveRepositoryAliasAttributes"
+          "$ref": "#/components/schemas/RepositoryAliasItemAttributes"
         },
         "id": {
           "description": "The _id of the canonical reference document in the asset-reference collection",
@@ -1527,33 +1437,130 @@
         }
       },
       "required": [
+        "id",
+        "type",
+        "attributes"
+      ],
+      "type": "object"
+    },
+    "AssetResponseData": {
+      "description": "asset resource object",
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/AssetAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/AssetRelationships"
+        },
+        "removed": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "repository",
+            "image",
+            "package"
+          ],
+          "example": "repository",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "UpdateAssetRequestData": {
+      "description": "Asset update request data",
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/UpdateAssetAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "repository",
+            "image",
+            "package"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
         "type",
         "id",
         "attributes"
       ],
       "type": "object"
     },
-    "AssetLabelsUpdate": {
+    "SelfLink": {
       "additionalProperties": false,
-      "description": "Updates the asset's labels by adding or removing label values.\n",
+      "example": {
+        "self": "https://example.com/api/this_resource"
+      },
       "properties": {
-        "add": {
-          "description": "Labels to add to the asset",
-          "items": {
-            "maxLength": 40,
-            "minLength": 1,
-            "type": "string"
+        "self": {
+          "$ref": "#/components/schemas/LinkProperty"
+        }
+      },
+      "type": "object"
+    },
+    "AssetProjectAttributes": {
+      "properties": {
+        "issues_counts": {
+          "properties": {
+            "critical": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "low": {
+              "type": "number"
+            },
+            "medium": {
+              "type": "number"
+            }
           },
-          "type": "array"
+          "type": "object"
         },
-        "remove": {
-          "description": "Labels to remove from the asset",
-          "items": {
-            "maxLength": 40,
-            "minLength": 1,
-            "type": "string"
-          },
-          "type": "array"
+        "last_scan": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "organization_id": {
+          "type": "string"
+        },
+        "organization_name": {
+          "type": "string"
+        },
+        "project_type": {
+          "type": "string"
+        },
+        "target_file": {
+          "type": "string"
+        },
+        "target_id": {
+          "type": "string"
+        },
+        "target_reference": {
+          "type": "string"
+        },
+        "test_surface": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -1609,6 +1616,12 @@
         },
         "file_path": {
           "description": "File path of the asset",
+          "nullable": true,
+          "type": "string"
+        },
+        "id_from_source": {
+          "description": "Identifier of the asset in the source (SCM) system it was discovered from",
+          "example": "610306547",
           "nullable": true,
           "type": "string"
         },
@@ -1733,125 +1746,28 @@
       },
       "type": "object"
     },
-    "RepositoryAliasItemAttributes": {
-      "additionalProperties": false,
+    "AssetProjectResponseData": {
+      "description": "asset project resource object",
       "properties": {
-        "new_url": {
-          "description": "The alias URL on the canonical document",
+        "attributes": {
+          "$ref": "#/components/schemas/AssetProjectAttributes"
+        },
+        "id": {
+          "format": "uuid",
           "type": "string"
         },
-        "url": {
-          "description": "The primary URL of the canonical document",
+        "type": {
+          "enum": [
+            "project"
+          ],
+          "example": "project",
           "type": "string"
         }
       },
       "required": [
-        "url",
-        "new_url"
+        "id",
+        "type"
       ],
-      "type": "object"
-    },
-    "AssetClass": {
-      "additionalProperties": false,
-      "anyOf": [
-        {
-          "required": [
-            "display_name"
-          ]
-        },
-        {
-          "required": [
-            "rank"
-          ]
-        }
-      ],
-      "description": "Sets the asset's class using either a rank (a number between 1 and 4) or a display name (e.g., \"A,\" \"B,\" \"C,\" or \"D\"). If both rank and name are provided, rank takes precedence.\n* This attribute accepts a single value. It can be locked: When a class attribute is \"locked\", this attribute will not be affected by any policy.\n  * UI: When the user changes the asset class, by default is \"locked\".\n  * API: The user will need to indicate wether they want to \"lock\" the class attribute.\n",
-      "properties": {
-        "display_name": {
-          "description": "Asset class display name",
-          "enum": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "type": "string"
-        },
-        "locked": {
-          "description": "Whether the asset class is locked",
-          "type": "boolean"
-        },
-        "rank": {
-          "description": "Asset class rank (1-4)",
-          "enum": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
-    "IssuesCountAttributes": {
-      "example": {
-        "critical": 5,
-        "high": 12,
-        "low": 3,
-        "medium": 7
-      },
-      "properties": {
-        "critical": {
-          "description": "Number of critical issues",
-          "type": "integer"
-        },
-        "high": {
-          "description": "Number of high-severity issues",
-          "type": "integer"
-        },
-        "low": {
-          "description": "Number of low-severity issues",
-          "type": "integer"
-        },
-        "medium": {
-          "description": "Number of medium-severity issues",
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
-    "DeveloperAttributes": {
-      "example": {
-        "discovered_by": "github",
-        "email": "john.doe@example.com",
-        "url": "https://github.com/johndoe",
-        "username": "johndoe"
-      },
-      "properties": {
-        "discovered_by": {
-          "description": "The SCM integration that was discovered by the developer",
-          "nullable": true,
-          "type": "string"
-        },
-        "email": {
-          "description": "Email address of the developer",
-          "format": "email",
-          "nullable": true,
-          "type": "string"
-        },
-        "url": {
-          "description": "URL of the developer's profile",
-          "format": "uri",
-          "nullable": true,
-          "type": "string"
-        },
-        "username": {
-          "description": "Username of the developer",
-          "nullable": true,
-          "type": "string"
-        }
-      },
       "type": "object"
     },
     "RemoveRepositoryAliasAttributes": {
@@ -1933,7 +1849,7 @@
         "values": {
           "description": "Required values, which can be strings, dates, integers, booleans, or nested attributes",
           "items": {
-            "oneOf": [
+            "anyOf": [
               {
                 "description": "A string value",
                 "type": "string"
@@ -1948,7 +1864,8 @@
                 "type": "integer"
               },
               {
-                "$ref": "#/components/schemas/SearchAttributesObject"
+                "description": "Search object",
+                "type": "object"
               },
               {
                 "description": "A boolean value",
@@ -1962,227 +1879,6 @@
       "required": [
         "operator",
         "values"
-      ],
-      "type": "object"
-    },
-    "AssetProjectResponseData": {
-      "description": "asset project resource object",
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/AssetProjectAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "project"
-          ],
-          "example": "project",
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
-    "AddRepositoryAliasRequestData": {
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/AddRepositoryAliasAttributes"
-        },
-        "type": {
-          "enum": [
-            "asset_aliases"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "attributes"
-      ],
-      "type": "object"
-    },
-    "PaginationLinks": {
-      "description": "Cursor-based pagination links",
-      "properties": {
-        "first": {
-          "description": "Link to the first page",
-          "format": "uri",
-          "type": "string"
-        },
-        "next": {
-          "description": "Link to the next page (if available)",
-          "format": "uri",
-          "type": "string"
-        },
-        "prev": {
-          "description": "Link to the previous page (if available)",
-          "format": "uri",
-          "type": "string"
-        },
-        "self": {
-          "description": "Link to the current page",
-          "format": "uri",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "ListRepositoryAliasesResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "data": {
-          "items": {
-            "$ref": "#/components/schemas/RepositoryAliasesData"
-          },
-          "type": "array"
-        },
-        "jsonapi": {
-          "additionalProperties": false,
-          "properties": {
-            "version": {
-              "type": "string"
-            }
-          },
-          "type": "object"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginationLinks"
-        }
-      },
-      "type": "object"
-    },
-    "SearchObject": {
-      "description": "The request body can be empty or include query parameters.",
-      "properties": {
-        "query": {
-          "properties": {
-            "attributes": {
-              "$ref": "#/components/schemas/SearchAttributesObject"
-            }
-          },
-          "required": [
-            "attributes"
-          ],
-          "type": "object"
-        }
-      },
-      "required": [
-        "query"
-      ],
-      "type": "object"
-    },
-    "AssetProjectAttributes": {
-      "properties": {
-        "issues_counts": {
-          "properties": {
-            "critical": {
-              "type": "number"
-            },
-            "high": {
-              "type": "number"
-            },
-            "low": {
-              "type": "number"
-            },
-            "medium": {
-              "type": "number"
-            }
-          },
-          "type": "object"
-        },
-        "last_scan": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "organization_id": {
-          "type": "string"
-        },
-        "organization_name": {
-          "type": "string"
-        },
-        "project_type": {
-          "type": "string"
-        },
-        "target_file": {
-          "type": "string"
-        },
-        "target_id": {
-          "type": "string"
-        },
-        "target_reference": {
-          "type": "string"
-        },
-        "test_surface": {
-          "type": "string"
-        },
-        "url": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "AssetResponseData": {
-      "description": "asset resource object",
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/AssetAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "type": "string"
-        },
-        "relationships": {
-          "$ref": "#/components/schemas/AssetRelationships"
-        },
-        "removed": {
-          "type": "boolean"
-        },
-        "type": {
-          "enum": [
-            "repository",
-            "image",
-            "package"
-          ],
-          "example": "repository",
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "type"
-      ],
-      "type": "object"
-    },
-    "RepositoryAliasesData": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/RepositoryAliasItemAttributes"
-        },
-        "id": {
-          "description": "The _id of the canonical reference document in the asset-reference collection",
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "asset_aliases"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "attributes"
       ],
       "type": "object"
     },
@@ -2247,17 +1943,79 @@
       },
       "type": "object"
     },
-    "AssetClassAttributes": {
+    "ListRepositoryAliasesResponse": {
       "additionalProperties": false,
-      "description": "Mandated, hierarchical attribute that provides a standardized measure of an asset's importance to the business. It can be a number from 1-4 or a display name (e.g \"A\", \"B\", \"C\" or \"D\").\nThe locked status is a boolean flag that, when true, prevents automated policy-driven actions from overriding the manually set Business Criticality (Class) value.\n",
-      "example": {
-        "display_name": "A",
-        "locked": true,
-        "rank": 1
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/RepositoryAliasesData"
+          },
+          "type": "array"
+        },
+        "jsonapi": {
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginationLinks"
+        }
       },
+      "type": "object"
+    },
+    "AssetTagsUpdate": {
+      "additionalProperties": false,
+      "description": "Updates the asset's custom tags by adding or removing tag key-value pairs.\n",
+      "properties": {
+        "add": {
+          "additionalProperties": {
+            "maxLength": 40,
+            "pattern": "^[a-zA-Z0-9_/:?#@&=+%~-]+$",
+            "type": "string"
+          },
+          "description": "Tags to add to the asset (key-value pairs). Tag keys must be 1-30 characters long and contain only alphanumeric characters, underscores, and hyphens.\n",
+          "type": "object"
+        },
+        "remove": {
+          "description": "Tag keys to remove from the asset",
+          "items": {
+            "maxLength": 30,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AssetClass": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "display_name"
+          ]
+        },
+        {
+          "required": [
+            "rank"
+          ]
+        }
+      ],
+      "description": "Sets the asset's class using either a rank (a number between 1 and 4) or a display name (e.g., \"A,\" \"B,\" \"C,\" or \"D\"). If both rank and name are provided, rank takes precedence.\n* This attribute accepts a single value. It can be locked: When a class attribute is \"locked\", this attribute will not be affected by any policy.\n  * UI: When the user changes the asset class, by default is \"locked\".\n  * API: The user will need to indicate wether they want to \"lock\" the class attribute.\n",
       "properties": {
         "display_name": {
-          "description": "class name of the asset",
+          "description": "Asset class display name",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
           "type": "string"
         },
         "locked": {
@@ -2265,48 +2023,54 @@
           "type": "boolean"
         },
         "rank": {
-          "description": "Rank associated with the asset class",
+          "description": "Asset class rank (1-4)",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
           "type": "integer"
         }
       },
       "type": "object"
     },
-    "UpdateAssetRequestData": {
-      "description": "Asset update request data",
+    "IssuesCountAttributes": {
+      "example": {
+        "critical": 5,
+        "high": 12,
+        "low": 3,
+        "medium": 7
+      },
       "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/UpdateAssetAttributes"
+        "critical": {
+          "description": "Number of critical issues",
+          "type": "integer"
         },
-        "id": {
-          "format": "uuid",
-          "type": "string"
+        "high": {
+          "description": "Number of high-severity issues",
+          "type": "integer"
         },
-        "type": {
-          "enum": [
-            "repository",
-            "image",
-            "package"
-          ],
-          "type": "string"
+        "low": {
+          "description": "Number of low-severity issues",
+          "type": "integer"
+        },
+        "medium": {
+          "description": "Number of medium-severity issues",
+          "type": "integer"
         }
       },
-      "required": [
-        "type",
-        "id",
-        "attributes"
-      ],
       "type": "object"
     },
-    "AddRepositoryAliasAttributes": {
+    "RepositoryAliasItemAttributes": {
+      "additionalProperties": false,
       "properties": {
         "new_url": {
-          "description": "The alias URL to link to the canonical URL",
-          "example": "https://github.com/org/repo-renamed.git",
+          "description": "The alias URL on the canonical document",
           "type": "string"
         },
         "url": {
-          "description": "The canonical URL",
-          "example": "https://github.com/org/repo.git",
+          "description": "The primary URL of the canonical document",
           "type": "string"
         }
       },
@@ -2351,6 +2115,210 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "PaginationLinks": {
+      "description": "Cursor-based pagination links",
+      "properties": {
+        "first": {
+          "description": "Link to the first page",
+          "format": "uri",
+          "type": "string"
+        },
+        "next": {
+          "description": "Link to the next page (if available)",
+          "format": "uri",
+          "type": "string"
+        },
+        "prev": {
+          "description": "Link to the previous page (if available)",
+          "format": "uri",
+          "type": "string"
+        },
+        "self": {
+          "description": "Link to the current page",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AddRepositoryAliasAttributes": {
+      "properties": {
+        "new_url": {
+          "description": "The alias URL to link to the canonical URL",
+          "example": "https://github.com/org/repo-renamed.git",
+          "type": "string"
+        },
+        "url": {
+          "description": "The canonical URL",
+          "example": "https://github.com/org/repo.git",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "new_url"
+      ],
+      "type": "object"
+    },
+    "UpdateAssetAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "$ref": "#/components/schemas/AssetClass"
+        },
+        "labels": {
+          "$ref": "#/components/schemas/AssetLabelsUpdate"
+        },
+        "tags": {
+          "$ref": "#/components/schemas/AssetTagsUpdate"
+        }
+      },
+      "type": "object"
+    },
+    "SearchObject": {
+      "description": "The request body can be empty or include query parameters.",
+      "properties": {
+        "query": {
+          "properties": {
+            "attributes": {
+              "$ref": "#/components/schemas/SearchAttributesObject"
+            }
+          },
+          "required": [
+            "attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "AssetLabelsUpdate": {
+      "additionalProperties": false,
+      "description": "Updates the asset's labels by adding or removing label values.\n",
+      "properties": {
+        "add": {
+          "description": "Labels to add to the asset",
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "remove": {
+          "description": "Labels to remove from the asset",
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "RemoveRepositoryAliasRequestData": {
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/RemoveRepositoryAliasAttributes"
+        },
+        "id": {
+          "description": "The _id of the canonical reference document in the asset-reference collection",
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "asset_aliases"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "attributes"
+      ],
+      "type": "object"
+    },
+    "AssetClassAttributes": {
+      "additionalProperties": false,
+      "description": "Mandated, hierarchical attribute that provides a standardized measure of an asset's importance to the business. It can be a number from 1-4 or a display name (e.g \"A\", \"B\", \"C\" or \"D\").\nThe locked status is a boolean flag that, when true, prevents automated policy-driven actions from overriding the manually set Business Criticality (Class) value.\n",
+      "example": {
+        "display_name": "A",
+        "locked": true,
+        "rank": 1
+      },
+      "properties": {
+        "display_name": {
+          "description": "class name of the asset",
+          "type": "string"
+        },
+        "locked": {
+          "description": "Whether the asset class is locked",
+          "type": "boolean"
+        },
+        "rank": {
+          "description": "Rank associated with the asset class",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "DeveloperAttributes": {
+      "example": {
+        "discovered_by": "github",
+        "email": "john.doe@example.com",
+        "url": "https://github.com/johndoe",
+        "username": "johndoe"
+      },
+      "properties": {
+        "discovered_by": {
+          "description": "The SCM integration that was discovered by the developer",
+          "nullable": true,
+          "type": "string"
+        },
+        "email": {
+          "description": "Email address of the developer",
+          "format": "email",
+          "nullable": true,
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the developer's profile",
+          "format": "uri",
+          "nullable": true,
+          "type": "string"
+        },
+        "username": {
+          "description": "Username of the developer",
+          "nullable": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AddRepositoryAliasRequestData": {
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/AddRepositoryAliasAttributes"
+        },
+        "type": {
+          "enum": [
+            "asset_aliases"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "attributes"
+      ],
       "type": "object"
     }
   },

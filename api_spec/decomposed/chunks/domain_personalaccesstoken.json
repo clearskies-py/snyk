@@ -240,17 +240,16 @@
       "format": "ulid",
       "type": "string"
     },
-    "PatTenantId": {
-      "description": "Identifier of the tenant to which the Personal Access Token is scoped.",
-      "example": "550e8400-e29b-41d4-a716-446655440000",
-      "format": "uuid",
-      "nullable": true,
-      "type": "string"
-    },
     "PersonalAccessTokenCreatedAt": {
       "description": "Date/Time when the token was created",
       "example": "2021-07-01T00:00:00Z",
       "format": "date-time",
+      "type": "string"
+    },
+    "PersonalAccessTokenLabel": {
+      "description": "A human-friendly name for the personal access token",
+      "example": "my token",
+      "format": "string",
       "type": "string"
     },
     "PersonalAccessTokenType": {
@@ -260,16 +259,17 @@
       ],
       "type": "string"
     },
-    "PersonalAccessTokenLabel": {
-      "description": "A human-friendly name for the personal access token",
-      "example": "my token",
-      "format": "string",
+    "PatTenantId": {
+      "description": "Identifier of the tenant to which the Personal Access Token is scoped.",
+      "example": "550e8400-e29b-41d4-a716-446655440000",
+      "format": "uuid",
+      "nullable": true,
       "type": "string"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

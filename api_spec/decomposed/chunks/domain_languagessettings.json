@@ -265,17 +265,125 @@
     }
   ],
   "schemas": {
-    "NugetSettings": {
+    "DotnetSettings": {
       "additionalProperties": false,
       "properties": {
-        "include_dev_dependencies": {
+        "nuget": {
+          "$ref": "#/components/schemas/NugetSettings"
+        }
+      },
+      "type": "object"
+    },
+    "JavascriptSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "npm": {
+          "$ref": "#/components/schemas/NodeSettings"
+        },
+        "pnpm": {
+          "$ref": "#/components/schemas/NodeSettings"
+        },
+        "yarn": {
+          "$ref": "#/components/schemas/NodeSettings"
+        }
+      },
+      "type": "object"
+    },
+    "PackageRepository": {
+      "additionalProperties": true,
+      "properties": {
+        "integration_type": {
+          "enum": [
+            "artifactory",
+            "nexus"
+          ],
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "direct",
+            "integration"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "used for display purpose only",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "repository"
+      ],
+      "type": "object"
+    },
+    "JavaSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "maven": {
+          "$ref": "#/components/schemas/MavenSettings"
+        }
+      },
+      "type": "object"
+    },
+    "GolangModulesSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "full_source_code_analysis": {
           "type": "boolean"
         }
       },
       "required": [
-        "include_dev_dependencies"
+        "full_source_code_analysis"
       ],
       "type": "object"
+    },
+    "NodeSettings": {
+      "additionalProperties": true,
+      "properties": {
+        "exclude_lockfile_in_pr": {
+          "type": "boolean"
+        },
+        "include_dev_dependencies": {
+          "type": "boolean"
+        },
+        "registries": {
+          "items": {
+            "$ref": "#/components/schemas/NodePackageRegistry"
+          },
+          "type": "array"
+        },
+        "strict_out_of_sync": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include_dev_dependencies",
+        "strict_out_of_sync",
+        "exclude_lockfile_in_pr"
+      ],
+      "type": "object"
+    },
+    "MirrorRepository": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/PackageRepository"
+        },
+        {
+          "properties": {
+            "mirror_of": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "mirror_of"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "LanguagesSettingsUpdateRequest": {
       "properties": {
@@ -298,6 +406,149 @@
         "type",
         "id",
         "attributes"
+      ],
+      "type": "object"
+    },
+    "PhpSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "composer": {
+          "$ref": "#/components/schemas/ComposerSettings"
+        }
+      },
+      "type": "object"
+    },
+    "PoetrySettings": {
+      "additionalProperties": false,
+      "properties": {
+        "include_dev_dependencies": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include_dev_dependencies"
+      ],
+      "type": "object"
+    },
+    "PipenvSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "include_dev_dependencies": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include_dev_dependencies"
+      ],
+      "type": "object"
+    },
+    "NugetSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "include_dev_dependencies": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include_dev_dependencies"
+      ],
+      "type": "object"
+    },
+    "PythonSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "pip": {
+          "$ref": "#/components/schemas/PipSettings"
+        },
+        "pipenv": {
+          "$ref": "#/components/schemas/PipenvSettings"
+        },
+        "poetry": {
+          "$ref": "#/components/schemas/PoetrySettings"
+        }
+      },
+      "type": "object"
+    },
+    "MavenSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "mirrors": {
+          "items": {
+            "$ref": "#/components/schemas/MirrorRepository"
+          },
+          "type": "array"
+        },
+        "repositories": {
+          "items": {
+            "$ref": "#/components/schemas/PackageRepository"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "mirrors",
+        "repositories"
+      ],
+      "type": "object"
+    },
+    "GoSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "gomodules": {
+          "$ref": "#/components/schemas/GolangModulesSettings"
+        }
+      },
+      "type": "object"
+    },
+    "ComposerSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "include_dev_dependencies": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include_dev_dependencies"
+      ],
+      "type": "object"
+    },
+    "NodePackageRegistry": {
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/PackageRepository"
+        },
+        {
+          "properties": {
+            "scope": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "PipSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "python_version": {
+          "enum": [
+            "2",
+            "3",
+            "3.8",
+            "3.9",
+            "3.10",
+            "3.11",
+            "3.12",
+            "3.13",
+            "3.14",
+            "3.15"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "python_version"
       ],
       "type": "object"
     },
@@ -342,251 +593,6 @@
       ],
       "type": "object"
     },
-    "NodeSettings": {
-      "additionalProperties": true,
-      "properties": {
-        "exclude_lockfile_in_pr": {
-          "type": "boolean"
-        },
-        "include_dev_dependencies": {
-          "type": "boolean"
-        },
-        "registries": {
-          "items": {
-            "$ref": "#/components/schemas/NodePackageRegistry"
-          },
-          "type": "array"
-        },
-        "strict_out_of_sync": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "include_dev_dependencies",
-        "strict_out_of_sync",
-        "exclude_lockfile_in_pr"
-      ],
-      "type": "object"
-    },
-    "JavascriptSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "npm": {
-          "$ref": "#/components/schemas/NodeSettings"
-        },
-        "pnpm": {
-          "$ref": "#/components/schemas/NodeSettings"
-        },
-        "yarn": {
-          "$ref": "#/components/schemas/NodeSettings"
-        }
-      },
-      "type": "object"
-    },
-    "DotnetSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "nuget": {
-          "$ref": "#/components/schemas/NugetSettings"
-        }
-      },
-      "type": "object"
-    },
-    "PoetrySettings": {
-      "additionalProperties": false,
-      "properties": {
-        "include_dev_dependencies": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "include_dev_dependencies"
-      ],
-      "type": "object"
-    },
-    "LanguagesSettingsResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/LanguagesSettings"
-        },
-        "id": {
-          "description": "The organization's public ID.",
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "languages_settings"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "id",
-        "attributes"
-      ],
-      "type": "object"
-    },
-    "PhpSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "composer": {
-          "$ref": "#/components/schemas/ComposerSettings"
-        }
-      },
-      "type": "object"
-    },
-    "MavenSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "mirrors": {
-          "items": {
-            "$ref": "#/components/schemas/MirrorRepository"
-          },
-          "type": "array"
-        },
-        "repositories": {
-          "items": {
-            "$ref": "#/components/schemas/PackageRepository"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "mirrors",
-        "repositories"
-      ],
-      "type": "object"
-    },
-    "NodePackageRegistry": {
-      "additionalProperties": true,
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/PackageRepository"
-        },
-        {
-          "properties": {
-            "scope": {
-              "type": "string"
-            }
-          },
-          "type": "object"
-        }
-      ]
-    },
-    "JavaSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "maven": {
-          "$ref": "#/components/schemas/MavenSettings"
-        }
-      },
-      "type": "object"
-    },
-    "GoSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "gomodules": {
-          "$ref": "#/components/schemas/GolangModulesSettings"
-        }
-      },
-      "type": "object"
-    },
-    "PipSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "python_version": {
-          "enum": [
-            "2",
-            "3",
-            "3.8",
-            "3.9",
-            "3.10",
-            "3.11",
-            "3.12",
-            "3.13",
-            "3.14"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "python_version"
-      ],
-      "type": "object"
-    },
-    "PythonSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "pip": {
-          "$ref": "#/components/schemas/PipSettings"
-        },
-        "pipenv": {
-          "$ref": "#/components/schemas/PipenvSettings"
-        },
-        "poetry": {
-          "$ref": "#/components/schemas/PoetrySettings"
-        }
-      },
-      "type": "object"
-    },
-    "GolangModulesSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "full_source_code_analysis": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "full_source_code_analysis"
-      ],
-      "type": "object"
-    },
-    "PackageRepository": {
-      "additionalProperties": true,
-      "properties": {
-        "integration_type": {
-          "enum": [
-            "artifactory",
-            "nexus"
-          ],
-          "type": "string"
-        },
-        "repository": {
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "direct",
-            "integration"
-          ],
-          "type": "string"
-        },
-        "url": {
-          "description": "used for display purpose only",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "repository"
-      ],
-      "type": "object"
-    },
-    "PipenvSettings": {
-      "additionalProperties": false,
-      "properties": {
-        "include_dev_dependencies": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "include_dev_dependencies"
-      ],
-      "type": "object"
-    },
     "LanguageSettings": {
       "additionalProperties": false,
       "properties": {
@@ -618,35 +624,30 @@
       ],
       "type": "object"
     },
-    "ComposerSettings": {
+    "LanguagesSettingsResponse": {
       "additionalProperties": false,
       "properties": {
-        "include_dev_dependencies": {
-          "type": "boolean"
+        "attributes": {
+          "$ref": "#/components/schemas/LanguagesSettings"
+        },
+        "id": {
+          "description": "The organization's public ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "languages_settings"
+          ],
+          "type": "string"
         }
       },
       "required": [
-        "include_dev_dependencies"
+        "type",
+        "id",
+        "attributes"
       ],
       "type": "object"
-    },
-    "MirrorRepository": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/PackageRepository"
-        },
-        {
-          "properties": {
-            "mirror_of": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "mirror_of"
-          ],
-          "type": "object"
-        }
-      ]
     }
   },
   "referenced_common_schemas": [

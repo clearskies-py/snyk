@@ -1944,24 +1944,29 @@
     }
   ],
   "schemas": {
-    "OrgIntegrationResource": {
+    "BrokerConnectionSummaryResponseResource": {
       "additionalProperties": false,
       "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/ConnectionSummaryAttributes"
+        },
         "id": {
           "format": "uuid",
-          "type": "string"
-        },
-        "integration_type": {
-          "type": "string"
-        },
-        "org_id": {
-          "format": "uuid",
+          "readOnly": true,
           "type": "string"
         },
         "type": {
+          "enum": [
+            "broker_connection"
+          ],
           "type": "string"
         }
       },
+      "required": [
+        "attributes",
+        "id",
+        "type"
+      ],
       "type": "object"
     },
     "ConnectionSummaryAttributes": {
@@ -1992,28 +1997,24 @@
       ],
       "type": "object"
     },
-    "BrokerConnectionSummaryResponseResource": {
+    "GetBrokerConnectionIntegrationsResponse": {
       "additionalProperties": false,
       "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/ConnectionSummaryAttributes"
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/OrgIntegrationResource"
+          },
+          "type": "array"
         },
-        "id": {
-          "format": "uuid",
-          "readOnly": true,
-          "type": "string"
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
         },
-        "type": {
-          "enum": [
-            "broker_connection"
-          ],
-          "type": "string"
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
         }
       },
       "required": [
-        "attributes",
-        "id",
-        "type"
+        "data"
       ],
       "type": "object"
     },
@@ -2038,31 +2039,30 @@
       ],
       "type": "object"
     },
-    "GetBrokerConnectionIntegrationsResponse": {
+    "OrgIntegrationResource": {
       "additionalProperties": false,
       "properties": {
-        "data": {
-          "items": {
-            "$ref": "#/components/schemas/OrgIntegrationResource"
-          },
-          "type": "array"
+        "id": {
+          "format": "uuid",
+          "type": "string"
         },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
+        "integration_type": {
+          "type": "string"
         },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
+        "org_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
         }
       },
-      "required": [
-        "data"
-      ],
       "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

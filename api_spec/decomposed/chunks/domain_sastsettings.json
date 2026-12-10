@@ -124,7 +124,7 @@
       "operation_id": "updateOrgSastSettings",
       "summary": "Enable/Disable the Snyk Code settings for an org",
       "details": {
-        "description": "Enable/Disable the Snyk Code settings for an org\n\n#### Required permissions\n\n- `View Organization (org.read)`\n\n- `Edit Organization (org.edit)`",
+        "description": "Update one or both Snyk Code settings for an org. Omitted settings keep their current values.\n\n#### Required permissions\n\n- `View Organization (org.read)`\n\n- `Edit Organization (org.edit)`",
         "operationId": "updateOrgSastSettings",
         "parameters": [
           {
@@ -153,14 +153,15 @@
                       "attributes": {
                         "additionalProperties": false,
                         "properties": {
+                          "dot_snyk_file_excludes_enabled": {
+                            "description": "Whether Snyk Code applies file exclusions from .snyk.",
+                            "type": "boolean"
+                          },
                           "sast_enabled": {
                             "description": "The value of the updated settings for sastEnabled setting",
                             "type": "boolean"
                           }
                         },
-                        "required": [
-                          "sast_enabled"
-                        ],
                         "type": "object"
                       },
                       "id": {
@@ -278,6 +279,10 @@
             "autofix_enabled": {
               "type": "boolean"
             },
+            "dot_snyk_file_excludes_enabled": {
+              "description": "Whether Snyk Code applies file exclusions from .snyk. Defaults to true when unset.",
+              "type": "boolean"
+            },
             "sast_enabled": {
               "type": "boolean"
             }
@@ -304,8 +309,8 @@
     }
   },
   "referenced_common_schemas": [
-    "JsonApi",
     "LinkProperty",
+    "JsonApi",
     "Links"
   ]
 }

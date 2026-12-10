@@ -353,48 +353,7 @@
       ],
       "type": "object"
     },
-    "UserPatchRequestBody": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "properties": {
-            "membership": {
-              "nullable": true,
-              "properties": {
-                "role": {
-                  "description": "Role name",
-                  "example": "MEMBER",
-                  "type": "string"
-                }
-              },
-              "type": "object"
-            }
-          },
-          "required": [
-            "membership"
-          ],
-          "type": "object"
-        },
-        "id": {
-          "description": "The Snyk ID corresponding to this user",
-          "example": "55a348e2-c3ad-4bbc-b40e-9b232d1f4121",
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "description": "Content type",
-          "example": "user",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "id",
-        "attributes"
-      ],
-      "type": "object"
-    },
-    "AppInstance": {
+    "ServiceAccount20240422": {
       "additionalProperties": false,
       "properties": {
         "default_org_context": {
@@ -481,6 +440,25 @@
       ],
       "type": "object"
     },
+    "AppInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "default_org_context": {
+          "description": "ID of the default org for the service account.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the service account.",
+          "example": "user",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "User20240422": {
       "additionalProperties": false,
       "properties": {
@@ -518,22 +496,44 @@
       ],
       "type": "object"
     },
-    "ServiceAccount20240422": {
+    "UserPatchRequestBody": {
       "additionalProperties": false,
       "properties": {
-        "default_org_context": {
-          "description": "ID of the default org for the service account.",
+        "attributes": {
+          "properties": {
+            "membership": {
+              "nullable": true,
+              "properties": {
+                "role": {
+                  "description": "Role name",
+                  "example": "MEMBER",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "required": [
+            "membership"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "description": "The Snyk ID corresponding to this user",
+          "example": "55a348e2-c3ad-4bbc-b40e-9b232d1f4121",
           "format": "uuid",
           "type": "string"
         },
-        "name": {
-          "description": "The name of the service account.",
+        "type": {
+          "description": "Content type",
           "example": "user",
           "type": "string"
         }
       },
       "required": [
-        "name"
+        "type",
+        "id",
+        "attributes"
       ],
       "type": "object"
     }

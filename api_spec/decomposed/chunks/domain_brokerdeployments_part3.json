@@ -1084,11 +1084,17 @@
     }
   ],
   "schemas": {
-    "UpdateBrokerDeploymentRequest": {
+    "GetBrokerDeploymentResponse": {
       "additionalProperties": false,
       "properties": {
         "data": {
-          "$ref": "#/components/schemas/BrokerDeploymentUpdateResource"
+          "$ref": "#/components/schemas/BrokerDeploymentResource"
+        },
+        "jsonapi": {
+          "$ref": "#/components/schemas/JsonApi"
+        },
+        "links": {
+          "$ref": "#/components/schemas/PaginatedLinks"
         }
       },
       "required": [
@@ -1121,21 +1127,40 @@
       ],
       "type": "object"
     },
-    "GetBrokerDeploymentResponse": {
+    "UpdateBrokerDeploymentRequest": {
       "additionalProperties": false,
       "properties": {
         "data": {
-          "$ref": "#/components/schemas/BrokerDeploymentResource"
-        },
-        "jsonapi": {
-          "$ref": "#/components/schemas/JsonApi"
-        },
-        "links": {
-          "$ref": "#/components/schemas/PaginatedLinks"
+          "$ref": "#/components/schemas/BrokerDeploymentUpdateResource"
         }
       },
       "required": [
         "data"
+      ],
+      "type": "object"
+    },
+    "BrokerDeploymentUpdateResource": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/BrokerDeploymentUpdateAttributes"
+        },
+        "id": {
+          "format": "uuid",
+          "readOnly": true,
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "broker_deployment"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "attributes",
+        "id",
+        "type"
       ],
       "type": "object"
     },
@@ -1201,36 +1226,11 @@
         "install_id"
       ],
       "type": "object"
-    },
-    "BrokerDeploymentUpdateResource": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/BrokerDeploymentUpdateAttributes"
-        },
-        "id": {
-          "format": "uuid",
-          "readOnly": true,
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "broker_deployment"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "attributes",
-        "id",
-        "type"
-      ],
-      "type": "object"
     }
   },
   "referenced_common_schemas": [
-    "PaginatedLinks",
     "LinkProperty",
-    "JsonApi"
+    "JsonApi",
+    "PaginatedLinks"
   ]
 }

@@ -463,12 +463,140 @@
     }
   ],
   "schemas": {
+    "OciRegistryTag": {
+      "description": "The tag for an OCI artifact inside an OCI registry.",
+      "example": "latest",
+      "type": "string"
+    },
+    "IsEnabled": {
+      "description": "Whether the custom rules feature is enabled or not.",
+      "example": true,
+      "type": "boolean"
+    },
+    "OrgIacSettingsResponse": {
+      "description": "The Infrastructure as Code settings for an org.",
+      "properties": {
+        "attributes": {
+          "properties": {
+            "custom_rules": {
+              "description": "The Infrastructure as Code custom rules settings for an org.",
+              "properties": {
+                "inherit_from_parent": {
+                  "$ref": "#/components/schemas/InheritFromParent"
+                },
+                "is_enabled": {
+                  "$ref": "#/components/schemas/IsEnabled"
+                },
+                "oci_registry_tag": {
+                  "$ref": "#/components/schemas/OciRegistryTag"
+                },
+                "oci_registry_url": {
+                  "$ref": "#/components/schemas/OciRegistryUrl"
+                },
+                "parents": {
+                  "description": "Contains all parents the org can inherit settings from.",
+                  "properties": {
+                    "group": {
+                      "description": "The Infrastructure as Code settings at the group level.",
+                      "properties": {
+                        "custom_rules": {
+                          "description": "The Infrastructure as Code custom rules settings for a group.",
+                          "properties": {
+                            "is_enabled": {
+                              "$ref": "#/components/schemas/IsEnabled"
+                            },
+                            "oci_registry_tag": {
+                              "$ref": "#/components/schemas/OciRegistryTag"
+                            },
+                            "oci_registry_url": {
+                              "$ref": "#/components/schemas/OciRegistryUrl"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "updated": {
+                          "$ref": "#/components/schemas/Updated"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                "updated": {
+                  "$ref": "#/components/schemas/Updated"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "description": "ID",
+          "example": "ea536a06-0566-40ca-b96b-155568aa2027",
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "description": "Content type",
+          "example": "iac_settings",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OciRegistryUrl": {
+      "description": "The URL to an OCI registry.",
+      "example": "https://registry-1.docker.io/account/bundle",
+      "type": "string"
+    },
     "InheritFromParent": {
       "description": "Which parent to inherit settings from.",
       "enum": [
         "group"
       ],
       "type": "string"
+    },
+    "OrgIacSettingsRequest": {
+      "description": "The Infrastructure as Code settings for an org.",
+      "properties": {
+        "attributes": {
+          "properties": {
+            "custom_rules": {
+              "additionalProperties": false,
+              "description": "The Infrastructure as Code custom rules settings for an org.",
+              "minProperties": 1,
+              "properties": {
+                "inherit_from_parent": {
+                  "$ref": "#/components/schemas/InheritFromParent"
+                },
+                "is_enabled": {
+                  "$ref": "#/components/schemas/IsEnabled"
+                },
+                "oci_registry_tag": {
+                  "$ref": "#/components/schemas/OciRegistryTag"
+                },
+                "oci_registry_url": {
+                  "$ref": "#/components/schemas/OciRegistryUrl"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "type": {
+          "description": "Content type",
+          "example": "iac_settings",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "attributes"
+      ],
+      "type": "object"
     },
     "GroupIacSettingsRequest": {
       "description": "The Infrastructure as Code settings for a group.",
@@ -547,139 +675,11 @@
       },
       "type": "object"
     },
-    "OciRegistryUrl": {
-      "description": "The URL to an OCI registry.",
-      "example": "https://registry-1.docker.io/account/bundle",
-      "type": "string"
-    },
-    "OciRegistryTag": {
-      "description": "The tag for an OCI artifact inside an OCI registry.",
-      "example": "latest",
-      "type": "string"
-    },
     "Updated": {
       "description": "The last time the settings were updated.",
       "example": "2021-11-12T10:31:06.026Z",
       "format": "date-time",
       "type": "string"
-    },
-    "OrgIacSettingsRequest": {
-      "description": "The Infrastructure as Code settings for an org.",
-      "properties": {
-        "attributes": {
-          "properties": {
-            "custom_rules": {
-              "additionalProperties": false,
-              "description": "The Infrastructure as Code custom rules settings for an org.",
-              "minProperties": 1,
-              "properties": {
-                "inherit_from_parent": {
-                  "$ref": "#/components/schemas/InheritFromParent"
-                },
-                "is_enabled": {
-                  "$ref": "#/components/schemas/IsEnabled"
-                },
-                "oci_registry_tag": {
-                  "$ref": "#/components/schemas/OciRegistryTag"
-                },
-                "oci_registry_url": {
-                  "$ref": "#/components/schemas/OciRegistryUrl"
-                }
-              },
-              "type": "object"
-            }
-          },
-          "type": "object"
-        },
-        "type": {
-          "description": "Content type",
-          "example": "iac_settings",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "attributes"
-      ],
-      "type": "object"
-    },
-    "OrgIacSettingsResponse": {
-      "description": "The Infrastructure as Code settings for an org.",
-      "properties": {
-        "attributes": {
-          "properties": {
-            "custom_rules": {
-              "description": "The Infrastructure as Code custom rules settings for an org.",
-              "properties": {
-                "inherit_from_parent": {
-                  "$ref": "#/components/schemas/InheritFromParent"
-                },
-                "is_enabled": {
-                  "$ref": "#/components/schemas/IsEnabled"
-                },
-                "oci_registry_tag": {
-                  "$ref": "#/components/schemas/OciRegistryTag"
-                },
-                "oci_registry_url": {
-                  "$ref": "#/components/schemas/OciRegistryUrl"
-                },
-                "parents": {
-                  "description": "Contains all parents the org can inherit settings from.",
-                  "properties": {
-                    "group": {
-                      "description": "The Infrastructure as Code settings at the group level.",
-                      "properties": {
-                        "custom_rules": {
-                          "description": "The Infrastructure as Code custom rules settings for a group.",
-                          "properties": {
-                            "is_enabled": {
-                              "$ref": "#/components/schemas/IsEnabled"
-                            },
-                            "oci_registry_tag": {
-                              "$ref": "#/components/schemas/OciRegistryTag"
-                            },
-                            "oci_registry_url": {
-                              "$ref": "#/components/schemas/OciRegistryUrl"
-                            }
-                          },
-                          "type": "object"
-                        },
-                        "updated": {
-                          "$ref": "#/components/schemas/Updated"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  },
-                  "type": "object"
-                },
-                "updated": {
-                  "$ref": "#/components/schemas/Updated"
-                }
-              },
-              "type": "object"
-            }
-          },
-          "type": "object"
-        },
-        "id": {
-          "description": "ID",
-          "example": "ea536a06-0566-40ca-b96b-155568aa2027",
-          "format": "uuid",
-          "type": "string"
-        },
-        "type": {
-          "description": "Content type",
-          "example": "iac_settings",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "IsEnabled": {
-      "description": "Whether the custom rules feature is enabled or not.",
-      "example": true,
-      "type": "boolean"
     }
   },
   "referenced_common_schemas": [

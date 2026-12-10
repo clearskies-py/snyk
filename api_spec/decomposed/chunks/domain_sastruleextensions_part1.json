@@ -7,7 +7,7 @@
       "method": "GET",
       "path": "/groups/{group_id}/sast/rule_extensions",
       "operation_id": "listSastRuleExtensionsByGroup",
-      "summary": "Get a list of all the SAST rule extensions for the requested Group"
+      "summary": "Get a list of all the SAST Rule Extensions for the requested Group"
     }
   ],
   "endpoints": [
@@ -15,9 +15,9 @@
       "path": "/groups/{group_id}/sast/rule_extensions",
       "method": "GET",
       "operation_id": "listSastRuleExtensionsByGroup",
-      "summary": "Get a list of all the SAST rule extensions for the requested Group",
+      "summary": "Get a list of all the SAST Rule Extensions for the requested Group",
       "details": {
-        "description": "Get a list of all the SAST rule extensions for the requested Group ID and its child Org(s).\n\n#### Required permissions\n\n- `group.rule_extension.read`",
+        "description": "Get a list of all the SAST Rule Extensions for the requested Group ID and its child Org(s).\n\n#### Required permissions\n\n- `group.rule_extension.read`",
         "operationId": "listSastRuleExtensionsByGroup",
         "parameters": [
           {
@@ -73,7 +73,7 @@
                 }
               }
             },
-            "description": "Returns a list of all the SAST rule extensions associated with the requested Group ID and its child Org(s)",
+            "description": "Returns a list of all the SAST Rule Extensions associated with the requested Group ID and its child Org(s)",
             "headers": {
               "deprecation": {
                 "description": "The deprecation date of the underlying endpoint. For more information, please refer to the deprecation header RFC:\nhttps://tools.ietf.org/id/draft-dalal-deprecation-header-01.html\n",
@@ -1311,7 +1311,7 @@
             }
           }
         },
-        "summary": "Get a list of all the SAST rule extensions for the requested Group",
+        "summary": "Get a list of all the SAST Rule Extensions for the requested Group",
         "tags": [
           "SastRuleExtensions"
         ],
@@ -1327,6 +1327,70 @@
     }
   ],
   "schemas": {
+    "SastRuleExtensionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_keys": {
+          "$ref": "#/components/schemas/SastRuleExtensionRuleKeys"
+        },
+        "type": {
+          "$ref": "#/components/schemas/SastRuleExtensionConfigurationType"
+        }
+      },
+      "required": [
+        "type",
+        "rule_keys"
+      ],
+      "type": "object"
+    },
+    "SastRuleExtensionConfigurationType": {
+      "description": "The type of the SAST rule extension configuration determines the Snyk SAST analysis behavior against the input fully qualified name.",
+      "enum": [
+        "flows_through",
+        "if_true",
+        "if_false",
+        "any_usage"
+      ],
+      "type": "string"
+    },
+    "RuleExtensionRequestType": {
+      "description": "The type identifier for the \"rule_extensions\" resource.",
+      "enum": [
+        "rule_extensions"
+      ],
+      "type": "string"
+    },
+    "SastRuleExtensionRuleKeys": {
+      "description": "Array of rule keys that the SAST rule extension applies to.",
+      "items": {
+        "maxLength": 200,
+        "type": "string"
+      },
+      "maxItems": 2400,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "SastRuleExtensionResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "$ref": "#/components/schemas/SastRuleExtensionResponseAttributes"
+        },
+        "id": {
+          "$ref": "#/components/schemas/SastRuleExtensionId"
+        },
+        "type": {
+          "$ref": "#/components/schemas/RuleExtensionRequestType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "attributes"
+      ],
+      "type": "object"
+    },
     "SastRuleExtensionResponseAttributes": {
       "additionalProperties": false,
       "properties": {
@@ -1394,16 +1458,36 @@
       ],
       "type": "object"
     },
-    "SastRuleExtensionRuleKeys": {
-      "description": "Array of rule keys that the SAST rule extension applies to.",
+    "SastRuleExtensionsResponse": {
       "items": {
-        "maxLength": 200,
-        "type": "string"
+        "$ref": "#/components/schemas/SastRuleExtensionResponse"
       },
-      "maxItems": 2400,
-      "minItems": 1,
-      "type": "array",
-      "uniqueItems": true
+      "type": "array"
+    },
+    "SastRuleExtensionKind": {
+      "description": "The kind of SAST rule extension.",
+      "enum": [
+        "sast_sanitizer"
+      ],
+      "type": "string"
+    },
+    "RuleExtensionStatus": {
+      "description": "The status for a rule extension. Rule extensions in draft do not apply to any analysis test until published",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "type": "string"
+    },
+    "RuleExtensionDescription": {
+      "description": "The description for a rule extension to provide extra details on why it is safe to assume issues for this rule have been sanitized",
+      "maxLength": 4000,
+      "type": "string"
+    },
+    "SastRuleExtensionId": {
+      "description": "Unique identifier for a SAST rule extension",
+      "format": "uuid",
+      "type": "string"
     },
     "SastRuleExtensionsResponseBody": {
       "additionalProperties": false,
@@ -1425,26 +1509,6 @@
       ],
       "type": "object"
     },
-    "SastRuleExtensionResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "attributes": {
-          "$ref": "#/components/schemas/SastRuleExtensionResponseAttributes"
-        },
-        "id": {
-          "$ref": "#/components/schemas/SastRuleExtensionId"
-        },
-        "type": {
-          "$ref": "#/components/schemas/RuleExtensionRequestType"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "attributes"
-      ],
-      "type": "object"
-    },
     "SastRuleExtensionSignature": {
       "additionalProperties": false,
       "properties": {
@@ -1457,75 +1521,11 @@
       ],
       "type": "object"
     },
-    "RuleExtensionDescription": {
-      "description": "The description for a rule extension to provide extra details on why it is safe to assume issues for this rule have been sanitized",
-      "maxLength": 4000,
-      "type": "string"
-    },
-    "SastRuleExtensionId": {
-      "description": "Unique identifier for a SAST rule extension",
-      "format": "uuid",
-      "type": "string"
-    },
-    "SastRuleExtensionsResponse": {
-      "items": {
-        "$ref": "#/components/schemas/SastRuleExtensionResponse"
-      },
-      "type": "array"
-    },
-    "RuleExtensionRequestType": {
-      "description": "The type identifier for the \"rule_extensions\" resource.",
-      "enum": [
-        "rule_extensions"
-      ],
-      "type": "string"
-    },
-    "RuleExtensionStatus": {
-      "description": "The status for a rule extension. Rule extensions in draft do not apply to any analysis test until published",
-      "enum": [
-        "published",
-        "draft"
-      ],
-      "type": "string"
-    },
-    "SastRuleExtensionConfigurationType": {
-      "description": "The type of the SAST rule extension configuration determines the Snyk SAST analysis behavior against the input fully qualified name.",
-      "enum": [
-        "flows_through",
-        "if_true",
-        "if_false",
-        "any_usage"
-      ],
-      "type": "string"
-    },
     "SastRuleExtensionFullyQualifiedName": {
       "description": "The fully qualified name of a function that performs sanitization in your codebase. Should Snyk SAST analysis detect this function being used, issues for the given rule will not be raised.",
       "maxLength": 1000,
       "pattern": "^\\S+$",
       "type": "string"
-    },
-    "SastRuleExtensionKind": {
-      "description": "The kind of SAST rule extension.",
-      "enum": [
-        "sast_sanitizer"
-      ],
-      "type": "string"
-    },
-    "SastRuleExtensionConfiguration": {
-      "additionalProperties": false,
-      "properties": {
-        "rule_keys": {
-          "$ref": "#/components/schemas/SastRuleExtensionRuleKeys"
-        },
-        "type": {
-          "$ref": "#/components/schemas/SastRuleExtensionConfigurationType"
-        }
-      },
-      "required": [
-        "type",
-        "rule_keys"
-      ],
-      "type": "object"
     }
   },
   "referenced_common_schemas": [
