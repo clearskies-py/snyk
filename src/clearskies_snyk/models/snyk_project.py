@@ -110,6 +110,13 @@ class SnykProject(Model):
     origins = String(is_searchable=True, is_temporary=True)
 
     """
+    The integration profile the project's target was imported through.
+
+    Only returned when fetching a single project in an org with multiple accounts for the integration.
+    """
+    profile_name = String()
+
+    """
     The type of the project (e.g., npm, pip, maven).
     Mapped from API field 'type' to avoid shadowing builtin.
     """

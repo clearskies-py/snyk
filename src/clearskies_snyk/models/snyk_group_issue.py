@@ -247,3 +247,13 @@ class SnykGroupIssue(Model):
     Pagination offset.
     """
     offset = Integer(is_searchable=True, is_temporary=True)
+
+    """
+    Filter: Issues from monitored (active) or deactivated (inactive) projects.
+    """
+    project_status = Select(allowed_values=["active", "inactive"], is_searchable=True, is_temporary=True)
+
+    """
+    Filter: Comma-separated list of target sources (e.g., github, gitlab, cli).
+    """
+    source_types = String(is_searchable=True, is_temporary=True)

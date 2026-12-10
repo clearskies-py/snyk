@@ -80,3 +80,8 @@ class SnykOrgSettingsSast(Model):
     Whether autofix is enabled for the organization.
     """
     autofix_enabled = Boolean()
+
+    """
+    Whether Snyk Code applies file exclusions from .snyk. Defaults to true when unset.
+    """
+    dot_snyk_file_excludes_enabled = Boolean()
