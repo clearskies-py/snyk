@@ -9,7 +9,6 @@ requires-python = ">=3.11,<4.0"
 dependencies = [
     "certifi>=2026.10.19",
     "clear-skies>=2.1.12,<3.0.0",
-    "dacite>=1.9.2",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
